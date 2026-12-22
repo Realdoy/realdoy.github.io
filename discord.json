@@ -1,6 +1,11 @@
 {
   "github": "Realdoy",
   "logo": "https://realdoy.github.io/seek/logo.png",
+  "bot": {
+    "avatar": "https://realdoy.github.io/discord-logo.png",
+    "banner": "https://realdoy.github.io/discord-banner.png",
+    "about": "The bot of Seek. It posts new versions, videos and links, and answers your bug posts.\n\nEverything from Seek is free and open source: https://realdoy.github.io/seek/"
+  },
   "youtube": [
     "UCx6TN0VrJSPaYgSA88eUklw"
   ],
