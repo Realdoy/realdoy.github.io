@@ -1,0 +1,58 @@
+{
+  "github": "Realdoy",
+  "youtube": [
+    "UCx6TN0VrJSPaYgSA88eUklw"
+  ],
+  "skip": [
+    "realdoy.github.io"
+  ],
+  "old_channels": [
+    "seek-browser",
+    "seek-phone",
+    "windotra",
+    "ideas-and-bugs"
+  ],
+  "projects": {
+    "seek": {
+      "name": "Seek Browser",
+      "about": "A small, quiet, free and open-source browser.",
+      "links": [
+        "Downloads: https://github.com/Realdoy/seek/releases",
+        "YouTube: https://www.youtube.com/@Seek_Browser"
+      ]
+    },
+    "seek-phone": {
+      "name": "Seek Phone",
+      "about": "Claude calls you when a task is done, and you can call Claude any time. Free and open source. You need your own little server (Linux + Docker) and a paid Claude plan.",
+      "links": [
+        "Auf Deutsch: https://realdoy.github.io/seek-phone/de/",
+        "No server of your own? Tell us: https://github.com/Realdoy/seek-phone/issues/1"
+      ]
+    },
+    "windotra": {
+      "name": "WinDotra",
+      "about": "Make Windows yours: Dynamic Island, menu bar and Dock, live wallpapers, widgets.",
+      "links": [
+        "Downloads: https://github.com/Realdoy/windotra/releases"
+      ]
+    }
+  },
+  "everywhere": [
+    "YouTube: https://www.youtube.com/@Seek_Browser",
+    "TikTok: https://www.tiktok.com/@barry_mcsteal",
+    "GitHub: https://github.com/Realdoy",
+    "Buy us a coffee: https://ko-fi.com/realdoy"
+  ],
+  "posts": [
+    {
+      "channel": "announcements",
+      "date": "2026-12-23T00:00:00Z",
+      "text": "**Welcome to Seek!**\nEvery project has its own section here: updates, links, bugs and a chat. New versions and videos show up by themselves."
+    },
+    {
+      "channel": "Seek Phone/updates",
+      "date": "2026-12-23T00:00:00Z",
+      "text": "**Claude Phone is now Seek Phone.** Same project, new name. Old links still work.\nhttps://realdoy.github.io/seek-phone/"
+    }
+  ]
+}
