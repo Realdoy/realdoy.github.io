@@ -107,7 +107,7 @@ footer a { padding: 6px 0; }
 <div>
 <p>Every dot is a person. Point at one, or tap it, to see who it is and what they said.</p>
 <p>Yours shows the name and message you leave on Ko-fi. A nickname is fine. Make the message private there, and you stay a dot without a name.</p>
-<p class="soft-text">We look at every message first, so your dot can take a while to appear. One person is one dot, whatever they give.</p>
+<p class="soft-text" id="how">We look at every message first, so your dot can take a while to appear. One person is one dot, whatever they give.</p>
 </div>
 </div>
 <div class="wall"><ul id="names"><li>The first name could be yours.</li></ul></div>
@@ -199,17 +199,18 @@ $("plane").onpointerdown = e => show(near(e));
 build();
 new ResizeObserver(draw).observe($("plane"));
 
-fetch("supporters.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(d => {
-  const g = Math.floor(d.goal), n = Math.floor(d.count);
-  if (!(g > 0) || !(n >= 0)) throw new Error("supporters.json needs a goal and a count");
-  if (g !== goal) { goal = g; build(); }
+// supporters.json holds the first people, and "live" is the address where Ko-fi donations arrive by themselves.
+// Both lists are added up in that order, so nobody's dot ever moves.
+const get = u => fetch(u, { cache: "no-cache" }).then(r => r.ok ? r.json() : Promise.reject(r.status));
+const tidy = p => p && typeof p.name === "string" && p.name ? { name: p.name.slice(0, 60), says: typeof p.says === "string" ? p.says.slice(0, 200) : "" } : {};
+function fill(n, list) {
   count = Math.min(n, dots.length); loaded = true;
-  people = Array.isArray(d.people) ? d.people.slice(0, count) : [];
+  people = list.slice(0, count).map(tidy);
   const b = document.createElement("b");
   b.textContent = count.toLocaleString("en-US");
   $("count").replaceChildren(b, ` of ${goal.toLocaleString("en-US")} people so far`);
   $("plane").setAttribute("aria-label", `The Seek paper plane made of dots, ${count} of ${goal} filled`);
-  const named = people.map((p, i) => [p, i]).filter(([p]) => p && p.name);
+  const named = people.map((p, i) => [p, i]).filter(([p]) => p.name);
   if (named.length) $("names").replaceChildren(...named.map(([p, i]) => {
     const li = document.createElement("li"), b = Object.assign(document.createElement("button"), { type: "button", textContent: p.name });
     b.onclick = () => { show(i); $("plane").scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); };
@@ -217,8 +218,29 @@ fetch("supporters.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : Prom
     if (p.says) li.append(Object.assign(document.createElement("span"), { textContent: p.says }));
     return li;
   }));
+  show(-1);
   if (named.length) show(named.at(-1)[1]); // the newest one says hello
   draw();
+}
+get("supporters.json").then(async d => {
+  const g = Math.floor(d.goal), n = Math.floor(d.count), first = Array.isArray(d.people) ? d.people.slice(0, n) : [];
+  if (!(g > 0) || !(n >= 0)) throw new Error("supporters.json needs a goal and a count");
+  if (g !== goal) { goal = g; build(); }
+  fill(n, first);
+  if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(d.live || "")) return;
+  $("how").textContent = "Your dot shows up by itself, usually within a few minutes. Messages with links or rude words are left out. One person is one dot, whatever they give.";
+  let last = 0;
+  const more = async () => {
+    if (document.hidden) return;
+    try {
+      const list = (await get(d.live)).people;
+      if (!Array.isArray(list) || JSON.stringify(list) === last) return;
+      last = JSON.stringify(list);
+      if (list.length) fill(n + list.length, [...Array.from({ length: n }, (_, i) => first[i]), ...list]);
+    } catch (e) { console.warn("Newest dots not loaded:", e); }
+  };
+  await more();
+  setInterval(more, 60000); // someone who just gave can watch their dot appear
 }).catch(e => console.warn("Count not loaded:", e));
 
 $("share").onclick = async e => {
