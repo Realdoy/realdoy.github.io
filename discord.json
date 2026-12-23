@@ -273,6 +273,7 @@
     "project": "Seek Browser",
     "list": "https://raw.githubusercontent.com/Realdoy/seek/main/skins/index.json",
     "page": "https://realdoy.github.io/seek/skins.html",
-    "topic": "New skins for Seek Browser show up here by themselves. Yours too: Settings > Appearance > Skins > Make one, then share it."
+    "topic": "New skins for Seek Browser show up here by themselves. Yours too: Settings > Appearance > Skins > Make one, then share it.",
+    "pictures": "https://raw.githubusercontent.com/Realdoy/seek/skin-previews/"
   }
 }
