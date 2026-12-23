@@ -24,23 +24,29 @@
       "about": "A small, quiet, free and open-source browser.",
       "links": [
         "Downloads: https://github.com/Realdoy/seek/releases",
-        "YouTube: https://www.youtube.com/@Seek_Browser"
-      ]
+        "YouTube: https://www.youtube.com/@Seek_Browser",
+        "Buy us a coffee: https://ko-fi.com/realdoy"
+      ],
+      "website": "https://realdoy.github.io/seek/"
     },
     "seek-phone": {
       "name": "Seek Phone",
       "about": "Claude calls you when a task is done, and you can call Claude any time. Free and open source. You need your own little server (Linux + Docker) and a paid Claude plan.",
       "links": [
         "Auf Deutsch: https://realdoy.github.io/seek-phone/de/",
-        "No server of your own? Tell us: https://github.com/Realdoy/seek-phone/issues/1"
-      ]
+        "No server of your own? Tell us: https://github.com/Realdoy/seek-phone/issues/1",
+        "Buy us a coffee: https://ko-fi.com/realdoy"
+      ],
+      "website": "https://realdoy.github.io/seek-phone/"
     },
     "windotra": {
       "name": "WinDotra",
       "about": "Make Windows yours: Dynamic Island, menu bar and Dock, live wallpapers, widgets.",
       "links": [
-        "Downloads: https://github.com/Realdoy/windotra/releases"
-      ]
+        "Downloads: https://github.com/Realdoy/windotra/releases",
+        "Buy us a coffee: https://ko-fi.com/realdoy"
+      ],
+      "website": "https://realdoy.github.io/windotra/"
     }
   },
   "everywhere": [
