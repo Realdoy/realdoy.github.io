@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One dollar for Seek</title>
+<meta name="description" content="10,000 people, one dollar each, to keep Seek's apps free. Every person is one dot in the plane.">
+<link rel="canonical" href="https://realdoy.github.io/one-dollar/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Seek">
+<meta property="og:title" content="10,000 people. One dollar each.">
+<meta property="og:description" content="Every person is one dot in the plane. Help us fill it and keep Seek's apps free.">
+<meta property="og:url" content="https://realdoy.github.io/one-dollar/">
+<meta property="og:image" content="https://realdoy.github.io/discord-banner.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/logo.png">
+<meta name="theme-color" content="#f1d9c3">
+<style>
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: #fff; color: #111; font: 400 17px/1.55 Inter, "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; letter-spacing: -.006em; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-underline-offset: 3px; }
+h1, h2, p, ul { margin: 0; padding: 0; }
+.in { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+.top { background: #f1d9c3; }
+nav { display: flex; align-items: center; gap: 4px; height: 64px; }
+nav a { padding: 10px 11px; border-radius: 9px; color: #5a4636; font-size: 15px; text-decoration: none; }
+nav a:hover { background: #e7c9ae; color: #111; }
+nav .home { margin: 0 auto 0 -11px; color: #111; display: flex; }
+.hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px; align-items: center; padding-top: 32px; padding-bottom: 72px; }
+h1 { font-size: clamp(38px, 5.4vw, 60px); font-weight: 600; letter-spacing: -.04em; line-height: 1.04; }
+.sub { margin-top: 18px; color: #4c3a2c; max-width: 42ch; }
+.count { margin-top: 32px; font-size: 18px; color: #4c3a2c; }
+.count b { font-size: 44px; font-weight: 600; letter-spacing: -.04em; color: #111; font-variant-numeric: tabular-nums; margin-right: 2px; }
+.acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border: 0; border-radius: 99px; background: #111; color: #fff; font: inherit; font-weight: 500; text-decoration: none; cursor: pointer; }
+.btn:hover { background: #333; }
+.btn.soft { background: #fff; color: #111; }
+.btn.soft:hover { background: #fbf1e8; }
+.plane { position: relative; aspect-ratio: 234 / 221; }
+canvas { display: block; width: 100%; height: 100%; }
+#next { position: absolute; transform: translate(14px, -50%); font-size: 15px; font-weight: 600; white-space: nowrap; }
+#next[hidden] { display: none; }
+section { padding-top: 72px; }
+h2 { font-size: clamp(26px, 3.4vw, 34px); font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
+.two { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 16px 48px; }
+.two p + p, .two p + ul { margin-top: 14px; }
+.apps { list-style: none; border-top: 1px solid #e4e4e1; }
+.apps a { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 20px; padding: 13px 0; border-bottom: 1px solid #e4e4e1; text-decoration: none; }
+.apps a:hover b { text-decoration: underline; }
+.apps b { font-weight: 600; }
+.apps span, .soft-text { color: #5c5c61; }
+.wall { margin-top: 28px; background: #1fe0a0; border-radius: 28px; padding: clamp(28px, 5vw, 56px); }
+#names { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: clamp(20px, 2.6vw, 28px); font-weight: 600; letter-spacing: -.02em; line-height: 1.35; overflow-wrap: anywhere; }
+footer { color: #5c5c61; font-size: 15px; padding-top: 64px; padding-bottom: 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; }
+footer a { padding: 6px 0; }
+:focus-visible { outline: 3px solid #111; outline-offset: 3px; }
+@media (max-width: 720px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 20px; padding-bottom: 48px; }
+  .plane { width: min(100%, 440px); }
+  .two { grid-template-columns: minmax(0, 1fr); }
+  section { padding-top: 56px; }
+}
+</style>
+</head>
+<body>
+<div class="top">
+<nav class="in">
+<a class="home" href="/" aria-label="Seek"><svg viewBox="-5 -5 338 90" height="22" fill="currentColor" aria-hidden="true"><g transform="scale(.36)"><path d="M0 98 234 0 143 221 118 146 36 200 122 110 141 167 147 80Z"/></g><g transform="translate(102 8)" fill-rule="evenodd"><path d="M54 11 44 19C37 10 16 8 16 18C16 29 55 21 55 44C55 68 15 71 0 50L11 43C19 55 41 55 41 45C41 34 2 42 2 19C2 -3 39 -7 54 11Z"/><path transform="translate(60)" d="M52 43H14C17 54 32 57 41 48L50 55C45 61 38 64 27 64C11 64 0 54 0 39C0 25 11 15 26 15C43 15 53 26 52 43ZM14 34H38C36 22 17 22 14 34Z"/><path transform="translate(116)" d="M52 43H14C17 54 32 57 41 48L50 55C45 61 38 64 27 64C11 64 0 54 0 39C0 25 11 15 26 15C43 15 53 26 52 43ZM14 34H38C36 22 17 22 14 34Z"/><path d="M174 1H188V35L207 16H225L202 38 226 63H208L188 42V63H174Z"/></g></svg></a>
+<a href="/#apps">Apps</a><a href="https://discord.gg/Snkk3RZRbJ">Discord</a>
+</nav>
+<main class="in hero">
+<div>
+<h1>10,000 people.<br>One dollar each.</h1>
+<p class="sub">Seek makes small, free apps. If enough people give a single dollar, they can stay free. Every person is one dot in the plane.</p>
+<p class="count" id="count" aria-live="polite">Goal: 10,000 people</p>
+<p class="acts"><a class="btn" href="https://ko-fi.com/realdoy">Give $1 on Ko-fi</a><button class="btn soft" type="button" id="share">Share this page</button></p>
+</div>
+<div class="plane"><canvas id="plane" role="img" aria-label="The Seek paper plane, made of 10,000 dots"></canvas><span id="next" hidden>Your dot</span></div>
+</main>
+</div>
+<div class="in">
+<section class="two">
+<h2>What your dollar is for</h2>
+<div>
+<p>It goes to the people making Seek, so we can keep building these apps without charging for them.</p>
+<ul class="apps">
+<li><a href="/seek/"><b>Seek Browser</b><span>A small, quiet browser</span></a></li>
+<li><a href="/seek-phone/"><b>Seek Phone</b><span>Real phone calls with Claude</span></a></li>
+<li><a href="/windotra/"><b>WinDotra</b><span>Make Windows yours</span></a></li>
+<li><a href="https://flimmer-app.duckdns.org/"><b>Flimmer</b><span>Your film and series watchlist</span></a></li>
+</ul>
+</div>
+</section>
+<section>
+<div class="two">
+<h2>The wall</h2>
+<div>
+<p>Want your name here? Write “wall” and the name to show in your Ko-fi message. A nickname is fine. Without that, you only become a dot.</p>
+<p class="soft-text">We count by hand, so your dot can take a while to appear. One person is one dot, whatever they give.</p>
+</div>
+</div>
+<div class="wall"><ul id="names"><li>The first name could be yours.</li></ul></div>
+</section>
+<footer><span>Made by Seek</span><a href="https://ko-fi.com/realdoy">Buy us a coffee</a><a href="https://discord.gg/Snkk3RZRbJ">Discord</a><a href="https://github.com/Realdoy">GitHub</a></footer>
+</div>
+<script>
+{
+const $ = id => document.getElementById(id);
+const shape = [[0,98],[234,0],[143,221],[118,146],[36,200],[122,110],[141,167],[147,80]];
+let goal = 10000, count = 0, loaded = false, dots = [], step = 1;
+
+// Dots on a square grid inside the plane, for a given distance between them
+function grid(d) {
+  const out = [];
+  for (let y = d / 2; y < 221; y += d) {
+    const cuts = [];
+    shape.forEach(([x1, y1], i) => {
+      const [x2, y2] = shape[(i + 1) % shape.length];
+      if ((y1 > y) !== (y2 > y)) cuts.push(x1 + (y - y1) / (y2 - y1) * (x2 - x1));
+    });
+    cuts.sort((a, b) => a - b);
+    for (let i = 0; i < cuts.length; i += 2)
+      for (let x = Math.ceil(cuts[i] / d) * d; x < cuts[i + 1]; x += d) out.push([x, y]);
+  }
+  return out;
+}
+// Finds the distance that gives one dot per person; they fill from the tail to the tip
+function build() {
+  let lo = .2, hi = 60;
+  for (let i = 0; i < 30; i++) { const mid = (lo + hi) / 2; if (grid(mid).length >= goal) lo = mid; else hi = mid; }
+  step = lo;
+  dots = grid(lo).sort((a, b) => (a[0] - a[1]) - (b[0] - b[1])).slice(-goal);
+}
+function draw() {
+  const c = $("plane"), w = c.clientWidth, h = c.clientHeight, r = window.devicePixelRatio || 1;
+  if (!w) return;
+  c.width = Math.round(w * r); c.height = Math.round(h * r);
+  const g = c.getContext("2d"), k = c.width / 234, s = step * k * .72;
+  dots.forEach(([x, y], i) => {
+    g.fillStyle = i < count ? "#111" : "#c08a5f";
+    g.fillRect(x * k - s / 2, y * k - s / 2, s, s);
+  });
+  const next = dots[count], tag = $("next");
+  tag.hidden = !loaded || !next || count >= goal / 100;
+  if (loaded && next) {
+    g.fillStyle = "#111"; g.beginPath(); g.arc(next[0] * k, next[1] * k, 8 * r, 0, 7); g.fill();
+    g.fillStyle = "#1fe0a0"; g.beginPath(); g.arc(next[0] * k, next[1] * k, 5 * r, 0, 7); g.fill();
+    tag.style.left = next[0] / 234 * 100 + "%"; tag.style.top = next[1] / 221 * 100 + "%";
+  }
+}
+build();
+new ResizeObserver(draw).observe($("plane"));
+
+fetch("supporters.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(d => {
+  const g = Math.floor(d.goal), n = Math.floor(d.count);
+  if (!(g > 0) || !(n >= 0)) throw new Error("supporters.json needs a goal and a count");
+  if (g !== goal) { goal = g; build(); }
+  count = n; loaded = true;
+  const b = document.createElement("b");
+  b.textContent = count.toLocaleString("en-US");
+  $("count").replaceChildren(b, ` of ${goal.toLocaleString("en-US")} people so far`);
+  $("plane").setAttribute("aria-label", `The Seek paper plane made of dots, ${count} of ${goal} filled`);
+  if (Array.isArray(d.names) && d.names.length)
+    $("names").replaceChildren(...d.names.map(t => Object.assign(document.createElement("li"), { textContent: t })));
+  draw();
+}).catch(e => console.warn("Count not loaded:", e));
+
+$("share").onclick = async e => {
+  const b = e.currentTarget, url = "https://realdoy.github.io/one-dollar/";
+  try {
+    if (navigator.share) return await navigator.share({ title: "10,000 people. One dollar each.", url });
+    await navigator.clipboard.writeText(url);
+    b.textContent = "Link copied";
+  } catch (err) { if (err.name !== "AbortError") b.textContent = "Couldn't copy the link"; }
+  setTimeout(() => b.textContent = "Share this page", 2500);
+};
+}
+</script>
+</body>
+</html>
