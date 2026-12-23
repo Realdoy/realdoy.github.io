@@ -58,13 +58,21 @@ h2 { font-size: 22px; font-weight: 600; letter-spacing: -.02em; margin: 72px 0 1
 .more a:hover { background: #f5f5f4; }
 .more b { display: block; font-weight: 600; }
 .more span { color: #6b6b70; font-size: 14.5px; }
+.dollar { display: flex; align-items: center; justify-content: space-between; gap: 20px; background: #f1d9c3; border-radius: 28px; padding: 32px; margin-bottom: 14px; }
+.dollar b { display: block; font-size: clamp(22px, 3.4vw, 30px); font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
+.dollar span { display: block; color: #5b4636; margin-top: 8px; }
+.dollar .btn { color: #fff; margin-top: 20px; }
+.dollar:hover .btn { background: #2a2a2a; }
+.dollar svg { flex: none; width: 150px; height: auto; margin-right: 12px; }
+.join { grid-template-columns: repeat(4, 1fr); }
 .people { grid-template-columns: repeat(3, 1fr); }
 .people a { display: flex; align-items: center; gap: 14px; }
 .people img { border-radius: 50%; background: #f5f5f4; }
 .people .me { grid-column: 1 / -1; justify-content: center; }
 footer { color: #6b6b70; font-size: 14px; margin-top: 72px; padding-bottom: 48px; }
 a:focus-visible { outline: 2px solid #111; outline-offset: 3px; }
-@media (max-width: 640px) { .people { grid-template-columns: 1fr; } nav a.opt { display: none; } .banner { height: 250px; padding-top: 52px; background-position: 50% -330px; border-radius: 22px; } }
+@media (max-width: 900px) { .join { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .dollar { padding: 24px; } .dollar svg { width: 84px; margin: 0; } .join { gap: 10px; } .join a { padding: 16px; } .people { grid-template-columns: 1fr; } nav a.opt { display: none; } .banner { height: 250px; padding-top: 52px; background-position: 50% -330px; border-radius: 22px; } }
 </style>
 </head>
 <body>
@@ -104,19 +112,22 @@ a:focus-visible { outline: 2px solid #111; outline-offset: 3px; }
 </article>
 </div>
 <h2>Join in</h2>
-<div class="more">
+<a class="dollar" href="/one-dollar/">
+<div><b>10,000 people.<br>One dollar each.</b><span>Every person is one dot in the plane, with their name and a few words.</span><i class="btn" style="font-style:normal">Get your dot</i></div>
+<svg viewBox="0 0 234 221" aria-hidden="true"><defs><pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2.1" fill="#c08e66"/></pattern></defs><path fill="url(#dots)" d="M0 98 234 0 143 221 118 146 36 200 122 110 141 167 147 80Z"/></svg>
+</a>
+<div class="more join">
 <a href="https://discord.gg/Snkk3RZRbJ"><b>Discord</b><span>News, help, ideas and bugs</span></a>
 <a href="https://www.youtube.com/@Seek_Browser"><b>YouTube</b><span>Short videos of what's new</span></a>
 <a href="https://x.com/SeekBrowser"><b>X</b><span>@SeekBrowser</span></a>
 <a href="https://ko-fi.com/realdoy"><b>Buy us a coffee</b><span>It keeps Seek free</span></a>
-<a href="/one-dollar/"><b>One dollar</b><span>10,000 people, one dot each</span></a>
 </div>
 <h2>Contributors</h2>
 <div class="more people">
 <a class="me" href="https://github.com/Realdoy"><img src="https://github.com/Realdoy.png?size=128" width="60" height="60" alt="" loading="lazy"><div><b>Realdoy</b><span>Makes Seek</span></div></a>
 <a href="https://github.com/Yannickfa"><img src="https://github.com/Yannickfa.png?size=96" width="44" height="44" alt="" loading="lazy"><div><b>Yannickfa</b><span>GitHub</span></div></a>
 <a href="https://github.com/Miloyobro1"><img src="https://github.com/Miloyobro1.png?size=96" width="44" height="44" alt="" loading="lazy"><div><b>Miloyobro1</b><span>GitHub</span></div></a>
-<a href="https://github.com/BitBoxBusiness"><img src="https://github.com/BitBoxBusiness.png?size=96" width="44" height="44" alt="" loading="lazy"><div><b>BitBoxBusiness</b><span>GitHub</span></div></a>
+<a href="https://github.com/Joschy186"><img src="https://github.com/Joschy186.png?size=96" width="44" height="44" alt="" loading="lazy"><div><b>Joschy186</b><span>GitHub</span></div></a>
 </div>
 </main>
 <footer>Made by Seek. <a href="/seek/de/" hreflang="de" lang="de">Seek Browser auf Deutsch</a></footer>
