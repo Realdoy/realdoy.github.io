@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 112" role="img" aria-label="Flimmer">
+  <rect width="112" height="112" rx="26" fill="#111"/>
+  <!-- Popcorn -->
+  <g fill="#fff6dc">
+    <circle cx="34" cy="38" r="11"/><circle cx="50" cy="30" r="12"/><circle cx="66" cy="31" r="11"/><circle cx="79" cy="40" r="10"/>
+    <circle cx="44" cy="42" r="10"/><circle cx="60" cy="42" r="10"/>
+  </g>
+  <circle cx="56" cy="33" r="5" fill="#ffd98a"/><circle cx="38" cy="40" r="4" fill="#ffd98a"/>
+  <!-- Becher -->
+  <path d="M27 45H85L78 92C77.5 95.5 75 97 72 97H40C37 97 34.5 95.5 34 92Z" fill="#ffb627"/>
+  <path d="M41 45H50L49.5 97H43Z" fill="#ff5a4e"/><path d="M62 45H71L69 97H62.5Z" fill="#ff5a4e"/>
+  <path d="M26 45H86V53H27.2Z" fill="#e2452f"/>
+  <!-- Gesicht -->
+  <circle cx="46" cy="66" r="5" fill="#1a1a1a"/><circle cx="66" cy="66" r="5" fill="#1a1a1a"/>
+  <circle cx="47.6" cy="64.4" r="1.6" fill="#fff"/><circle cx="67.6" cy="64.4" r="1.6" fill="#fff"/>
+  <path d="M49 75Q56 81 63 75" fill="none" stroke="#1a1a1a" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="39" cy="74" r="3.5" fill="#ff8a7a" opacity=".55"/><circle cx="73" cy="74" r="3.5" fill="#ff8a7a" opacity=".55"/>
+</svg>
