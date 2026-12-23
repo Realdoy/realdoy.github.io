@@ -132,12 +132,32 @@
       {
         "name": "ideas",
         "emoji": "💡",
-        "topic": "What should Seek make or change?"
+        "topic": "One post per idea: what should Seek make or change? Like the ideas you want too.",
+        "forum": true,
+        "tags": [
+          "Seek Browser",
+          "Seek Phone",
+          "WinDotra",
+          "Flimmer",
+          "New app",
+          "Planned",
+          "Done"
+        ]
       },
       {
         "name": "showcase",
         "emoji": "✨",
-        "topic": "Show your setup, your theme or what you built"
+        "topic": "One post per thing: show your setup, your theme or what you built. Pictures are welcome.",
+        "forum": true,
+        "tags": [
+          "Seek Browser",
+          "Seek Phone",
+          "WinDotra",
+          "Flimmer",
+          "Setup",
+          "Theme",
+          "Made by me"
+        ]
       }
     ],
     "project_emoji": {
