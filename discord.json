@@ -71,6 +71,11 @@
       "channel": "announcements",
       "date": "2026-12-23T00:30:00Z",
       "text": "**Seek has a new home page.** All our apps in one place, and every new project shows up there by itself.\nhttps://realdoy.github.io/"
+    },
+    {
+      "channel": "announcements",
+      "date": "2026-12-23T00:40:00Z",
+      "text": "**Flimmer is now part of Seek.** Your watchlist for films and series: see where they stream in your country, rate them and find friends with your taste.\nhttps://flimmer-app.duckdns.org/"
     }
   ],
   "server": {
@@ -164,6 +169,11 @@
         "emoji": "🪟"
       },
       {
+        "name": "Flimmer",
+        "color": "FFB627",
+        "emoji": "🍿"
+      },
+      {
         "name": "Videos",
         "color": "FF9F0A",
         "emoji": "🎬"
@@ -179,7 +189,7 @@
         "channel": "welcome",
         "title": "Welcome to Seek",
         "banner": true,
-        "text": "We make small, free and open-source apps.\n\n**🌐 Seek Browser**: a small, quiet browser\n**📞 Seek Phone**: Claude calls you, and you can call Claude\n**🪟 WinDotra**: makes Windows yours\n\n**Where to go**\n- {#rules}: please read them first\n- {#roles}: pick what you want to hear about\n- {#general}: talk with everyone\n- {#ideas}: tell us what to make next\n\nEvery app has its own section below, with updates, links, bugs and a chat.",
+        "text": "We make small, free apps. Most of them are open source.\n\n**🌐 Seek Browser**: a small, quiet browser\n**📞 Seek Phone**: Claude calls you, and you can call Claude\n**🪟 WinDotra**: makes Windows yours\n**🍿 Flimmer**: your watchlist for films and series\n\n**Where to go**\n- {#rules}: please read them first\n- {#roles}: pick what you want to hear about\n- {#general}: talk with everyone\n- {#ideas}: tell us what to make next\n\nEvery app has its own section below, with updates, links, bugs and a chat.",
         "buttons": [
           [
             "Website",
@@ -204,13 +214,13 @@
         "channel": "roles",
         "title": "Pick your roles",
         "pick": true,
-        "text": "Click an emoji below and we tell you when there is something new. Click it again to stop.\n\n🌐 Seek Browser\n📞 Seek Phone\n🪟 WinDotra\n🎬 Videos\n\nIt can take up to a minute. The Member role comes by itself when you join."
+        "text": "Click an emoji below and we tell you when there is something new. Click it again to stop.\n\n🌐 Seek Browser\n📞 Seek Phone\n🪟 WinDotra\n🍿 Flimmer\n🎬 Videos\n\nIt can take up to a minute. The Member role comes by itself when you join."
       },
       {
         "channel": "support-us",
         "title": "Buy us a coffee",
         "url": "https://ko-fi.com/realdoy",
-        "text": "Everything from Seek is free and open source. If you like it, a coffee helps us keep going.\n\nNo money? Telling a friend or giving us a star on GitHub helps just as much.",
+        "text": "Everything from Seek is free. If you like it, a coffee helps us keep going.\n\nNo money? Telling a friend or giving us a star on GitHub helps just as much.",
         "buttons": [
           [
             "Buy us a coffee",
@@ -227,5 +237,15 @@
         ]
       }
     ]
-  }
+  },
+  "apps": [
+    {
+      "name": "Flimmer",
+      "about": "Your watchlist for films and series: see where they stream in your country, rate them and find friends with your taste.",
+      "website": "https://flimmer-app.duckdns.org/",
+      "links": [
+        "Buy us a coffee: https://ko-fi.com/realdoy"
+      ]
+    }
+  ]
 }
