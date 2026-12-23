@@ -3,14 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Seek Browser</title>
-<meta name="description" content="The home of Seek Browser, a free and open-source web browser for Windows, Linux and Mac by Realdoy. Download, website, German version, source code, releases and videos.">
+<title>Seek: small, free and open-source apps</title>
+<meta name="description" content="The home of Seek. Seek Browser, Seek Phone, WinDotra and everything new: small apps, free and open source. Downloads, source code, videos and the Seek Discord.">
 <link rel="canonical" href="https://realdoy.github.io/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Seek Browser">
-<meta property="og:title" content="Seek Browser">
+<meta property="og:site_name" content="Seek">
+<meta property="og:title" content="Seek: small, free and open-source apps">
+<meta property="og:description" content="Seek Browser, Seek Phone, WinDotra and everything new.">
 <meta property="og:url" content="https://realdoy.github.io/">
-<meta property="og:image" content="https://realdoy.github.io/og.jpg">
+<meta property="og:image" content="https://realdoy.github.io/discord-banner.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/logo.png">
 <meta name="theme-color" content="#ffffff">
@@ -18,59 +20,117 @@
 {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "name": "Seek Browser",
-  "alternateName": ["Seek", "realdoy.github.io"],
+  "name": "Seek",
+  "alternateName": ["Seek Browser", "realdoy.github.io"],
   "url": "https://realdoy.github.io/"
 }
 </script>
 <style>
 * { box-sizing: border-box; }
-body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 40px 20px; background: #fff; color: #111; font: 400 16px/1.55 Inter, "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
-main { width: 100%; max-width: 680px; text-align: center; }
-.mark { display: block; height: 52px; width: auto; margin: 0 auto 26px; }
-h1 { font-size: 24px; font-weight: 600; letter-spacing: -.02em; margin: 0 0 8px; }
-p { margin: 0 0 28px; color: #6b6b70; }
+body { margin: 0; background: #fff; color: #111; font: 400 16px/1.5 Inter, "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; letter-spacing: -.006em; -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration: none; }
-.go { display: inline-block; background: #111; color: #fff; font-weight: 500; padding: 12px 24px; border-radius: 999px; }
-.go:hover { background: #2a2a2a; }
-.go.alt { background: #f5f5f4; color: #111; }
-.go.alt:hover { background: #ededec; }
-.dls { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
-.note { margin: 14px 0 0; font-size: 13.5px; }
-ul { list-style: none; margin: 30px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-li a { display: block; background: #f5f5f4; padding: 8px 15px; border-radius: 999px; font-size: 14px; }
-li a:hover { background: #ededec; }
+h1, h2, h3, p { margin: 0; }
+main, nav, footer { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+nav { display: flex; align-items: center; gap: 4px; height: 64px; }
+nav .home { margin-right: auto; display: flex; }
+.mark { display: block; width: auto; }
+nav a:not(.home) { padding: 7px 11px; border-radius: 9px; color: #6b6b70; font-size: 14.5px; }
+nav a:not(.home):hover { color: #111; background: #f5f5f4; }
+.banner { display: flex; justify-content: center; height: 380px; padding-top: 92px; border-radius: 28px; background: #f1d9c3 url(/art/dunes.svg) 50% -205px / 1200px auto; }
+.banner img { width: min(320px, 70%); height: auto; align-self: start; }
+h1 { font-size: clamp(28px, 5vw, 44px); font-weight: 600; letter-spacing: -.035em; line-height: 1.1; margin-top: 56px; text-align: center; }
+.lead { color: #6b6b70; text-align: center; margin: 14px auto 0; max-width: 480px; }
+h2 { font-size: 22px; font-weight: 600; letter-spacing: -.02em; margin: 72px 0 18px; }
+.apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 14px; }
+.app { display: flex; flex-direction: column; align-items: flex-start; background: #f5f5f4; border-radius: 24px; padding: 24px; }
+.app img, .letter { width: 56px; height: 56px; border-radius: 14px; }
+.letter { display: grid; place-items: center; background: #111; color: #fff; font-size: 24px; font-weight: 600; }
+.app h3 { font-size: 19px; font-weight: 600; letter-spacing: -.02em; margin: 18px 0 6px; overflow-wrap: anywhere; }
+.new { background: #1fe0a0; font-size: 12px; font-weight: 600; letter-spacing: 0; padding: 2px 8px; border-radius: 99px; margin-left: 8px; vertical-align: 2px; }
+.app p { color: #5c5c61; font-size: 15px; margin-bottom: 22px; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+.btn { display: inline-block; background: #111; color: #fff; font-size: 14px; font-weight: 500; padding: 9px 16px; border-radius: 99px; }
+.btn:hover { background: #2a2a2a; }
+.btn.soft { background: #fff; color: #111; }
+.btn.soft:hover { background: #e9e9e7; }
+.more { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 14px; }
+.more a { border: 1px solid #e9e9e7; border-radius: 20px; padding: 20px; }
+.more a:hover { background: #f5f5f4; }
+.more b { display: block; font-weight: 600; }
+.more span { color: #6b6b70; font-size: 14.5px; }
+footer { color: #6b6b70; font-size: 14px; margin-top: 72px; padding-bottom: 48px; }
 a:focus-visible { outline: 2px solid #111; outline-offset: 3px; }
+@media (max-width: 640px) { nav a.opt { display: none; } .banner { height: 250px; padding-top: 52px; background-position: 50% -290px; border-radius: 22px; } }
 </style>
 </head>
 <body>
+<nav>
+<a class="home" href="/" aria-label="Seek"><svg class="mark" viewBox="-5 -5 338 90" height="22" fill="currentColor" role="img" aria-label="Seek"><g transform="scale(.36)"><path d="M0 98 234 0 143 221 118 146 36 200 122 110 141 167 147 80Z"/></g><g transform="translate(102 8)" fill-rule="evenodd"><path d="M54 11 44 19C37 10 16 8 16 18C16 29 55 21 55 44C55 68 15 71 0 50L11 43C19 55 41 55 41 45C41 34 2 42 2 19C2 -3 39 -7 54 11Z"/><path transform="translate(60)" d="M52 43H14C17 54 32 57 41 48L50 55C45 61 38 64 27 64C11 64 0 54 0 39C0 25 11 15 26 15C43 15 53 26 52 43ZM14 34H38C36 22 17 22 14 34Z"/><path transform="translate(116)" d="M52 43H14C17 54 32 57 41 48L50 55C45 61 38 64 27 64C11 64 0 54 0 39C0 25 11 15 26 15C43 15 53 26 52 43ZM14 34H38C36 22 17 22 14 34Z"/><path d="M174 1H188V35L207 16H225L202 38 226 63H208L188 42V63H174Z"/></g></svg></a>
+<a href="#apps">Apps</a><a class="opt" href="https://www.youtube.com/@Seek_Browser">YouTube</a><a href="https://discord.gg/Snkk3RZRbJ">Discord</a><a class="opt" href="https://github.com/Realdoy">GitHub</a>
+</nav>
 <main>
-<svg class="mark" viewBox="-5 -5 338 90" height="52" fill="currentColor" role="img" aria-label="Seek"><g transform="scale(.36)"><path d="M0 98 234 0 143 221 118 146 36 200 122 110 141 167 147 80Z"/></g><g transform="translate(102 8)" fill-rule="evenodd"><path d="M54 11 44 19C37 10 16 8 16 18C16 29 55 21 55 44C55 68 15 71 0 50L11 43C19 55 41 55 41 45C41 34 2 42 2 19C2 -3 39 -7 54 11Z"/><path transform="translate(60)" d="M52 43H14C17 54 32 57 41 48L50 55C45 61 38 64 27 64C11 64 0 54 0 39C0 25 11 15 26 15C43 15 53 26 52 43ZM14 34H38C36 22 17 22 14 34Z"/><path transform="translate(116)" d="M52 43H14C17 54 32 57 41 48L50 55C45 61 38 64 27 64C11 64 0 54 0 39C0 25 11 15 26 15C43 15 53 26 52 43ZM14 34H38C36 22 17 22 14 34Z"/><path d="M174 1H188V35L207 16H225L202 38 226 63H208L188 42V63H174Z"/></g></svg>
-<h1>Seek Browser</h1>
-<p>A small, quiet web browser for Windows, Linux and Mac. Free and open source, made by Realdoy.</p>
-<div class="dls">
-<a class="go" id="win" href="https://github.com/Realdoy/seek/releases/download/v2.0.1/Seek_2.0.1_x64-setup.exe">Download for Windows</a>
-<a class="go alt" id="linux" href="https://github.com/Realdoy/seek/releases/download/v2.0.1/Seek_2.0.1_amd64.deb">Download for Linux</a>
-<a class="go alt" id="mac" href="https://github.com/Realdoy/seek/releases/download/v2.0.1/Seek_2.0.1_mac_beta.dmg">Download for Mac (beta)</a>
+<div class="banner"><img src="/art/lockup.svg" width="338" height="165" alt="Seek. Browse your way."></div>
+<h1>Small apps that do one thing well.</h1>
+<p class="lead">Everything from Seek is free and open source.</p>
+<h2 id="apps">Our apps</h2>
+<div class="apps">
+<article class="app" data-repo="seek">
+<img src="/logo.png" width="56" height="56" alt="">
+<h3><a href="/seek/">Seek Browser</a></h3>
+<p>A small, quiet browser for Windows, Linux and Mac.</p>
+<div class="acts"><a class="btn" href="/seek/">Open</a><a class="btn soft" href="https://github.com/Realdoy/seek">GitHub</a><a class="btn soft" href="https://github.com/Realdoy/seek/releases">Downloads</a></div>
+</article>
+<article class="app" data-repo="seek-phone">
+<img src="/art/seek-phone.png" width="56" height="56" alt="">
+<h3><a href="/seek-phone/">Seek Phone</a></h3>
+<p>Claude calls you when a task is done, and you can call Claude any time. Runs on your own server.</p>
+<div class="acts"><a class="btn" href="/seek-phone/">Open</a><a class="btn soft" href="https://github.com/Realdoy/seek-phone">GitHub</a></div>
+</article>
+<article class="app" data-repo="windotra">
+<img src="/art/windotra.png" width="56" height="56" alt="">
+<h3><a href="/windotra/">WinDotra</a></h3>
+<p>Make Windows yours: Dynamic Island, menu bar and Dock, live wallpapers, widgets.</p>
+<div class="acts"><a class="btn" href="/windotra/">Open</a><a class="btn soft" href="https://github.com/Realdoy/windotra">GitHub</a><a class="btn soft" href="https://github.com/Realdoy/windotra/releases">Downloads</a></div>
+</article>
 </div>
-<p class="note">Windows 10 and 11. Linux: Ubuntu 22.04 or newer (.deb).<br>Mac beta: macOS 14 or newer. Your Mac blocks it the first time: choose Open Anyway in System Settings › Privacy &amp; Security.</p>
-<ul>
-<li><a href="/seek/">Seek website</a></li>
-<li><a href="/seek/de/" hreflang="de" lang="de">Deutsch</a></li>
-<li><a href="https://github.com/Realdoy/seek">Source code</a></li>
-<li><a href="https://github.com/Realdoy/seek/releases/latest">Latest release</a></li>
-<li><a href="https://www.youtube.com/channel/UCx6TN0VrJSPaYgSA88eUklw">YouTube</a></li>
-<li><a href="https://discord.gg/Snkk3RZRbJ">Discord</a></li>
-<li><a href="https://ko-fi.com/realdoy">Buy us a coffee</a></li>
-</ul>
+<h2>Join in</h2>
+<div class="more">
+<a href="https://discord.gg/Snkk3RZRbJ"><b>Discord</b><span>News, help, ideas and bugs</span></a>
+<a href="https://www.youtube.com/@Seek_Browser"><b>YouTube</b><span>Short videos of what's new</span></a>
+<a href="https://ko-fi.com/realdoy"><b>Buy us a coffee</b><span>It keeps Seek free</span></a>
+</div>
 </main>
+<footer>Made by Seek. <a href="/seek/de/" hreflang="de" lang="de">Seek Browser auf Deutsch</a></footer>
 <script>
-// Point the buttons at the newest files; without this they download 2.0.1.
-fetch("https://api.github.com/repos/Realdoy/seek/releases?per_page=30").then(r => r.ok ? r.json() : []).then(list => {
-  const files = list.filter(r => !r.draft && !r.prerelease).flatMap(r => r.assets);
-  for (const [id, re] of [["win", /-setup\.exe$/i], ["linux", /_amd64\.deb$/i], ["mac", /\.dmg$/i]]) {
-    const f = files.find(a => re.test(a.name));
-    if (f) document.getElementById(id).href = f.browser_download_url;
+// Every new public project on GitHub gets a card here by itself. Names and texts come from discord.json if it is listed there.
+const el = (tag, props, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const web = u => /^https:\/\//.test(u || "") ? u : "";
+const get = u => fetch(u).then(r => r.ok ? r.json() : Promise.reject(r.status));
+async function repos() {  // GitHub allows few questions per hour, so the answer is kept for 10 minutes
+  try { const k = JSON.parse(sessionStorage.repos); if (Date.now() - k.at < 6e5) return k.list; } catch {}
+  const list = (await get("https://api.github.com/users/Realdoy/repos?per_page=100&sort=created"))
+    .map(({ name, description, homepage, html_url, fork, archived, created_at }) => ({ name, description, homepage, html_url, fork, archived, created_at }));
+  try { sessionStorage.repos = JSON.stringify({ at: Date.now(), list }); } catch {}
+  return list;
+}
+Promise.all([repos(), get("/discord.json").catch(() => ({}))]).then(([list, cfg]) => {
+  const box = document.querySelector(".apps");
+  const there = new Set([...box.children].map(c => c.dataset.repo));
+  const skip = new Set(cfg.skip || ["realdoy.github.io"]);
+  for (const r of list) {
+    if (r.fork || r.archived || skip.has(r.name) || there.has(r.name)) continue;
+    const p = (cfg.projects || {})[r.name] || {};
+    const name = p.name || r.name.replace(/[-_]+/g, " ").replace(/\b[a-z]/g, c => c.toUpperCase());
+    const site = web(r.homepage) || web(p.website);
+    const title = el("h3", {}, el("a", { href: site || r.html_url, textContent: name }));
+    if (Date.now() - new Date(r.created_at) < 30 * 864e5) title.append(el("span", { className: "new", textContent: "New" }));
+    const acts = el("div", { className: "acts" });
+    if (site) acts.append(el("a", { className: "btn", href: site, textContent: "Open" }));
+    acts.append(el("a", { className: site ? "btn soft" : "btn", href: r.html_url, textContent: "GitHub" }));
+    const card = el("article", { className: "app" }, el("div", { className: "letter", textContent: name[0] }), title,
+      el("p", { textContent: p.about || r.description || "" }), acts);
+    card.dataset.repo = r.name;
+    box.append(card);
   }
 }).catch(() => {});
 </script>

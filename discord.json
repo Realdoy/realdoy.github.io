@@ -4,7 +4,7 @@
   "bot": {
     "avatar": "https://realdoy.github.io/discord-logo.png",
     "banner": "https://realdoy.github.io/discord-banner.png",
-    "about": "The bot of Seek. It posts new versions, videos and links, and answers your bug posts.\n\nEverything from Seek is free and open source: https://realdoy.github.io/seek/"
+    "about": "The bot of Seek. It posts new versions, videos and links, and answers your bug posts.\n\nEverything from Seek is free and open source: https://realdoy.github.io/"
   },
   "youtube": [
     "UCx6TN0VrJSPaYgSA88eUklw"
@@ -50,6 +50,7 @@
     }
   },
   "everywhere": [
+    "Website: https://realdoy.github.io/",
     "YouTube: https://www.youtube.com/@Seek_Browser",
     "TikTok: https://www.tiktok.com/@barry_mcsteal",
     "GitHub: https://github.com/Realdoy",
@@ -65,6 +66,11 @@
       "channel": "Seek Phone/updates",
       "date": "2026-12-23T00:00:00Z",
       "text": "**Claude Phone is now Seek Phone.** Same project, new name. Old links still work.\nhttps://realdoy.github.io/seek-phone/"
+    },
+    {
+      "channel": "announcements",
+      "date": "2026-12-23T00:30:00Z",
+      "text": "**Seek has a new home page.** All our apps in one place, and every new project shows up there by itself.\nhttps://realdoy.github.io/"
     }
   ],
   "server": {
