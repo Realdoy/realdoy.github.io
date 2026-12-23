@@ -1,5 +1,10 @@
 {
   "goal": 10000,
-  "count": 0,
-  "names": []
+  "count": 1,
+  "people": [
+    {
+      "name": "Joschy",
+      "says": "Make \"Seek x BitBold\" pls"
+    }
+  ]
 }

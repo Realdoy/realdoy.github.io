@@ -13,6 +13,7 @@
 <meta property="og:url" content="https://realdoy.github.io/one-dollar/">
 <meta property="og:image" content="https://realdoy.github.io/one-dollar/og.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@SeekBrowser">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/logo.png">
 <meta name="theme-color" content="#f1d9c3">
@@ -38,9 +39,14 @@ h1 { font-size: clamp(38px, 5.4vw, 60px); font-weight: 600; letter-spacing: -.04
 .btn.soft { background: #fff; color: #111; }
 .btn.soft:hover { background: #fbf1e8; }
 .plane { position: relative; aspect-ratio: 234 / 221; }
-canvas { display: block; width: 100%; height: 100%; }
+canvas { position: absolute; inset: -12px; width: calc(100% + 24px); height: calc(100% + 24px); } /* 12px around, so dots at the edge stay round */
 #next { position: absolute; transform: translate(14px, -50%); font-size: 15px; font-weight: 600; white-space: nowrap; }
-#next[hidden] { display: none; }
+#next[hidden], #tip[hidden] { display: none; }
+canvas.hit { cursor: pointer; }
+#tip { position: absolute; z-index: 1; width: max-content; max-width: min(260px, 70%); padding: 10px 14px; border-radius: 14px; background: #111; color: #fff; font-size: 15px; line-height: 1.4; overflow-wrap: anywhere; pointer-events: none; }
+#tip b, #tip span { display: block; }
+#tip b { font-weight: 600; }
+#tip span { color: #d9d9d6; }
 section { padding-top: 72px; }
 h2 { font-size: clamp(26px, 3.4vw, 34px); font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
 .two { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 16px 48px; }
@@ -51,7 +57,10 @@ h2 { font-size: clamp(26px, 3.4vw, 34px); font-weight: 600; letter-spacing: -.03
 .apps b { font-weight: 600; }
 .apps span, .soft-text { color: #5c5c61; }
 .wall { margin-top: 28px; background: #1fe0a0; border-radius: 28px; padding: clamp(28px, 5vw, 56px); }
-#names { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: clamp(20px, 2.6vw, 28px); font-weight: 600; letter-spacing: -.02em; line-height: 1.35; overflow-wrap: anywhere; }
+#names { list-style: none; display: flex; flex-wrap: wrap; gap: 18px 36px; font-size: clamp(20px, 2.6vw, 28px); font-weight: 600; letter-spacing: -.02em; line-height: 1.35; overflow-wrap: anywhere; }
+#names button { display: block; padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
+#names button:hover { text-decoration: underline; text-underline-offset: 4px; }
+#names span { display: block; max-width: 34ch; font-size: 16px; font-weight: 400; letter-spacing: -.006em; }
 footer { color: #5c5c61; font-size: 15px; padding-top: 64px; padding-bottom: 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; }
 footer a { padding: 6px 0; }
 :focus-visible { outline: 3px solid #111; outline-offset: 3px; }
@@ -76,7 +85,7 @@ footer a { padding: 6px 0; }
 <p class="count" id="count" aria-live="polite">Goal: 10,000 people</p>
 <p class="acts"><a class="btn" href="https://ko-fi.com/realdoy">Give $1 or more</a><button class="btn soft" type="button" id="share">Share this page</button></p>
 </div>
-<div class="plane"><canvas id="plane" role="img" aria-label="The Seek paper plane, made of 10,000 dots"></canvas><span id="next" hidden>Your dot</span></div>
+<div class="plane"><canvas id="plane" role="img" aria-label="The Seek paper plane, made of 10,000 dots"></canvas><span id="next" hidden>Your dot</span><div id="tip" role="status" hidden></div></div>
 </main>
 </div>
 <div class="in">
@@ -96,19 +105,20 @@ footer a { padding: 6px 0; }
 <div class="two">
 <h2>The wall</h2>
 <div>
-<p>Want your name here? Write “wall” and the name to show in your Ko-fi message. A nickname is fine. Without that, you only become a dot.</p>
-<p class="soft-text">We count by hand, so your dot can take a while to appear. One person is one dot, whatever they give.</p>
+<p>Every dot is a person. Point at one, or tap it, to see who it is and what they said.</p>
+<p>Yours shows the name and message you leave on Ko-fi. A nickname is fine. Make the message private there, and you stay a dot without a name.</p>
+<p class="soft-text">We look at every message first, so your dot can take a while to appear. One person is one dot, whatever they give.</p>
 </div>
 </div>
 <div class="wall"><ul id="names"><li>The first name could be yours.</li></ul></div>
 </section>
-<footer><span>Made by Seek</span><a href="https://ko-fi.com/realdoy">Buy us a coffee</a><a href="https://discord.gg/Snkk3RZRbJ">Discord</a><a href="https://github.com/Realdoy">GitHub</a></footer>
+<footer><span>Made by Seek</span><a href="https://ko-fi.com/realdoy">Buy us a coffee</a><a href="https://discord.gg/Snkk3RZRbJ">Discord</a><a href="https://x.com/SeekBrowser">X</a><a href="https://github.com/Realdoy">GitHub</a></footer>
 </div>
 <script>
 {
 const $ = id => document.getElementById(id);
 const shape = [[0,98],[234,0],[143,221],[118,146],[36,200],[122,110],[141,167],[147,80]];
-let goal = 10000, count = 0, loaded = false, dots = [], step = 1;
+let goal = 10000, count = 0, loaded = false, dots = [], step = 1, people = [], shown = -1;
 
 // Dots on a square grid inside the plane, for a given distance between them
 function grid(d) {
@@ -125,22 +135,35 @@ function grid(d) {
   }
   return out;
 }
-// Finds the distance that gives one dot per person; they fill from the tail to the tip
+// Finds the distance that gives one dot per person. The first is the tip of the plane, the others land all over it,
+// so every early dot has room around it. A person keeps their dot for good.
 function build() {
   let lo = .2, hi = 60;
   for (let i = 0; i < 30; i++) { const mid = (lo + hi) / 2; if (grid(mid).length >= goal) lo = mid; else hi = mid; }
   step = lo;
-  dots = grid(lo).sort((a, b) => (a[0] - a[1]) - (b[0] - b[1])).slice(-goal);
+  const line = grid(lo).sort((a, b) => (a[0] - a[1]) - (b[0] - b[1])).slice(-goal), n = line.length;
+  const gcd = (a, b) => b ? gcd(b, a % b) : a;
+  let jump = Math.max(1, Math.round(n * .618));
+  while (gcd(jump, n) > 1) jump++;
+  dots = line.map((_, i) => line[(n - 1 + i * jump) % n]);
 }
 function draw() {
   const c = $("plane"), w = c.clientWidth, h = c.clientHeight, r = window.devicePixelRatio || 1;
-  if (!w) return;
+  if (w <= 24) return;
   c.width = Math.round(w * r); c.height = Math.round(h * r);
-  const g = c.getContext("2d"), k = c.width / 234, s = step * k * .72;
-  dots.forEach(([x, y], i) => {
-    g.fillStyle = i < count ? "#111" : "#c08a5f";
-    g.fillRect(x * k - s / 2, y * k - s / 2, s, s);
-  });
+  const g = c.getContext("2d"), k = (w - 24) * r / 234, s = step * k * .72;
+  g.translate(12 * r, 12 * r);
+  g.fillStyle = "#c08a5f";
+  for (const [x, y] of dots.slice(count)) g.fillRect(x * k - s / 2, y * k - s / 2, s, s);
+  // People are big dots while they are few, and shrink to the grid as the plane fills up
+  const big = Math.max(s / 2, Math.min(6 * r, 60 * r / Math.sqrt(count || 1)));
+  g.fillStyle = "#111";
+  for (const [x, y] of dots.slice(0, count)) { g.beginPath(); g.arc(x * k, y * k, big, 0, 7); g.fill(); }
+  if (shown >= 0) {
+    const [x, y] = dots[shown];
+    g.beginPath(); g.arc(x * k, y * k, Math.max(big, 5 * r) + 3 * r, 0, 7); g.fill();
+    g.fillStyle = "#fff"; g.beginPath(); g.arc(x * k, y * k, Math.max(big, 5 * r) - r, 0, 7); g.fill();
+  }
   const next = dots[count], tag = $("next");
   tag.hidden = !loaded || !next || count >= goal / 100;
   if (loaded && next) {
@@ -149,6 +172,30 @@ function draw() {
     tag.style.left = next[0] / 234 * 100 + "%"; tag.style.top = next[1] / 221 * 100 + "%";
   }
 }
+// The bubble with a person's name and words. Texts come from strangers: they only ever go in as text
+function show(i) {
+  if (i === shown) return;
+  shown = i;
+  const tip = $("tip");
+  tip.hidden = i < 0;
+  if (i >= 0) {
+    const [x, y] = dots[i], p = people[i] || {}, el = (t, text) => Object.assign(document.createElement(t), { textContent: text });
+    tip.replaceChildren(el("b", p.name || "Someone kind"), ...(p.says ? [el("span", p.says)] : []));
+    tip.style.left = x > 117 ? "auto" : x / 234 * 100 + "%";
+    tip.style.right = x > 117 ? (1 - x / 234) * 100 + "%" : "auto";
+    tip.style.top = y > 110 ? "auto" : `calc(${y / 221 * 100}% + 16px)`;
+    tip.style.bottom = y > 110 ? `calc(${(1 - y / 221) * 100}% + 16px)` : "auto";
+  }
+  draw();
+}
+function near(e) {
+  const box = $("plane").getBoundingClientRect(), k = (box.width - 24) / 234, x = (e.clientX - box.left - 12) / k, y = (e.clientY - box.top - 12) / k;
+  let best = -1, far = (e.pointerType === "mouse" ? 12 : 24) / k;
+  for (let i = 0; i < Math.min(count, dots.length); i++) { const d = Math.hypot(dots[i][0] - x, dots[i][1] - y); if (d < far) { far = d; best = i; } }
+  return best;
+}
+$("plane").onpointermove = e => { if (e.pointerType !== "mouse") return; const i = near(e); $("plane").classList.toggle("hit", i >= 0); if (i >= 0) show(i); };
+$("plane").onpointerdown = e => show(near(e));
 build();
 new ResizeObserver(draw).observe($("plane"));
 
@@ -156,13 +203,21 @@ fetch("supporters.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : Prom
   const g = Math.floor(d.goal), n = Math.floor(d.count);
   if (!(g > 0) || !(n >= 0)) throw new Error("supporters.json needs a goal and a count");
   if (g !== goal) { goal = g; build(); }
-  count = n; loaded = true;
+  count = Math.min(n, dots.length); loaded = true;
+  people = Array.isArray(d.people) ? d.people.slice(0, count) : [];
   const b = document.createElement("b");
   b.textContent = count.toLocaleString("en-US");
   $("count").replaceChildren(b, ` of ${goal.toLocaleString("en-US")} people so far`);
   $("plane").setAttribute("aria-label", `The Seek paper plane made of dots, ${count} of ${goal} filled`);
-  if (Array.isArray(d.names) && d.names.length)
-    $("names").replaceChildren(...d.names.map(t => Object.assign(document.createElement("li"), { textContent: t })));
+  const named = people.map((p, i) => [p, i]).filter(([p]) => p && p.name);
+  if (named.length) $("names").replaceChildren(...named.map(([p, i]) => {
+    const li = document.createElement("li"), b = Object.assign(document.createElement("button"), { type: "button", textContent: p.name });
+    b.onclick = () => { show(i); $("plane").scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); };
+    li.append(b);
+    if (p.says) li.append(Object.assign(document.createElement("span"), { textContent: p.says }));
+    return li;
+  }));
+  if (named.length) show(named.at(-1)[1]); // the newest one says hello
   draw();
 }).catch(e => console.warn("Count not loaded:", e));
 
