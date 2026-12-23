@@ -66,5 +66,160 @@
       "date": "2026-12-23T00:00:00Z",
       "text": "**Claude Phone is now Seek Phone.** Same project, new name. Old links still work.\nhttps://realdoy.github.io/seek-phone/"
     }
-  ]
+  ],
+  "server": {
+    "Start here": [
+      {
+        "name": "welcome",
+        "emoji": "👋",
+        "topic": "What Seek is and where to find things",
+        "readonly": true
+      },
+      {
+        "name": "rules",
+        "emoji": "📜",
+        "topic": "Short and simple",
+        "readonly": true
+      },
+      {
+        "name": "roles",
+        "emoji": "🎭",
+        "topic": "Pick what you want to hear about",
+        "readonly": true
+      },
+      {
+        "name": "announcements",
+        "emoji": "📢",
+        "topic": "Big news from Seek",
+        "readonly": true
+      },
+      {
+        "name": "links",
+        "emoji": "🔗",
+        "topic": "All websites, downloads and channels",
+        "readonly": true
+      },
+      {
+        "name": "videos",
+        "emoji": "🎬",
+        "topic": "New videos show up here by themselves",
+        "readonly": true
+      },
+      {
+        "name": "support-us",
+        "emoji": "☕",
+        "topic": "Seek is free. A coffee keeps it going.",
+        "readonly": true
+      }
+    ],
+    "Community": [
+      {
+        "name": "general",
+        "emoji": "💬",
+        "topic": "Talk about anything"
+      },
+      {
+        "name": "ideas",
+        "emoji": "💡",
+        "topic": "What should Seek make or change?"
+      },
+      {
+        "name": "showcase",
+        "emoji": "✨",
+        "topic": "Show your setup, your theme or what you built"
+      }
+    ],
+    "project_emoji": {
+      "updates": "🚀",
+      "links": "🔗",
+      "bugs": "🐛",
+      "chat": "💬",
+      "voice": "🔊"
+    },
+    "roles": [
+      {
+        "name": "Supporter",
+        "color": "FF5E5B",
+        "hoist": true
+      },
+      {
+        "name": "Seek Browser",
+        "color": "3B82F6",
+        "emoji": "🌐"
+      },
+      {
+        "name": "Seek Phone",
+        "color": "1FE0A0",
+        "emoji": "📞"
+      },
+      {
+        "name": "WinDotra",
+        "color": "5E5CE6",
+        "emoji": "🪟"
+      },
+      {
+        "name": "Videos",
+        "color": "FF9F0A",
+        "emoji": "🎬"
+      },
+      {
+        "name": "Member",
+        "color": "A1A1A6"
+      }
+    ],
+    "hello": "Good to have you here.\n\n- Read the {#rules}, they are short\n- Pick your roles in {#roles}\n- Say hi right here",
+    "cards": [
+      {
+        "channel": "welcome",
+        "title": "Welcome to Seek",
+        "banner": true,
+        "text": "We make small, free and open-source apps.\n\n**🌐 Seek Browser**: a small, quiet browser\n**📞 Seek Phone**: Claude calls you, and you can call Claude\n**🪟 WinDotra**: makes Windows yours\n\n**Where to go**\n- {#rules}: please read them first\n- {#roles}: pick what you want to hear about\n- {#general}: talk with everyone\n- {#ideas}: tell us what to make next\n\nEvery app has its own section below, with updates, links, bugs and a chat.",
+        "buttons": [
+          [
+            "Website",
+            "https://realdoy.github.io/"
+          ],
+          [
+            "GitHub",
+            "https://github.com/Realdoy"
+          ],
+          [
+            "YouTube",
+            "https://www.youtube.com/@Seek_Browser"
+          ]
+        ]
+      },
+      {
+        "channel": "rules",
+        "title": "Rules",
+        "text": "**1. Be kind.** No insults, no hate, no harassment.\n**2. No spam.** No ads and no unasked direct messages.\n**3. Keep it clean.** Nothing sexual, violent or illegal.\n**4. Stay safe.** Never share passwords, keys or private details, yours or anyone else's. We will never ask for them.\n**5. Right place.** Bugs go into the bugs forum of the app.\n\nWhoever breaks the rules can be removed. [Discord's own rules](https://discord.com/guidelines) count here too."
+      },
+      {
+        "channel": "roles",
+        "title": "Pick your roles",
+        "pick": true,
+        "text": "Click an emoji below and we tell you when there is something new. Click it again to stop.\n\n🌐 Seek Browser\n📞 Seek Phone\n🪟 WinDotra\n🎬 Videos\n\nIt can take up to a minute. The Member role comes by itself when you join."
+      },
+      {
+        "channel": "support-us",
+        "title": "Buy us a coffee",
+        "url": "https://ko-fi.com/realdoy",
+        "text": "Everything from Seek is free and open source. If you like it, a coffee helps us keep going.\n\nNo money? Telling a friend or giving us a star on GitHub helps just as much.",
+        "buttons": [
+          [
+            "Buy us a coffee",
+            "https://ko-fi.com/realdoy"
+          ],
+          [
+            "Website",
+            "https://realdoy.github.io/"
+          ],
+          [
+            "GitHub",
+            "https://github.com/Realdoy"
+          ]
+        ]
+      }
+    ]
+  }
 }
