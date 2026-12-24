@@ -94,11 +94,6 @@
       "channel": "Seek Phone/updates",
       "date": "2026-12-23T17:00:00Z",
       "text": "**Seek Phone got an update.**\n• Ask on the phone which Claude chats are open and what they're working on, or pass something on to one of them\n• Your PC can ring you by itself when a chat is done, failed or waits for you\n• New plugin: type `/seek-phone` in a Claude Code chat and that chat always calls you\nhttps://github.com/Realdoy/seek-phone\nhttps://realdoy.github.io/seek-phone/"
-    },
-    {
-      "channel": "announcements",
-      "date": "2026-12-24T19:09:44Z",
-      "text": "**We're turning Luxembourg into a video game.** This is the very first version of LUXDRIVE: only the old town so far, and not playable yet. Which street should we add next?\nhttps://youtu.be/B9oGy3dWAUo\nhttps://www.tiktok.com/@barry_mcsteal/video/7722949537769393431"
     }
   ],
   "server": {
