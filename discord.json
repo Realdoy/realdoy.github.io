@@ -26,6 +26,7 @@
       "links": [
         "Downloads: https://github.com/Realdoy/seek/releases",
         "YouTube: https://www.youtube.com/@Seek_Browser",
+        "Instagram: https://www.instagram.com/seek_browser/",
         "X: https://x.com/SeekBrowser",
         "Buy us a coffee: https://ko-fi.com/realdoy"
       ],
@@ -54,6 +55,7 @@
   "everywhere": [
     "Website: https://realdoy.github.io/",
     "YouTube: https://www.youtube.com/@Seek_Browser",
+    "Instagram: https://www.instagram.com/seek_browser/",
     "X: https://x.com/SeekBrowser",
     "TikTok: https://www.tiktok.com/@barry_mcsteal",
     "GitHub: https://github.com/Realdoy",
@@ -241,6 +243,10 @@
           [
             "YouTube",
             "https://www.youtube.com/@Seek_Browser"
+          ],
+          [
+            "Instagram",
+            "https://www.instagram.com/seek_browser/"
           ]
         ]
       },
