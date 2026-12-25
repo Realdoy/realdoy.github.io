@@ -96,6 +96,11 @@
       "channel": "Seek Phone/updates",
       "date": "2026-12-23T17:00:00Z",
       "text": "**Seek Phone got an update.**\n• Ask on the phone which Claude chats are open and what they're working on, or pass something on to one of them\n• Your PC can ring you by itself when a chat is done, failed or waits for you\n• New plugin: type `/seek-phone` in a Claude Code chat and that chat always calls you\nhttps://github.com/Realdoy/seek-phone\nhttps://realdoy.github.io/seek-phone/"
+    },
+    {
+      "channel": "announcements",
+      "date": "2026-12-25T08:26:00Z",
+      "text": "**Seek is on Instagram.** Follow us for news about our apps.\nhttps://www.instagram.com/seek_browser/"
     }
   ],
   "server": {
