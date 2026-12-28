@@ -1,10 +1,10 @@
 {
   "github": "Realdoy",
-  "logo": "https://realdoy.github.io/seek/logo.png",
+  "logo": "https://seek.lu/seek/logo.png",
   "bot": {
-    "avatar": "https://realdoy.github.io/discord-logo.png",
-    "banner": "https://realdoy.github.io/discord-banner.png",
-    "about": "The bot of Seek. It posts new versions, videos and links, and answers your bug posts.\n\nEverything from Seek is free and open source: https://realdoy.github.io/"
+    "avatar": "https://seek.lu/discord-logo.png",
+    "banner": "https://seek.lu/discord-banner.png",
+    "about": "The bot of Seek. It posts new versions, videos and links, and answers your bug posts.\n\nEverything from Seek is free and open source: https://seek.lu/"
   },
   "youtube": [
     "UCx6TN0VrJSPaYgSA88eUklw"
@@ -30,17 +30,17 @@
         "X: https://x.com/SeekBrowser",
         "Buy us a coffee: https://ko-fi.com/realdoy"
       ],
-      "website": "https://realdoy.github.io/seek/"
+      "website": "https://seek.lu/seek/"
     },
     "seek-phone": {
       "name": "Seek Phone",
       "about": "Claude calls you when a task is done, and you can call Claude any time. Free and open source. You need your own little server (Linux + Docker) and a paid Claude plan.",
       "links": [
-        "Auf Deutsch: https://realdoy.github.io/seek-phone/de/",
+        "Auf Deutsch: https://seek.lu/seek-phone/de/",
         "No server of your own? Tell us: https://github.com/Realdoy/seek-phone/issues/1",
         "Buy us a coffee: https://ko-fi.com/realdoy"
       ],
-      "website": "https://realdoy.github.io/seek-phone/"
+      "website": "https://seek.lu/seek-phone/"
     },
     "windotra": {
       "name": "WinDotra",
@@ -49,11 +49,11 @@
         "Downloads: https://github.com/Realdoy/windotra/releases",
         "Buy us a coffee: https://ko-fi.com/realdoy"
       ],
-      "website": "https://realdoy.github.io/windotra/"
+      "website": "https://seek.lu/windotra/"
     }
   },
   "everywhere": [
-    "Website: https://realdoy.github.io/",
+    "Website: https://seek.lu/",
     "YouTube: https://www.youtube.com/@Seek_Browser",
     "Instagram: https://www.instagram.com/seek_browser/",
     "X: https://x.com/SeekBrowser",
@@ -239,7 +239,7 @@
         "buttons": [
           [
             "Website",
-            "https://realdoy.github.io/"
+            "https://seek.lu/"
           ],
           [
             "GitHub",
@@ -278,7 +278,7 @@
           ],
           [
             "Website",
-            "https://realdoy.github.io/"
+            "https://seek.lu/"
           ],
           [
             "GitHub",
