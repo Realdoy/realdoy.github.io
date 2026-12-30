@@ -16,6 +16,7 @@ if(choice){
 }
 const plan=document.getElementById("plan");
 if(plan){
+ if(new URLSearchParams(location.search).get("plan")==="hosting")plan.value="hosting";
  const by=id=>document.getElementById(id);
  const euro=n=>n.toLocaleString("en-IE",{style:"currency",currency:"EUR",minimumFractionDigits:0});
  function calculate(){
