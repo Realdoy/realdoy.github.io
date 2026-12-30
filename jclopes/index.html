@@ -3,6 +3,353 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>JCLopes · 10 propositions</title>
-<link rel="stylesheet" href="style.css">
-<script defer src="copy.js"></script><script defer src="main.js"></script></head>
-<body><main></main><dialog></dialog></body></html>
+<style>
+@font-face{font-family:Jost;src:url(jost.woff2)}
+*{box-sizing:border-box}
+body{margin:0;--paper:#f8f4e9;--ink:#172b23;--hi:#c74619;background:var(--paper);color:var(--ink);font:18px/1.35 Jost,Arial,sans-serif;overflow-wrap:anywhere}
+h1,h2,p{margin:0}h1,h2{font-size:clamp(42px,6.6vw,112px);line-height:.99;letter-spacing:-.05em;text-wrap:balance;font-weight:550;hyphens:auto}
+h2{font-size:clamp(32px,4.2vw,70px)}p{max-width:45ch;margin:1em 0}
+a,button,summary{cursor:pointer;color:inherit;text-decoration:none}
+button{border:none;background:none;padding:0;text-align:left;font:inherit}
+a:hover,button:hover,summary:hover{text-decoration:underline;text-underline-offset:.2em}
+img{display:block;width:100%;height:auto;object-fit:cover}
+small,.bar{font:13px/1.4 monospace;text-transform:uppercase;letter-spacing:.06em}
+header,footer,.bar,nav,.strip button,.proofs span{display:flex;align-items:center;justify-content:space-between}
+header,footer{margin:0 5vw;padding:16px 0;gap:2vw;border-bottom:1px solid}
+header strong,footer strong{font:900 clamp(24px,3vw,56px)/1 Arial;letter-spacing:-.085em}
+header small{margin-right:auto}nav a,.bar a{display:inline-grid;place-items:center;min-height:44px;min-width:40px;font-size:15px}
+[aria-current]{text-decoration:underline;text-underline-offset:5px;font-weight:bold}
+.bar{background:#161817;color:white;padding:0 3vw;letter-spacing:0;position:sticky;top:0;z-index:5}
+.bar>a{display:flex}.bar span{color:#ccc}.bar div{white-space:nowrap}
+section,.stage{padding:4vw 5vw}section{scroll-margin:44px}
+.action{display:inline-block;background:var(--ink);color:var(--paper);padding:14px 22px;margin-top:24px;font:600 18px Jost}
+#work,#project,.drawers,.plan,.book,.post{display:grid;grid-template-columns: 2fr 3fr;gap:5vw;align-items:start}
+#work{padding:6vw 0 2vw}#project{border-top:1px solid;grid-template-columns:1fr 1fr}
+#project p{font-size:16px}select,textarea,output{width:100%;font:inherit;margin:8px 0 16px;padding:12px;background:var(--paper);color:inherit;border:1px solid;border-radius:0}
+output:not(:empty){display:block}textarea{display:block;resize:vertical}
+.strip button{width:100%;border-top:1px solid;padding:12px 0;font-size:clamp(21px,2.1vw,38px)}
+dialog{background:var(--paper);color:inherit;width:min(94vw,560px);max-width:96vw;border:none;padding:22px;max-height:90dvh}
+dialog form{text-align:right;position:sticky;top:0}dialog button{background:var(--ink);color:var(--paper);padding:12px 20px}
+dialog img{max-height:40vh;margin:-20px 0 20px}dialog::backdrop{background:#101010b8}pre{white-space:pre-wrap;font:inherit}
+.index{--paper:#f1efe9;--ink:#1f2121}
+.index h1{max-width:16ch;margin-top:20px}.index section{padding-bottom:2vw}
+.proofs{display:grid;grid-template-columns:repeat(2,1fr);gap:4vw 2.5vw;padding:0 5vw 6vw}
+.proofs img{border:1px solid #0002;transition:transform .25s}.proofs a:hover img{transform:translateY(-4px)}
+.proofs span{padding:12px 0;font-size:24px}.proofs b{margin-left:auto}.proofs em{font:16px monospace;margin-right:18px}
+.v1{--paper:#fff1d8;--ink:#863717;font-family:Georgia}
+.arches h1{font-weight:400;text-align:center;max-width:17ch;margin:auto;font-style:italic}
+.arches>div{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:2vw;align-items:end;margin:3vw auto 0}
+.arches img{border-radius:50% 50% 0 0;aspect-ratio:1.04}
+.arches span{display:block;font-size:clamp(18px,2.4vw,36px);padding-top:12px}
+.v2{--ink:#402616;--paper:#ede3d2}
+.drawers{grid-template-columns:1fr 1.26fr}.drawers h1,.plan h1,.book h1,.post h1{font-size:clamp(42px,5.6vw,100px);margin-top:24px}
+.drawers details{border:2px solid;border-bottom:6px solid;background:#f8f0df}
+summary{list-style:none;padding:18px;font-size:clamp(20px,2vw,36px);font-weight:600}
+summary:after{content:'';float:right;width:14%;border:4px solid;border-top:none;height:9px;margin:10px 0}
+[open] summary{background:#5b321e;color:white}
+details button{display:flex;align-items:center;width:100%;gap:16px;padding:12px}details img{width:48%}
+.v3{--paper:#133ea1;--ink:#fbf9ed;font-family:monospace}
+.v3 .stage{background:linear-gradient(#fff1 1px,transparent 1px),linear-gradient(90deg,#fff1 1px,transparent 1px);background-size:27px 27px}
+.plan h1{font-family:Jost}.plot{display:grid;grid-template-columns:repeat(3,1fr);border:4px solid}
+.plot button{border:2px solid;min-height:13vw;padding:1vw;display:grid;align-content:space-between}
+.plot button:nth-child(1),.plot button:nth-child(4),.plot button:nth-child(5){grid-column:span 2}
+.plot button:hover,.plot button:focus{background:#ffde78;color:#122754}.plot b{justify-self:end;font-size:26px}
+.v4{--paper:#fcf9f2;--ink:#211d19;font-family:Georgia}
+.mag{display:grid;grid-template-columns:4fr 5fr;position:relative}
+.mag img{grid-area:1/2/4/3}.mag h1{font:normal 11.6vw/.85 Georgia;letter-spacing:-.075em;grid-area:2/1/3/3;z-index:1;align-self:start;pointer-events:none}
+.mag i{color:#ba3917}.mag aside{align-self:end;width:86%}.mag button{border-bottom:1px solid;padding:10px 0}
+.v5{--paper:#f2d743;--ink:#201910}
+.stairs{position:relative}.stairs h1{width:49%;font-size:5.5vw;font-weight:800}
+.stairs button{display:flex;align-items:center;gap:2vw;width:60%;margin-left:auto;border-top:4px solid;border-left:4px solid;padding-left:1.4vw;font-size:2.4vw;font-weight:600}
+.stairs button:first-of-type{margin-top:-7vw;width:48%}
+.stairs button:nth-child(4){width:70%}.stairs button:nth-child(5){width:80%}.stairs button:nth-child(6){width:90%}.stairs button:last-child{width:100%}
+.stairs img{width:16vw;height:8vw;margin-left:auto}.stairs button:hover{background:#201910;color:#f2d743}
+.v6{--paper:#161918;--ink:#deff75;font-family:monospace}
+.laser h1{font-size:5vw;max-width:22ch}
+.rail{display:flex;gap:1vw;margin:4vw 0}
+.rail button{flex:1;min-width:0;transition:flex .3s}.rail button:is(:hover,:focus-visible){flex:2}
+.rail img{height:27vw;border-bottom:4px solid #ff5838;margin-bottom:12px}
+.v7{--paper:#14302d;--ink:#ffeec9}
+.mosaic{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.mosaic h1{grid-area:1/2/2/4;align-self:center;padding:1vw;font-size:4.7vw}
+.mosaic button,.home button{position:relative}
+.mosaic span,.home span{position:absolute;bottom:0;left:0;background:var(--paper);padding:10px 15px;font-weight:600}
+.mosaic button:hover span,.home button:hover span{color:var(--paper);background:var(--ink)}
+.v8{--paper:#d9e3ce;--ink:#283c25;font-family:Georgia}
+.post{padding:2vw;grid-template-columns:1.2fr 1fr;background:#fff9e9;box-shadow:0 8px 18px #131c1133;transform:rotate(-1deg);gap:3vw}
+.post>div{position:relative}.post b:not(.strip b){position:absolute;bottom:5%;left:5%;color:white;text-shadow:1px 3px 4px #0008;font:italic 10vw Georgia;letter-spacing:-.07em}
+.post h1{font:italic 4vw/1 Georgia;margin-bottom:2vw}.post .strip button{font-size:1.7vw;border-top:1px dotted}
+.v9{--ink:#233153;--paper:#f9f6ec}
+.book{grid-template-columns:1fr 1fr;background:repeating-linear-gradient(transparent 0 31px,#23315318 31px 32px);border-left:2px solid #c03138;padding:2vw}
+.book h2{font:24px monospace}.book img{width:60%;margin:2vw 0;transform:rotate(-5deg);border:10px solid white;box-shadow:2px 4px 8px #0002}
+.book label{display:flex;align-items:center;gap:16px;cursor:pointer;font-size:clamp(21px,2.3vw,42px);padding:12px 0}
+.book input{width:26px;height:26px;accent-color:#273968;flex:none}
+.v10{--ink:#fff8e4;--paper:#ae2927}
+.home{margin:auto;max-width:1100px}.home h1{text-align:center;font-size:5vw}
+.roof{clip-path:polygon(0 100%,50% 0,100% 100%);height:12vw;background:linear-gradient(125deg,#201e22 46%,#fdf7df 46%);margin-top:2vw}
+.home>div:last-child{display:grid;grid-template-columns:repeat(3,1fr);border:8px solid #201e22;background:#201e22;gap:8px}
+.home button:first-child,.home button:nth-child(5){grid-column:span 2}.home button:last-child{grid-column:span 3}
+.home img{height:21vw}.home span{background:#fff8e4;color:#201e22}
+@media(max-width:760px){
+body{font-size:16px}header{flex-wrap:wrap;padding:10px 0}header small,.bar span{display:none}header>a:nth-of-type(2){font-size:14px}nav a{min-width:32px}
+.bar,.bar a{font-size:12px}.bar a{min-width:34px}
+section,.stage{padding:28px 5vw}
+#work,#project,.drawers,.plan,.book,.post,.proofs{grid-template-columns:1fr;gap:24px}
+.index section{padding-bottom:14px}.proofs span{font-size:20px}
+.arches>div{grid-template-columns:1fr 1fr;margin-top:24px}.arches button:nth-child(2){grid-column:span 2;grid-row:1}.arches button:nth-child(2) img{aspect-ratio:1.4;border-radius:50vw 50vw 0 0}
+.arches span{padding:8px 0}.plot{grid-template-columns:repeat(2,1fr)}.plot button{min-height:110px;padding:10px}
+.mag{display:block}.mag h1{position:relative;font-size:18vw;margin:18px 0}.mag img{height:68vw}
+.stairs h1,.laser h1,.home h1,.post h1,.mosaic h1{font-size:10vw;width:auto;margin-bottom:24px}
+.stairs button,.stairs button:first-of-type{font-size:4.4vw;width:100%!important;margin-top:0}.stairs img{height:20vw;width:21vw}
+.rail{display:grid;grid-template-columns:1fr 1fr;gap:20px 10px}.rail img{height:42vw}
+.mosaic{grid-template-columns:1fr 1fr}.mosaic h1{grid-area:1/1/2/3}
+.mosaic span,.home span{padding:6px;font-size:15px}
+.post{padding:14px;transform:none}.post b:not(.strip b){font-size:18vw}.post .strip button{font-size:18px}
+.book{padding:14px}.book img{display:none}.home img{height:48vw}.home>div:last-child{grid-template-columns:1fr 1fr}.home button:first-child,.home button:nth-child(5),.home button:last-child{grid-column:auto}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(min-width:761px){.mag h1{font-size:9.6vw}}
+@media(max-width:760px){
+.bar{flex-wrap:wrap}
+.bar span{display:block;order:3;flex-basis:100%;text-align:center;padding:0 0 6px;font-size:10px}
+section{scroll-margin:72px}
+}
+.proofs a:target{grid-column:1/-1}
+</style></head>
+<body class="index"><main><header><strong>JCLopes</strong><nav><a aria-current="true" href="?v=0&lang=fr" title="Français">FR</a><a  href="?v=0&lang=de" title="Deutsch">DE</a><a  href="?v=0&lang=lb" title="Lëtzebuergesch">LU</a><a  href="?v=0&lang=en" title="English">EN</a></nav></header><section><small>JCLopes &nbsp; / &nbsp; Warken · Luxembourg</small><h1>Dix façons de visiter la maison.</h1><p>Maquette · Illustrations IA · Aucun envoi</p></section><div class="proofs"><a id="design-1" href="?v=1&amp;lang=fr#design-1"><img width="720" height="480" src="p1.webp" alt=""><span><em>01</em>Les arcades <b>↗</b></span></a><a id="design-2" href="?v=2&amp;lang=fr#design-2"><img width="720" height="480" src="p2.webp" alt=""><span><em>02</em>Les tiroirs <b>↗</b></span></a><a id="design-3" href="?v=3&amp;lang=fr#design-3"><img width="720" height="480" src="p3.webp" alt=""><span><em>03</em>Le plan bleu <b>↗</b></span></a><a id="design-4" href="?v=4&amp;lang=fr#design-4"><img width="720" height="480" src="p4.webp" alt=""><span><em>04</em>La revue <b>↗</b></span></a><a id="design-5" href="?v=5&amp;lang=fr#design-5"><img width="720" height="480" src="p5.webp" alt=""><span><em>05</em>La montée <b>↗</b></span></a><a id="design-6" href="?v=6&amp;lang=fr#design-6"><img width="720" height="480" src="p6.webp" alt=""><span><em>06</em>Le niveau laser <b>↗</b></span></a><a id="design-7" href="?v=7&amp;lang=fr#design-7"><img width="720" height="480" src="p7.webp" alt=""><span><em>07</em>La mosaïque <b>↗</b></span></a><a id="design-8" href="?v=8&amp;lang=fr#design-8"><img width="720" height="480" src="p8.webp" alt=""><span><em>08</em>Carte de Warken <b>↗</b></span></a><a id="design-9" href="?v=9&amp;lang=fr#design-9"><img width="720" height="480" src="p9.webp" alt=""><span><em>09</em>Le carnet de travaux <b>↗</b></span></a><a id="design-10" href="?v=10&amp;lang=fr#design-10"><img width="720" height="480" src="p10.webp" alt=""><span><em>10</em>Sous le même toit <b>↗</b></span></a></div></main><dialog></dialog>
+<script>
+(()=>{
+const copy={
+  "fr": {
+    "name": "Français",
+    "h1": "Qu’est-ce qu’on refait chez vous ?",
+    "ask": "Demander pour ces travaux",
+    "sTitle": "Travaux",
+    "steps": [
+      [
+        "Chapes",
+        "La base plane sur laquelle tout le reste est posé, à l’intérieur comme à l’extérieur."
+      ],
+      [
+        "Carrelage",
+        "Sols et murs, dedans et dehors."
+      ],
+      [
+        "Salles de bains",
+        "Salles de bains clé en main : douche, carrelage et sanitaires."
+      ],
+      [
+        "Escaliers",
+        "Marches et contremarches habillées, dans la maison et au jardin."
+      ],
+      [
+        "Pavés et terrasses",
+        "Allées, cours, entrées et terrasses."
+      ],
+      [
+        "Façades et peinture",
+        "Rénovation de façades, peinture intérieure et extérieure."
+      ]
+    ],
+    "eTitle": "Notre exposition de carrelage",
+    "eText": "Dans l’exposition, les grands carreaux sont rangés à plat dans des tiroirs. D’autres sont montés au mur, comme chez vous.",
+    "close": "Fermer",
+    "cTitle": "Parlez-nous de vos travaux",
+    "f": {
+      "work": "Type de travaux",
+      "place": "Localité",
+      "msg": "Votre projet"
+    }
+  },
+  "de": {
+    "name": "Deutsch",
+    "h1": "Was machen wir bei Ihnen neu?",
+    "ask": "Für diese Arbeiten anfragen",
+    "sTitle": "Arbeiten",
+    "steps": [
+      [
+        "Estrich",
+        "Die ebene Grundlage, auf der alles Weitere liegt, innen wie außen."
+      ],
+      [
+        "Fliesen",
+        "Böden und Wände, drinnen und draußen."
+      ],
+      [
+        "Badezimmer",
+        "Schlüsselfertige Bäder: Dusche, Fliesen und Sanitär."
+      ],
+      [
+        "Treppen",
+        "Verkleidete Tritt- und Setzstufen, im Haus und im Garten."
+      ],
+      [
+        "Pflaster und Terrassen",
+        "Wege, Höfe, Eingänge und Terrassen."
+      ],
+      [
+        "Fassaden und Anstrich",
+        "Fassadenrenovierung, Malerarbeiten innen und außen."
+      ]
+    ],
+    "eTitle": "Unsere Fliesenausstellung",
+    "eText": "In der Ausstellung liegen die großen Fliesen flach in Schubladen. Andere sind an der Wand montiert, so wie bei Ihnen zu Hause.",
+    "close": "Schließen",
+    "cTitle": "Erzählen Sie uns von Ihrem Vorhaben",
+    "f": {
+      "work": "Art der Arbeiten",
+      "place": "Ort",
+      "msg": "Ihr Vorhaben"
+    }
+  },
+  "lb": {
+    "name": "Lëtzebuergesch",
+    "h1": "Wat maache mir bei Iech nei?",
+    "ask": "Fir dës Aarbechten ufroen",
+    "sTitle": "Aarbechten",
+    "steps": [
+      [
+        "Chape",
+        "Déi eebe Basis, op där alles anescht läit, bannen a baussen."
+      ],
+      [
+        "Fliesen",
+        "Biedem a Maueren, bannen a baussen."
+      ],
+      [
+        "Buedzëmmer",
+        "Schlësselfäerdeg Buedzëmmer: Dusch, Fliesen a Sanitär."
+      ],
+      [
+        "Trapen",
+        "Trape verkleeden, am Haus an am Gaart."
+      ],
+      [
+        "Pavéen an Terrassen",
+        "Weeër, Häff, Entréeën an Terrassen."
+      ],
+      [
+        "Fassaden an Usträichen",
+        "Fassade renovéieren, bannen a baussen usträichen."
+      ]
+    ],
+    "eTitle": "Eis Fliesenausstellung",
+    "eText": "An der Ausstellung leien déi grouss Fliese flaach an Tiräng. Anerer sinn un der Mauer montéiert, wéi bei Iech doheem.",
+    "close": "Zoumaachen",
+    "cTitle": "Erzielt eis vun Äre Wënsch",
+    "f": {
+      "work": "Zort vun Aarbechten",
+      "place": "Uertschaft",
+      "msg": "Äre Projet"
+    }
+  },
+  "en": {
+    "name": "English",
+    "h1": "Which part of your home needs work?",
+    "ask": "Ask about this work",
+    "sTitle": "Services",
+    "steps": [
+      [
+        "Screed",
+        "The level base everything else sits on, indoors and out."
+      ],
+      [
+        "Tiling",
+        "Floors and walls, inside and outside."
+      ],
+      [
+        "Bathrooms",
+        "Complete bathrooms: shower, tiles and fittings."
+      ],
+      [
+        "Stairs",
+        "Treads and risers covered, in the house and in the garden."
+      ],
+      [
+        "Paving and terraces",
+        "Paths, yards, entrances and terraces."
+      ],
+      [
+        "Facades and painting",
+        "Facade renovation, painting indoors and outdoors."
+      ]
+    ],
+    "eTitle": "Our tile showroom",
+    "eText": "In the showroom, the large tiles lie flat in drawers. Others are mounted on the wall, the way they would be in your home.",
+    "close": "Close",
+    "cTitle": "Tell us about your project",
+    "f": {
+      "work": "Type of work",
+      "place": "Town",
+      "msg": "Your project"
+    }
+  }
+}
+const q=new URLSearchParams(location.search), n=Number(q.get('v')), langs=Object.keys(copy)
+const lang=langs.includes(q.get('lang'))?q.get('lang'):'fr', t=copy[lang], L=(...strings)=>strings[langs.indexOf(lang)]
+document.documentElement.lang=lang
+const main=document.querySelector('main'), dialog=document.querySelector('dialog')
+const names=['Les arcades','Les tiroirs','Le plan bleu','La revue','La montée','Le niveau laser','La mosaïque','Carte de Warken','Le carnet de travaux','Sous le même toit']
+const num=i=>String(i).padStart(2,'0'), url=(i,l=lang)=>'?v='+i+'&lang='+l
+const gallery=L('Les 10 pistes','Alle 10 Entwürfe','All 10 Entwërf','All 10 designs')
+const demo=L('Maquette · Illustrations IA · Aucun envoi','Entwurf · KI-Bilder · Kein Versand','Entworf · KI-Biller · Kee Versand','Preview · AI illustrations · No messages sent')
+const languages='<nav>'+langs.map(l=>'<a '+(l===lang?'aria-current="true"':'')+' href="'+url(n||0,l)+'" title="'+copy[l].name+'">'+(l=='lb'?'LU':l.toUpperCase())+'</a>').join('')+'</nav>'
+const img=i=>'<img alt="" src="'+i+'.webp" width="504" height="504">'
+const name=i=>t.steps[i][0], info=i=>t.steps[i][1]
+const btn=(i,body)=>'<button data-i="'+i+'" aria-label="'+name(i)+'">'+body+'</button>'
+const order=[2,1,3,4,5,0], map=(fn,arr=order)=>arr.map(fn).join('')
+const title='<h1>'+t.h1+'</h1>', brand='<strong>JCLopes</strong>', town='Warken · Luxembourg'
+const tag='<small>Rénovation JCL &nbsp; / &nbsp; '+town+'</small>'
+const more='<a class="action" href="#work">'+t.sTitle+' ↓</a>'
+const line=i=>btn(i,'<span>'+name(i)+'</span><b>↗</b>')
+const strip=()=>'<div class="strip">'+map(line)+'</div>'
+const all='<a href="'+url(0)+'">▦ &nbsp;'+gallery+'</a>'
+if(!Number.isInteger(n)||n<1||n>10){
+ document.body.className='index'
+ main.innerHTML='<header>'+brand+languages+'</header><section><small>JCLopes &nbsp; / &nbsp; '+town+'</small><h1>'+L('Dix façons de visiter la maison.','Zehn Wege durchs Haus.','Zéng Weeër duerch d’Haus.','Ten ways through the house.')+'</h1><p>'+demo+'</p></section><div class="proofs">'+names.map((a,i)=>'<a href="'+url(i+1)+'"><img width="720" height="480" src="p'+(i+1)+'.webp" alt=""><span><em>'+num(i+1)+'</em>'+a+' <b>↗</b></span></a>').join('')+'</div>'
+}else{
+ document.title=num(n)+' · '+names[n-1]+' — JCLopes'
+ document.body.className='v'+n
+ const head='<header><a href="#top">'+brand+'</a><small>'+town+'</small><a href="#project">Contact ↗</a>'+languages+'</header>'
+ const work='<section id="work"><h2>'+t.sTitle+'</h2>'+strip()+'</section>'
+ const pages=[
+ ()=>'<div class="arches">'+title+'<div>'+map(i=>btn(i,img(i)+'<span>'+name(i)+' ↗</span>'),[1,2,4])+'</div>'+more+'</div>'+work,
+ ()=>'<div class="drawers"><div>'+tag+title+'<p>'+t.eText+'</p></div><div>'+map((i,j)=>'<details '+(!j?'open':'')+'><summary>'+num(j+1)+' &nbsp; '+name(i)+'</summary>'+btn(i,img(i)+'<span>'+info(i)+' ↗</span>')+'</details>')+'</div></div>',
+ ()=>'<div class="plan"><div>'+tag+title+'<p>'+t.sTitle+' →</p></div><div class="plot">'+map((i,j)=>btn(i,'<small>A–'+num(j+1)+'</small>'+name(i)+'<b>＋</b>'))+'</div></div>',
+ ()=>'<article class="mag"><small>Nº 01 &nbsp; / &nbsp; '+town+'</small><h1>Rénovation<br><i>JCLopes</i></h1>'+img(3)+'<aside>'+btn(3,'01 / '+name(3)+' ↗')+'<p>'+info(3)+'</p>'+more+'</aside></article>'+work,
+ ()=>'<div class="stairs">'+title+map((i,j)=>btn(i,'<small>'+num(j+1)+'</small>'+name(i)+' ↗'+img(i)),[3,4,5,2,1,0])+'</div>',
+ ()=>'<div class="laser">'+title+'<div class="rail">'+map((i,j)=>btn(i,img(i)+'<small>+ 0'+j+' · '+name(i)+'</small>'),[0,1,2,3,4,5])+'</div></div>',
+ ()=>'<div class="mosaic">'+title+map(i=>btn(i,img(i)+'<span>'+name(i)+' ↗</span>'),[4,3,2,1,5,0])+'</div>',
+ ()=>'<div class="post"><div>'+img(5)+'<b>Warken</b></div><aside>'+tag+title+strip()+'</aside></div>',
+ ()=>'<div class="book"><aside>'+tag+title+img(0)+'</aside><div><h2>'+t.f.work+'</h2>'+map(i=>'<label><input type="checkbox" value="'+i+'">'+name(i)+'</label>')+'<a class="action" href="#project">'+t.cTitle+' ↓</a></div></div>'+work,
+ ()=>'<div class="home">'+title+'<div class="roof"></div><div>'+map(i=>btn(i,img(i)+'<span>'+name(i)+' ↗</span>'),[2,1,5,3,4,0])+'</div></div>'
+ ]
+ main.innerHTML='<div id="top"></div><div class="bar">'+all+'<span>'+demo+'</span><div><a aria-label="−1" href="'+url(n==1?10:n-1)+'">←</a> '+num(n)+' / 10 <a aria-label="+1" href="'+url(n%10+1)+'">→</a></div></div>'+head+'<div class="stage">'+pages[n-1]()+'</div><section id="project"><div><h2>'+t.cTitle+'</h2><p>'+demo+'</p></div><div><label>'+t.f.work+'<select><option>—</option>'+map(i=>'<option value="'+i+'">'+name(i)+'</option>')+'</select></label><label>'+t.f.msg+'<textarea rows="4"></textarea></label><button class="action" id="preview">'+L('Relire','Vorschau','Virschau','Preview')+' ↗</button></div></section><footer>'+brand+all+'</footer>'
+ const select=document.querySelector('select'), msg=document.querySelector('textarea')
+ function show(body){
+ dialog.innerHTML='<form method="dialog"><button>'+t.close+' ×</button></form>'+body
+ dialog.showModal();dialog.scrollTop=0
+ }
+ document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{
+ const i=+b.dataset.i
+ show(img(i)+'<h2>'+name(i)+'</h2><p>'+info(i)+'</p><a class="action" href="#project">'+t.ask+' ↓</a>')
+ dialog.querySelector('a').onclick=()=>{select.value=i;const cb=document.querySelector('.book input[value="'+i+'"]');if(cb){cb.checked=true;cb.dispatchEvent(new Event('change'))}dialog.close()}
+ })
+ document.querySelectorAll('details').forEach(d=>d.ontoggle=()=>{if(d.open)document.querySelectorAll('details').forEach(k=>{if(k!==d)k.open=false})})
+ document.querySelectorAll('.book input').forEach(c=>c.onchange=()=>{
+ const chosen=Array.from(document.querySelectorAll('.book input:checked'),x=>x.value)
+ select.value=chosen[0]??'—'
+ let summary=document.querySelector('#project output')
+ if(!summary){summary=document.createElement('output');select.after(summary)}
+ summary.textContent=chosen.map(name).join(' · ')
+ select.hidden=!!chosen.length
+ })
+ document.querySelector('#preview').onclick=()=>{
+ show('<h2>'+t.f.msg+'</h2><p></p><pre></pre><small>'+demo+'</small>')
+ dialog.querySelector('p').textContent=document.querySelector('output')?.textContent||select.selectedOptions[0].text
+ dialog.querySelector('pre').textContent=msg.value
+ }
+ dialog.onclick=e=>{if(e.target===dialog&&e.target.closest('dialog')&&(e.clientX<dialog.getBoundingClientRect().left||e.clientX>dialog.getBoundingClientRect().right||e.clientY<dialog.getBoundingClientRect().top||e.clientY>dialog.getBoundingClientRect().bottom))dialog.close()}
+}
+})()
+</script></body></html>
