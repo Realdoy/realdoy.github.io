@@ -50,7 +50,7 @@ if(plan){
  if(/^[1-9]\d{0,6}$/.test(params.get("months")))input.value=params.get("months")
  const paint=seekDuration(input,()=>plan.selectedOptions[0].dataset.rate,()=>"en")
  const by=id=>document.getElementById(id);
- const euro=n=>n.toLocaleString("en-IE",{style:"currency",currency:"EUR",minimumFractionDigits:0});
+ const euro=n=>n.toLocaleString("en-IE",{style:"currency",currency:"EUR",minimumFractionDigits:Number.isInteger(n)?0:2});
  function calculate(){
   paint();
   const price=Number(plan.selectedOptions[0].dataset.rate),host=plan.value==="hosting";
