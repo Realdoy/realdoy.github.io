@@ -101,6 +101,11 @@
       "channel": "announcements",
       "date": "2026-12-25T08:26:00Z",
       "text": "**Seek is on Instagram.** Follow us for news about our apps.\nhttps://www.instagram.com/seek_browser/"
+    },
+    {
+      "channel": "announcements",
+      "date": "2026-12-30T05:05:00Z",
+      "text": "seek.lu has a new look. You can now put your own website online at name.seek.lu, free for 48 hours: https://host.seek.lu"
     }
   ],
   "server": {
