@@ -72,7 +72,7 @@ sh.innerHTML='<nav aria-label="Seek"><a class="logo" href="'+origin+'/" aria-lab
 group(tr('Websites','Websites','Sites web','Websäiten'),[[editor,'/builder/'],['Hosting',hostURL],[tr('Free hosting','Gratis testen','Essai gratuit','Gratis testen'),'/free-website-hosting/'],['Minecraft',hostURL+'minecraft/'],[price,'/calculator/'],['Website check','https://check.seek.lu/'],['Contact','/#ask'],['.lu · EN','/lu-websites/'],['.lu · DE','/website-erstellen-luxemburg/'],['.lu · FR','/creation-site-internet-luxembourg/']])+
 group('Demos',[['All templates','/examples/'],...links.map(([k,u])=>[k,u.replace('websites','examples')])])+
 group(tr('Industries','Branchen','Secteurs','Branchen'),links)+
-group('Seek',[['Seek Browser','/seek/'],['Seek Phone','/seek-phone/'],['WinDotra','/windotra/'],['Claude Phone','/claude-phone/'],['One Dollar','/one-dollar/'],['Skins','/seek/skins.html'],['Privacy','/seek/privacy.html'],['Starter','/free-website-hosting/starter/']])+'</div>'
+group('Seek',[['Seek Browser','/seek/'],['Seek Phone','/seek-phone/'],['WinDotra','/windotra/'],['Claude Phone','/claude-phone/'],['One Dollar','/one-dollar/'],['Skins','/seek/skins.html'],['Privacy','/seek/privacy.html'],[tr('Legal notice','Impressum','Mentions légales','Impressum'),'/legal/'],['Starter','/free-website-hosting/starter/']])+'</div>'
 sh.querySelectorAll('a[href^="https://host.seek.lu/"]').forEach(a=>{const u=new URL(a.href);u.searchParams.set('lang',l);a.href=u})
 if(productHeader&&location.hostname==='seek.lu'){
  const local=[...productHeader.querySelectorAll('a[href]:not(.brand):not(.seek)')]
