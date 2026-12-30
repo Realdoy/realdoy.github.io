@@ -74,3 +74,9 @@ body[data-view=calculator] .panel .btn{background:#fff4e8;color:#2c163f}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 
+
+.template-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:16px}
+.tile .template-actions{border-top:1px solid currentColor;padding-top:18px;margin-top:18px;justify-content:space-between}
+.publish-template{display:inline-block;padding:12px 18px;font-weight:650;border-radius:28px;background:#192434;color:#fff4db;text-decoration:none}
+.tile .publish-template{background:var(--color);color:var(--paper)}
+.publish-template:hover{text-decoration:underline}
