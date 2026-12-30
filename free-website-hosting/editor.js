@@ -1,0 +1,166 @@
+(()=>{
+const $=q=>document.querySelector(q);
+const templates={"restaurants": {"category": "Restaurant", "name": "Sole e Sale", "location": "Luxembourg · Restaurant", "heading": "A table in the sun.", "intro": "Handmade pasta, market vegetables and long afternoons in the city.", "action": "Explore the menu", "font": "serif", "reverse": false, "phone": "", "hours": "", "email": "", "alt": "", "language": "en", "paper": "#ffdf95", "ink": "#762818", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgMzkwIiBjb2xvcj0iIzc2MjgxOCI+PGNpcmNsZSBjeD0iMjUwIiBjeT0iMTk1IiByPSIxNjkiIGZpbGw9IiNmZmY0ZDkiLz48Y2lyY2xlIGN4PSIyNTAiIGN5PSIxOTUiIHI9IjEzNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjI2NDRiIiBzdHJva2Utd2lkdGg9IjQiLz48ZyB0cmFuc2Zvcm09InJvdGF0ZSgtMTggMjUwIDE5NSkiPjxwYXRoIGQ9Ik0xNTUgMTM1IHEzOCAtNDggOTUgMCB0OTUgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZGY4NTIyIiBzdHJva2Utd2lkdGg9IjE1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMTU1IDE2NCBxMzggLTQ4IDk1IDAgdDk1IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2RmODUyMiIgc3Ryb2tlLXdpZHRoPSIxNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTE1NSAxOTMgcTM4IC00OCA5NSAwIHQ5NSAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNkZjg1MjIiIHN0cm9rZS13aWR0aD0iMTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xNTUgMjIyIHEzOCAtNDggOTUgMCB0OTUgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZGY4NTIyIiBzdHJva2Utd2lkdGg9IjE1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMTU1IDI1MSBxMzggLTQ4IDk1IDAgdDk1IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2RmODUyMiIgc3Ryb2tlLXdpZHRoPSIxNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTE1NSAyODAgcTM4IC00OCA5NSAwIHQ5NSAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNkZjg1MjIiIHN0cm9rZS13aWR0aD0iMTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxnIGZpbGw9IiNjNjM3MWIiPjxjaXJjbGUgY3g9IjIwNSIgY3k9IjE0MCIgcj0iMjQiLz48Y2lyY2xlIGN4PSIzMDAiIGN5PSIyNTAiIHI9IjI1Ii8+PGNpcmNsZSBjeD0iMTc1IiBjeT0iMjIxIiByPSIxNyIvPjwvZz48cGF0aCBmaWxsPSIjMjg3NzQ2IiBkPSJNMjUwIDE4OXEtNzUtNzIgMC05MHEzNiA0MiAwIDkwcTMyLTc2IDg2LTQ3cS01IDYwLTg2IDQ3Ii8+PC9nPjwvc3ZnPg==", "items": [{"name": "To start", "detail": "Burrata, grilled peach and basil oil · €12"}, {"name": "Pasta", "detail": "Lemon tagliatelle with summer courgettes · €19"}, {"name": "Dessert", "detail": "Espresso granita and whipped cream · €8"}]}, "barbers": {"category": "Barber", "name": "Line No. 8", "location": "Luxembourg · Barber", "heading": "Clean lines. Sharp cuts.", "intro": "Precision fades, scissor cuts and beard work. Take a seat in the chair.", "action": "Find your cut", "font": "bold", "reverse": true, "phone": "", "hours": "", "email": "", "alt": "", "language": "en", "paper": "#1c302c", "ink": "#e3ff88", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgMzkwIiBjb2xvcj0iI2UzZmY4OCI+PGcgdHJhbnNmb3JtPSJyb3RhdGUoMjIgMjUwIDIwMCkiPjxyZWN0IHg9IjE3NiIgeT0iNTIiIHdpZHRoPSIxNDgiIGhlaWdodD0iMjg2IiByeD0iNzAiIGZpbGw9IiNmYWY3ZGYiLz48Y2xpcFBhdGggaWQ9InBvbGUiPjxyZWN0IHg9IjE4NiIgeT0iOTIiIHdpZHRoPSIxMjgiIGhlaWdodD0iMjEwIi8+PC9jbGlwUGF0aD48ZyBjbGlwLXBhdGg9InVybCgjcG9sZSkiPjxwYXRoIGQ9Ik0xNzAgOTdsMTY2IC04NSIgc3Ryb2tlPSIjZDg0NzMyIiBzdHJva2Utd2lkdGg9IjI4Ii8+PHBhdGggZD0iTTE3MCAxNDNsMTY2IC04NSIgc3Ryb2tlPSIjMWMzMDJjIiBzdHJva2Utd2lkdGg9IjI4Ii8+PHBhdGggZD0iTTE3MCAxODlsMTY2IC04NSIgc3Ryb2tlPSIjZDg0NzMyIiBzdHJva2Utd2lkdGg9IjI4Ii8+PHBhdGggZD0iTTE3MCAyMzVsMTY2IC04NSIgc3Ryb2tlPSIjMWMzMDJjIiBzdHJva2Utd2lkdGg9IjI4Ii8+PHBhdGggZD0iTTE3MCAyODFsMTY2IC04NSIgc3Ryb2tlPSIjZDg0NzMyIiBzdHJva2Utd2lkdGg9IjI4Ii8+PHBhdGggZD0iTTE3MCAzMjdsMTY2IC04NSIgc3Ryb2tlPSIjMWMzMDJjIiBzdHJva2Utd2lkdGg9IjI4Ii8+PHBhdGggZD0iTTE3MCAzNzNsMTY2IC04NSIgc3Ryb2tlPSIjZDg0NzMyIiBzdHJva2Utd2lkdGg9IjI4Ii8+PC9nPjxwYXRoIGQ9Ik0xNjQgODJoMTcyTTE2NCAzMDloMTcyIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9nPjwvc3ZnPg==", "items": [{"name": "Classic cut", "detail": "Wash, scissor cut and finish · 35 min · €32"}, {"name": "Skin fade", "detail": "Consultation, fade and texture · 45 min · €38"}, {"name": "Beard shape", "detail": "Trim and hot towel finish · 20 min · €18"}]}, "garages": {"category": "Garage", "name": "Apex Motorhaus", "location": "Luxembourg · Garage", "heading": "Back on the road.", "intro": "Straightforward servicing for daily drivers. See what to bring before you visit.", "action": "Plan a visit", "font": "bold", "reverse": false, "phone": "", "hours": "", "email": "", "alt": "", "language": "en", "paper": "#c9ddff", "ink": "#132e64", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgMzkwIiBjb2xvcj0iIzEzMmU2NCI+PGNpcmNsZSBjeD0iMjUyIiBjeT0iMTc3IiByPSIxNTMiIGZpbGw9IiNmZjY5NDQiLz48cGF0aCBkPSJNMjIgMjg0aDQ1NiIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iOCIvPjxwYXRoIGQ9Ik0zOCAyNDNsMTQtNTEgODgtMTYgNjgtNjJoMTI1bDUzIDY2IDY2IDIxIDE1IDQ5SDM4WiIgZmlsbD0iI2ZmZmJlYyIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iOCIvPjxwYXRoIGZpbGw9ImN1cnJlbnRDb2xvciIgZD0iTTE2NiAxNzRsNDktNDhoMzl2NDh6bTEwMCAwdi00OGg2MWwzOSA0OHoiLz48cGF0aCBzdHJva2U9IiNmZjY5NDQiIHN0cm9rZS13aWR0aD0iMTAiIGQ9Ik00NyAyMTVoNDA2Ii8+PGcgZmlsbD0iY3VycmVudENvbG9yIj48Y2lyY2xlIGN4PSIxMzIiIGN5PSIyNDYiIHI9IjQ2Ii8+PGNpcmNsZSBjeD0iMzc2IiBjeT0iMjQ2IiByPSI0NiIvPjwvZz48cGF0aCBkPSJNMTMyIDI0NmgxbTI0MyAwaDEiIHN0cm9rZT0iI2ZmZjlkZiIgc3Ryb2tlLXdpZHRoPSIzNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+", "items": [{"name": "Annual service", "detail": "Bring the service record and current mileage. Allow a morning for the visit."}, {"name": "Tyre change", "detail": "Tell us the tyre size and whether you need storage for the old set."}, {"name": "Inspection preparation", "detail": "Bring the vehicle papers and any previous inspection notes."}]}, "construction": {"category": "Construction", "name": "Form + Field", "location": "Luxembourg · Construction", "heading": "Room to live.", "intro": "Renovations and timber extensions that bring daylight into older houses.", "action": "Explore projects", "font": "clean", "reverse": true, "phone": "", "hours": "", "email": "", "alt": "", "language": "en", "paper": "#e7e2d5", "ink": "#393b2e", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgMzkwIiBjb2xvcj0iIzM5M2IyZSI+PGNpcmNsZSBjeD0iMzUwIiBjeT0iMTExIiByPSI4OSIgZmlsbD0iI2RmNzg1MCIvPjxwYXRoIGZpbGw9IiNmZGZjZjMiIGQ9Ik01MiAzMTFWMTQzTDE3NyA0M2wxMjAgMTAwdjE2OFoiLz48cGF0aCBmaWxsPSIjYmJhMTdiIiBkPSJNMTc3IDQzaDEyOGwxMjMgMTAwSDI5N1oiLz48cGF0aCBmaWxsPSIjN2U4ZDc3IiBkPSJNMjk3IDE0M2gxMzF2MTY4SDI5N1oiLz48cGF0aCBmaWxsPSJjdXJyZW50Q29sb3IiIGQ9Ik05MyAzMTF2LTg5YTQyIDQyIDAgMCAxIDg0IDB2ODl6bTExOC0xMjBoNDh2NjJoLTQ4em0xMTItMTJoODF2OTBoLTgxeiIvPjxwYXRoIGQ9Ik0yOCAzMTJoNDQ0IiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSI3Ii8+PC9zdmc+", "items": [{"name": "Courtyard kitchen", "detail": "A new opening connects a narrow townhouse kitchen to a shared courtyard. Oak joinery frames the garden."}, {"name": "Attic studio", "detail": "Two roof windows and built-in storage turn an unused attic into a quiet workspace."}, {"name": "Garden room", "detail": "A timber extension adds a dining space without blocking the kitchen windows."}]}, "florists": {"category": "Florist", "name": "Petal Post", "location": "Luxembourg · Florist", "heading": "Flowers for the good days.", "intro": "Small batches of seasonal stems, tied by hand every morning.", "action": "Pick a bouquet", "font": "serif", "reverse": false, "phone": "", "hours": "", "email": "", "alt": "", "language": "en", "paper": "#f9d1e4", "ink": "#70204b", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgMzkwIiBjb2xvcj0iIzcwMjA0YiI+PHBhdGggZD0iTTI1MCAzMzBMMTQ1IDEzNW0xMDUgMTk1bDk3LTE5Nm0tOTcgMTk2Vjg4IiBzdHJva2U9IiMxODYzNGMiIHN0cm9rZS13aWR0aD0iMTAiLz48cGF0aCBmaWxsPSIjMTg2MzRjIiBkPSJNMjQ1IDMwM1ExMDQgMzAwIDk0IDIyMnExMjUtOCAxNTEgODFtMCAwcTMxLTkyIDE2Ni05MS0yMSA5OS0xNjYgOTEiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMzggMTQ2KSI+PGVsbGlwc2UgY3k9Ii0zOSIgcng9IjIzIiByeT0iMzYiIHRyYW5zZm9ybT0icm90YXRlKDApIiBmaWxsPSIjYzczMDU0Ii8+PGVsbGlwc2UgY3k9Ii0zOSIgcng9IjIzIiByeT0iMzYiIHRyYW5zZm9ybT0icm90YXRlKDQ1KSIgZmlsbD0iI2M3MzA1NCIvPjxlbGxpcHNlIGN5PSItMzkiIHJ4PSIyMyIgcnk9IjM2IiB0cmFuc2Zvcm09InJvdGF0ZSg5MCkiIGZpbGw9IiNjNzMwNTQiLz48ZWxsaXBzZSBjeT0iLTM5IiByeD0iMjMiIHJ5PSIzNiIgdHJhbnNmb3JtPSJyb3RhdGUoMTM1KSIgZmlsbD0iI2M3MzA1NCIvPjxlbGxpcHNlIGN5PSItMzkiIHJ4PSIyMyIgcnk9IjM2IiB0cmFuc2Zvcm09InJvdGF0ZSgxODApIiBmaWxsPSIjYzczMDU0Ii8+PGVsbGlwc2UgY3k9Ii0zOSIgcng9IjIzIiByeT0iMzYiIHRyYW5zZm9ybT0icm90YXRlKDIyNSkiIGZpbGw9IiNjNzMwNTQiLz48ZWxsaXBzZSBjeT0iLTM5IiByeD0iMjMiIHJ5PSIzNiIgdHJhbnNmb3JtPSJyb3RhdGUoMjcwKSIgZmlsbD0iI2M3MzA1NCIvPjxlbGxpcHNlIGN5PSItMzkiIHJ4PSIyMyIgcnk9IjM2IiB0cmFuc2Zvcm09InJvdGF0ZSgzMTUpIiBmaWxsPSIjYzczMDU0Ii8+PGNpcmNsZSByPSIyMyIgZmlsbD0iI2ZmY2Q1NiIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNTcgMTQ2KSI+PGVsbGlwc2UgY3k9Ii0zOSIgcng9IjIzIiByeT0iMzYiIHRyYW5zZm9ybT0icm90YXRlKDApIiBmaWxsPSIjZWY3MjQ2Ii8+PGVsbGlwc2UgY3k9Ii0zOSIgcng9IjIzIiByeT0iMzYiIHRyYW5zZm9ybT0icm90YXRlKDQ1KSIgZmlsbD0iI2VmNzI0NiIvPjxlbGxpcHNlIGN5PSItMzkiIHJ4PSIyMyIgcnk9IjM2IiB0cmFuc2Zvcm09InJvdGF0ZSg5MCkiIGZpbGw9IiNlZjcyNDYiLz48ZWxsaXBzZSBjeT0iLTM5IiByeD0iMjMiIHJ5PSIzNiIgdHJhbnNmb3JtPSJyb3RhdGUoMTM1KSIgZmlsbD0iI2VmNzI0NiIvPjxlbGxpcHNlIGN5PSItMzkiIHJ4PSIyMyIgcnk9IjM2IiB0cmFuc2Zvcm09InJvdGF0ZSgxODApIiBmaWxsPSIjZWY3MjQ2Ii8+PGVsbGlwc2UgY3k9Ii0zOSIgcng9IjIzIiByeT0iMzYiIHRyYW5zZm9ybT0icm90YXRlKDIyNSkiIGZpbGw9IiNlZjcyNDYiLz48ZWxsaXBzZSBjeT0iLTM5IiByeD0iMjMiIHJ5PSIzNiIgdHJhbnNmb3JtPSJyb3RhdGUoMjcwKSIgZmlsbD0iI2VmNzI0NiIvPjxlbGxpcHNlIGN5PSItMzkiIHJ4PSIyMyIgcnk9IjM2IiB0cmFuc2Zvcm09InJvdGF0ZSgzMTUpIiBmaWxsPSIjZWY3MjQ2Ii8+PGNpcmNsZSByPSIyMyIgZmlsbD0iI2ZmY2Q1NiIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNDcgOTIpIj48ZWxsaXBzZSBjeT0iLTM5IiByeD0iMjMiIHJ5PSIzNiIgdHJhbnNmb3JtPSJyb3RhdGUoMCkiIGZpbGw9IiNmZmZhZWQiLz48ZWxsaXBzZSBjeT0iLTM5IiByeD0iMjMiIHJ5PSIzNiIgdHJhbnNmb3JtPSJyb3RhdGUoNDUpIiBmaWxsPSIjZmZmYWVkIi8+PGVsbGlwc2UgY3k9Ii0zOSIgcng9IjIzIiByeT0iMzYiIHRyYW5zZm9ybT0icm90YXRlKDkwKSIgZmlsbD0iI2ZmZmFlZCIvPjxlbGxpcHNlIGN5PSItMzkiIHJ4PSIyMyIgcnk9IjM2IiB0cmFuc2Zvcm09InJvdGF0ZSgxMzUpIiBmaWxsPSIjZmZmYWVkIi8+PGVsbGlwc2UgY3k9Ii0zOSIgcng9IjIzIiByeT0iMzYiIHRyYW5zZm9ybT0icm90YXRlKDE4MCkiIGZpbGw9IiNmZmZhZWQiLz48ZWxsaXBzZSBjeT0iLTM5IiByeD0iMjMiIHJ5PSIzNiIgdHJhbnNmb3JtPSJyb3RhdGUoMjI1KSIgZmlsbD0iI2ZmZmFlZCIvPjxlbGxpcHNlIGN5PSItMzkiIHJ4PSIyMyIgcnk9IjM2IiB0cmFuc2Zvcm09InJvdGF0ZSgyNzApIiBmaWxsPSIjZmZmYWVkIi8+PGVsbGlwc2UgY3k9Ii0zOSIgcng9IjIzIiByeT0iMzYiIHRyYW5zZm9ybT0icm90YXRlKDMxNSkiIGZpbGw9IiNmZmZhZWQiLz48Y2lyY2xlIHI9IjIzIiBmaWxsPSIjZmZjZDU2Ii8+PC9nPjxwYXRoIGZpbGw9IiM3MDMwNTUiIGQ9Ik0xODIgMjc0aDEzNmwtMjQgOTBoLTg4eiIvPjwvc3ZnPg==", "items": [{"name": "Thank you", "detail": "A loose bunch of garden flowers in warm tones · €28"}, {"name": "Birthday", "detail": "A bright arrangement of seasonal favourites · €45"}, {"name": "Wedding", "detail": "Bring a date, colour palette and guest count for a personal estimate."}]}, "fitness": {"category": "Fitness studio", "name": "Orbit Club", "location": "Luxembourg · Fitness studio", "heading": "Move at your pace.", "intro": "Small classes, patient coaching and a place to start at every level.", "action": "Find a class", "font": "bold", "reverse": true, "phone": "", "hours": "", "email": "", "alt": "", "language": "en", "paper": "#352464", "ink": "#ffd85b", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgMzkwIiBjb2xvcj0iI2ZmZDg1YiI+PGNpcmNsZSBjeD0iMjUwIiBjeT0iMTg1IiByPSIxNTQiIGZpbGw9IiNhNzk0ZmYiLz48ZyB0cmFuc2Zvcm09InJvdGF0ZSgtMjkgMjUwIDE4NSkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTTQzIDE4NWg0MTQiIHN0cm9rZT0iI2ZmZjhkNSIgc3Ryb2tlLXdpZHRoPSIyOCIvPjxwYXRoIGQ9Ik0xMzAgOTJ2MTg2TTM3MCA5MnYxODZNNzggMTMydjEwNk00MjIgMTMydjEwNiIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iNDUiLz48L2c+PHBhdGggZmlsbD0iI2ZmZjhkNSIgZD0iTTQwMSAyOWw4IDM0IDMyIDktMzIgOC04IDM0LTEwLTM0LTMxLTggMzEtOVoiLz48L3N2Zz4=", "items": [{"name": "Start gently", "detail": "Foundations · Monday 18:00 · 40 min. Bring water and comfortable shoes."}, {"name": "Build strength", "detail": "Strength circuit · Wednesday 19:00 · 50 min. Equipment provided."}, {"name": "Improve mobility", "detail": "Sunday stretch · Sunday 10:00 · 45 min. Bring a mat."}]}};
+// Generates an independent one-file website. All values from the editor are text.
+const safe = value => String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function renderSite(d,base) {
+ const color=(key)=>/^#[0-9a-f]{6}$/i.test(d[key])?d[key]:base[key];
+ const image=/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(d.photo)?d.photo:base.image;
+ const font=d.font==='serif'?'normal 400 1em Georgia,serif':d.font==='bold'?'italic 850 1em system-ui':'normal 550 1em system-ui';
+ const css=`
+ *{box-sizing:border-box}
+ body{margin:0}
+ .site{background:${color("paper")};color:${color("ink")};font:17px/1.5 system-ui,sans-serif;letter-spacing:normal;overflow-wrap:anywhere;container-type:inline-size}
+ .wrap{max-width:1180px;padding:0 6%;margin:auto}
+ .brand,.bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:24px 0}
+ .brand{border-bottom:1px solid}
+ .brand b{font-size:clamp(23px,3cqw,38px);letter-spacing:-.05em;line-height:1.2}
+ .hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%;padding:6% 0}
+ .hero>div{min-width:0}
+ h1,h2{font:${font};letter-spacing:-.052em;line-height:1.02;margin:0;text-wrap:balance}
+ h1{font-size:clamp(38px,7cqw,89px);text-transform:${d.font==='bold'?'uppercase':'none'}}
+ h2{font-size:clamp(30px,4cqw,55px);margin-bottom:26px}
+ p{margin:18px 0 25px;white-space:pre-line}
+ .hero p{font-size:clamp(18px,2cqw,24px)}
+ img{display:block;width:100%;max-height:490px;object-fit:${image===base.image?'contain':'cover'};border-radius:20px;order:${base.reverse?'-1':'0'}}
+ .offer{padding:42px 0;border-top:1px solid}
+ details{border-top:1px solid;padding:16px 0}
+ summary{font-size:clamp(19px,2cqw,25px);font-weight:600;cursor:pointer}
+ details p{max-width:55ch;margin:12px 0}
+ a{color:inherit;text-underline-offset:4px}
+ .action{display:inline-block;background:${color('ink')};color:${color('paper')};border-radius:42px;padding:14px 24px;text-decoration:none;font-weight:650}
+ .action:hover{text-decoration:underline}
+ .bottom{border-top:1px solid}
+ .bottom p{margin:0}
+ @container (max-width:680px){.hero{grid-template-columns:minmax(0,1fr);gap:24px;padding:32px 0}img{order:0;max-height:280px}.brand{padding:18px 0}.offer{padding:28px 0}}
+ `;
+ const rows=d.items.map((row,i)=>row.name.trim()?`<details${i===0?' open':''}><summary>${safe(row.name)}</summary><p>${safe(row.detail)}</p></details>`:'').join('');
+ const email=d.email.trim();
+ const phone=d.phone.replace(/[^+0-9]/g,'');
+ const markup=`<div class="site"><div class="wrap">
+ <header class="brand"><b>${safe(d.name)}</b><span>${safe(d.location)}</span></header>
+ <main><section class="hero"><div><h1>${safe(d.heading)}</h1><p>${safe(d.intro)}</p>
+ ${rows?`<a class="action" href="#services">${safe(d.action||'Learn more')} ↓</a>`:''}</div>
+ <img src="${image}" alt="${safe(d.alt)}"></section>
+ ${rows?`<section class="offer" id="services"><h2>${safe(d.action||'Services')}</h2>${rows}</section>`:''}</main>
+ <footer class="bottom"><p>${safe(d.hours||d.name)}</p>
+ ${phone?`<a href="tel:${phone}">${safe(d.phone)}</a>`:''}
+ ${email?`<a href="mailto:${safe(encodeURIComponent(email).replace('%40','@'))}">${safe(email)}</a>`:''}</footer>
+ </div></div>`;
+ const html=`<!doctype html>
+<html lang="${['en','fr','de','lb'].includes(d.language)?d.language:'en'}"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${safe(d.name)} · ${safe(d.location)}</title><meta name="description" content="${safe(d.intro)}">
+<style>${css}</style></head><body>${markup}</body></html>`;
+ return {css,markup,html};
+}
+// One stored ZIP entry, with a central directory and CRC-32. No remote library.
+function packageSite(html) {
+ const enc=new TextEncoder(),name=enc.encode("index.html"),data=enc.encode(html);
+ let crc=0xffffffff;
+ for(const byte of data){crc^=byte;for(let i=0;i<8;i++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}
+ crc^=0xffffffff;
+ const header=new Uint8Array(30),directory=new Uint8Array(46),end=new Uint8Array(22);
+ function fields(buf,offset,...pairs){const v=new DataView(buf.buffer);for(const n of pairs){if(Array.isArray(n)){v.setUint32(offset,n[0],true);offset+=4}else{v.setUint16(offset,n,true);offset+=2}}}
+ const common=[20,0,0,0,33,[crc],[data.length],[data.length],name.length,0];
+ fields(header,0,[0x04034b50],...common);
+ fields(directory,0,[0x02014b50],20,...common);
+ fields(end,0,[0x06054b50],0,0,1,1,[46+name.length],[30+name.length+data.length],0);
+ return new Blob([header,name,data,directory,name,end],{type:"application/zip"});
+}
+
+ const dialog=$("#builder"),fields=$("#edfields"),pick=$("#templatePick"),status=$("#edstatus");
+ const preview=$("#edpreview").attachShadow({mode:'open'});
+ const sheet=new CSSStyleSheet();preview.adoptedStyleSheets=[sheet];
+ const keys=["name","heading","intro","action","location","paper","ink","font","phone","email","hours","alt","language"];
+ const drafts=new Map();
+ let id="",draft,latest,photoBusy=false;
+ const selected=new URLSearchParams(location.search).get("template");
+ for(const [key,item] of Object.entries(templates))pick.add(new Option(item.category+" · "+item.name,key));
+ function save(){
+  for(const key of keys)draft[key]=fields.elements.namedItem(key).value;
+  draft.items=Array.from($("#editems").children,row=>({name:row.querySelector("input").value,detail:row.querySelector("textarea").value}));
+  drafts.set(id,draft);
+  try{sessionStorage.setItem("seek-draft-v1:"+id,JSON.stringify(draft));status.textContent="Draft saved in this tab. Download a ZIP to keep a copy."}
+  catch{status.textContent="Storage full or unavailable. Download your ZIP before leaving."}
+  paint();
+ }
+ function paint(){
+  latest=renderSite(draft,templates[id]);
+  sheet.replaceSync(latest.css);
+  preview.innerHTML=latest.markup;
+  preview.querySelectorAll("a").forEach(a=>a.onclick=e=>{
+   e.preventDefault();if(a.hash==="#services")preview.querySelector("#services").scrollIntoView({block:"nearest"});
+  });
+ }
+ function addRow(row){
+  const box=document.createElement("fieldset");
+  box.innerHTML='<label>Item<input maxlength="95"></label><label>Description or price<textarea maxlength="480" rows="2"></textarea></label><button type="button">Remove item</button>';
+  box.querySelector("input").value=row.name;box.querySelector("textarea").value=row.detail;
+  box.querySelector("button").onclick=()=>{box.remove();save()};
+  $("#editems").append(box);return box;
+ }
+ function loadTemplate(key,reset=false){
+  id=pick.value=key;
+  const {image,...defaults}=templates[key];
+  draft=reset?null:drafts.get(key);
+  if(!draft&&!reset)try{
+   const stored=JSON.parse(sessionStorage.getItem("seek-draft-v1:"+key));
+   if(stored&&Array.isArray(stored.items)&&stored.items.every(x=>typeof x.name==='string'&&typeof x.detail==='string')&&keys.every(k=>typeof stored[k]==='string'))draft=stored;
+  }catch{}
+  status.textContent=draft?"Restored your draft in this tab.":"Replace the sample text before publishing. Changes stay in this tab.";
+  draft=draft||structuredClone(defaults);
+  for(const name of keys)fields.elements.namedItem(name).value=draft[name];
+  $("#edphoto").value="";
+  $("#editems").replaceChildren();draft.items.forEach(addRow);paint();
+ }
+ fields.oninput=e=>{if(e.target!==pick&&e.target!==$("#edphoto"))save()};
+ fields.onsubmit=e=>e.preventDefault();
+ fields.addEventListener("invalid",e=>{const box=e.target.closest("details");if(box)box.open=true},true);
+ pick.onchange=()=>loadTemplate(pick.value);
+ $("#edadd").onclick=()=>{addRow({name:"",detail:""}).querySelector('input').focus();save()};
+ $("#edreset").onclick=()=>{if(confirm("Discard edits to this template and restore its sample content?")){loadTemplate(id,true);save()}};
+ $("#edremove").onclick=()=>{delete draft.photo;$("#edphoto").value="";fields.elements.namedItem("alt").value="";save()};
+ $("#edphoto").onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  photoBusy=true;pick.disabled=$("#edreset").disabled=$("#edremove").disabled=e.target.disabled=true;
+  try{
+   if(file.size>10000000||!["image/png","image/jpeg","image/webp"].includes(file.type))throw Error();
+   const bitmap=await createImageBitmap(file),scale=Math.min(1,1400/Math.max(bitmap.width,bitmap.height));
+   const canvas=document.createElement("canvas");
+   canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+   const ctx=canvas.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();
+   draft.photo=canvas.toDataURL("image/jpeg",.84);save();
+  }catch{e.target.value="";alert("Choose a JPEG, PNG or WebP under 10 MB.")}
+  finally{photoBusy=false;pick.disabled=$("#edreset").disabled=$("#edremove").disabled=e.target.disabled=false}
+ };
+ function size(narrow){
+  $("#edpreview").classList.toggle("narrow",narrow);
+  $("#edwide").setAttribute("aria-pressed",!narrow);$("#ednarrow").setAttribute("aria-pressed",narrow);
+ }
+ $("#edwide").onclick=()=>size(false);$("#ednarrow").onclick=()=>size(true);
+ function file(){
+  if(photoBusy){alert("Wait for the photo to finish loading.");return}
+  if(!fields.reportValidity())return;
+  save();
+  if(draft.ink===draft.paper){alert("Choose different text and background colors.");return}
+  return new File([packageSite(latest.html)],id+"-website.zip",{type:"application/zip"});
+ }
+ $("#eddownload").onclick=()=>{
+  const zip=file();if(!zip)return;
+  const a=document.createElement("a");a.href=URL.createObjectURL(zip);a.download=zip.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+ };
+ $("#edhost").onclick=()=>{
+  const zip=file();if(!zip)return;
+  const a=document.createElement("a");a.href=URL.createObjectURL(zip);a.download=zip.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  dialog.close();
+  $("#saved").hidden=false;
+  $("#saved").scrollIntoView({block:"center"});
+ };
+ $("#edclose").onclick=()=>dialog.close();
+ $("#openEditor").onclick=()=>{
+  if(!id)loadTemplate(Object.hasOwn(templates,selected)?selected:"restaurants");
+  dialog.showModal();
+ };
+ if(Object.hasOwn(templates,selected)||selected==="choose")$("#openEditor").click();
+})();
