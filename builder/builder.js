@@ -82,6 +82,7 @@ function packageSite(html) {
   for(const key of keys)draft[key]=fields.elements.namedItem(key).value;
   draft.items=Array.from($("#editems").children,row=>({name:row.querySelector("input").value,detail:row.querySelector("textarea").value}));
   drafts.set(id,draft);
+  if(cloud.has(id)){status.textContent='Unsaved changes';paint();snapshot();return}
   try{sessionStorage.setItem("seek-draft-v1:"+id,JSON.stringify(draft));status.textContent="Changes in this tab · Save to keep"}
   catch{status.textContent="Storage full or unavailable. Download your ZIP before leaving."}
   paint();snapshot();
@@ -117,7 +118,7 @@ function packageSite(html) {
   draft=draft||structuredClone(defaults);
   for(const name of keys)fields.elements.namedItem(name).value=draft[name];
   $("#edphoto").value="";
-  $("#editems").replaceChildren();draft.items.forEach(addRow);paint();stack=[];cursor=-1;snapshot();history.replaceState(null,"","/builder/?template="+key);
+  $("#editems").replaceChildren();draft.items.forEach(addRow);paint();stack=[];cursor=-1;snapshot();linkProject();
  }
  fields.oninput=e=>{if(e.target!==pick&&e.target!==$("#edphoto"))save()};
  fields.onsubmit=e=>e.preventDefault();
@@ -208,16 +209,106 @@ for(const [paper,ink] of [['#fff1d2','#662719'],['#182d29','#d6f39c'],['#d9e8ff'
 }
 $('#mobileView').onclick=()=>{work.classList.toggle('view');$('#mobileView').textContent=work.classList.contains('view')?'Edit':'Preview'}
 $('#edwide').onclick=()=>size(false);$('#ednarrow').onclick=()=>size(true)
-$('#edpublish').onclick=()=>$('#publish').showModal()
-$('#done').onclick=()=>$('#publish').close()
-$('#prepare').onclick=()=>{$('#publish').close();$('#eddownload').click()}
-seekDuration($('#hostMonths'),()=>9,()=>document.documentElement.lang)
-$('#persist').onclick=()=>{
- try{
-  localStorage.setItem('seek-project:'+id,JSON.stringify(draft))
-  status.textContent='Saved on this device. Open Account to find it again.'
- }catch{status.textContent='Device storage is full. Download your ZIP instead.'}
+const cloud=new Map()
+const queryProject=new URLSearchParams(location.search).get('project')
+const errors={signin:'Sign in to your hosting account first.',offline:'Account services are unavailable.',conflict:'A newer version exists. Reopen it from Account before making changes.',card:'Verify your card in Account first.',size:'This project is too large. Try a smaller photo.',full:'Storage limit reached. Remove an unused draft or contact support.',gone:'This project is unavailable. Check your account.',slow:'Too many submissions. Try again later.',fields:'Check your business name and contact details.','name-bad':'Choose 3–32 letters or numbers with single hyphens.','name-taken':'That address is taken. Try another.',stopped:'This site is offline. Check its status in Account.'}
+const message=e=>errors[e.message]||'Could not reach your account. Please try again.'
+const note=$('#publishNote'),submit=$('#submitSite'),address=$('#siteName'),link=$('#manageAccount')
+let busy=false
+function linkProject(){
+ const project=cloud.get(id)
+ history.replaceState(null,'','/builder/?template='+id+(project?'&project='+project.id:''))
 }
+function localSave(){
+ try{localStorage.setItem('seek-project:'+id,JSON.stringify(draft));return true}catch{return false}
+}
+async function storeProject(){
+ const project=cloud.get(id)
+ const data=await seekProjects('/save',{template:id,draft,id:project?.id,rev:project?.rev})
+ cloud.set(id,data);linkProject()
+ return data
+}
+function lock(on){
+ busy=on
+ work.inert=on
+ submit.disabled=on
+ $('#done').disabled=on
+}
+$('#publish').oncancel=e=>{if(busy)e.preventDefault()}
+$('#persist').onclick=async()=>{
+ if(busy||photoBusy)return
+ save()
+ lock(true)
+ status.textContent='Saving…'
+ try{
+  await storeProject()
+  status.textContent='Saved to Account'
+ }catch(e){
+  const saved=!cloud.has(id)&&localSave()
+  status.textContent=cloud.has(id)?message(e):(saved?'Saved on this device. ':'Device storage full. ')+(e.message==='signin'?'Sign in to sync.':message(e))
+ }finally{lock(false)}
+}
+async function ready(){
+ submit.hidden=true
+ link.hidden=true
+ $('#publishFields').hidden=true
+ note.textContent='Checking your account…'
+ try{
+  const user=await seekProjects()
+  const existing=user.projects.find(p=>p.id===cloud.get(id)?.id)
+  if(!user.card){
+   note.textContent='Verify your card before publishing. Your trial is free and does not renew automatically.'
+   link.hidden=false;link.textContent='Verify card ↗';return
+  }
+  address.value=existing?.name||draft.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,32).replace(/^-|-$/g,'')
+  address.readOnly=!!existing?.name
+  $('#mine').checked=false
+  $('#publishFields').hidden=submit.hidden=false
+  submit.textContent=existing?.name?'Submit update':'Submit for review'
+  note.textContent=existing?.name?'Your current version stays online during review.':'Your 48 free hours start after approval. No automatic charge.'
+ }catch(e){
+  note.textContent=e.message==='signin'?'Sign in to publish, then come back to this tab.':'Publishing is waiting for Seek Hosting setup. You can still save this draft on your device.'
+  if(e.message==='signin'){link.hidden=false;link.textContent='Sign in ↗'}
+ }
+}
+$('#edpublish').onclick=()=>{
+ if(busy||photoBusy)return
+ $('#publish').showModal();ready()
+}
+$('#done').onclick=()=>$('#publish').close()
+window.addEventListener('focus',()=>{if($('#publish').open&&!busy&&!link.hidden)ready()})
+$('#publishForm').onsubmit=async e=>{
+ e.preventDefault()
+ if(busy||submit.hidden)return
+ const zip=file();if(!zip)return
+ lock(true)
+ note.textContent='Saving your project…'
+ try{
+  const project=await storeProject()
+  note.textContent='Sending your site for review…'
+  const result=await seekProjects('/'+project.id+'/publish?mine=1&rev='+project.rev+'&name='+encodeURIComponent(address.value),zip)
+  note.textContent=result.name+'.seek.lu is in review. Check Account for updates.'
+  status.textContent='Saved to Account · In review'
+  $('#publishFields').hidden=submit.hidden=true
+ }catch(err){note.textContent=message(err)}
+ finally{lock(false)}
+}
+seekDuration($('#hostMonths'),()=>9,()=>document.documentElement.lang)
+async function openSaved(){
+ if(!queryProject)return
+ lock(true)
+ try{
+  if(!/^[a-f0-9]{32}$/.test(queryProject))throw Error('gone')
+  const data=await seekProjects('/'+queryProject)
+  if(!Object.hasOwn(templates,data.template))throw Error('gone')
+  drafts.set(data.template,data.draft)
+  cloud.set(data.template,{id:data.id,rev:data.rev})
+  loadTemplate(data.template)
+  status.textContent='Opened from Account'
+ }catch(e){status.textContent=message(e)}
+ finally{lock(false)}
+}
+
 $('#eddownload').onclick=()=>{
  const zip=file();if(!zip)return
  const a=document.createElement('a');a.href=URL.createObjectURL(zip);a.download=zip.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
@@ -225,5 +316,6 @@ $('#eddownload').onclick=()=>{
 }
 loadTemplate(Object.hasOwn(templates,selected)?selected:'restaurants')
 tab(0)
+openSaved()
 })()
 

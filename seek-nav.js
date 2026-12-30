@@ -5,8 +5,7 @@ const sh=bar.attachShadow({mode:'open'})
 document.body.prepend(bar)
 const mainHeader=document.querySelector('body[data-view=home] > header')
 if(mainHeader){
- mainHeader.querySelector('.home')?.remove()
- mainHeader.classList.add('subnav')
+ mainHeader.style.display='none'
 }
 if(document.querySelector('body[data-view] > header .logo'))document.querySelector('body[data-view] > header').hidden=true
 
@@ -24,14 +23,21 @@ a,button{font:inherit;color:inherit;text-decoration:none;padding:11px 13px;borde
 a:hover,button:hover,button[aria-expanded=true]{background:#e8ddfa;color:#321b4b}
 a:focus-visible,button:focus-visible{outline:3px solid #8061b3;outline-offset:1px}
 .logo{margin-right:14px;padding:8px 0}.logo svg{height:24px;width:auto}
-.side{margin-left:auto}.account{background:#25143b;color:white;padding:12px 17px;font-weight:600}
+.side{margin-left:auto}
+.edit{font-weight:600;background:#eadcfb;color:#351953}
+select{appearance:none;cursor:pointer;font:inherit;font-size:13px;border:1px solid #25143b30;border-radius:10px;padding:11px 22px 11px 10px;color:inherit;background:transparent}
+.language{position:relative;margin:0 6px}
+.language:after{content:'';position:absolute;right:10px;top:43%;width:5px;height:5px;transform:rotate(45deg);border:solid currentColor;border-width:0 1px 1px 0;pointer-events:none}
+@media(max-width:590px){.language{margin:0}.account svg{display:none}select{padding-left:6px;padding-right:18px}}
+@media(max-width:370px){.logo svg.mark{width:53px}.side{gap:2px}.account.account{padding:10px 6px}#all{gap:3px;padding:9px 5px}}
+.account{background:#25143b;color:white;padding:12px 17px;font-weight:600}
 .panel{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;position:absolute;inset:100% 0 auto;background:#fffcf5;padding:22px max(4vw,(100% - 1380px)/2) 32px;max-height:calc(100dvh - 70px);overflow:auto;border-top:1px solid #29173d30;box-shadow:0 24px 30px #130a251a}
 .panel[hidden]{display:none}
 .panel a{display:flex;white-space:normal;min-height:42px}
 b{display:block;color:#624e76;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:10px 13px}
 #all:after{content:'⌄';font-size:17px;line-height:1;transform:translateY(-2px)}
 #all[aria-expanded=true]:after{transform:rotate(180deg)}
-@media(max-width:930px){.quick{display:none}.side .edit{display:none}.panel{grid-template-columns:1fr 1fr}.logo{margin-right:0}}
+@media(max-width:1030px){.quick{display:none}.side .edit{display:none}.panel{grid-template-columns:1fr 1fr}.logo{margin-right:0}}
 @media(max-width:520px){nav{gap:4px;padding:8px 10px;min-height:58px}.logo svg{height:18px}a,button{padding:10px 8px;font-size:14px}.account{padding:11px 12px}.panel{gap:12px;padding:12px 8px 22px}b{padding:8px}.panel a{min-height:44px}}
 `)
 sh.adoptedStyleSheets=[css]
@@ -45,6 +51,25 @@ group(tr('Websites','Websites','Sites web','Websäiten'),[[editor,'/builder/'],[
 group('Demos',[['All templates','/examples/'],...links.map(([k,u])=>[k,u.replace('websites','examples')])])+
 group(tr('Industries','Branchen','Secteurs','Branchen'),links)+
 group('Seek',[['Seek Browser','/seek/'],['Seek Phone','/seek-phone/'],['WinDotra','/windotra/'],['Claude Phone','/claude-phone/'],['One Dollar','/one-dollar/'],['Skins','/seek/skins.html'],['Privacy','/seek/privacy.html'],['Starter','/free-website-hosting/starter/']])+'</div>'
+if(mainHeader){
+ const label=document.createElement('label')
+ label.className='language'
+ const select=document.createElement('select')
+ select.setAttribute('aria-label','Language')
+ for(const btn of mainHeader.querySelectorAll('[data-lang]')){
+   select.add(new Option(btn.textContent,btn.dataset.lang,false,l===btn.dataset.lang))
+ }
+ select.onchange=()=>mainHeader.querySelector('[data-lang="'+select.value+'"]').click()
+ label.append(select)
+ sh.querySelector('.account').before(label)
+ const menu=sh.querySelector('.panel div')
+ for(const a of mainHeader.querySelectorAll('nav a,.btn')){
+   const link=document.createElement('a')
+   link.href=a.href;link.textContent=a.textContent
+   menu.append(link)
+ }
+ sh.querySelector('.quick a:last-child').href='#price'
+}
 }
 function toggle(open){
  const b=sh.querySelector('#all');b.setAttribute('aria-expanded',String(open));sh.querySelector('#panel').hidden=!open
