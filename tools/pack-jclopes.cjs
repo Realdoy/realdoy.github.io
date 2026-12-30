@@ -15,7 +15,7 @@ fs.writeFileSync('index.html',`<!doctype html>
 <style>
 ${read('style.css')}
 .proofs a:target{grid-column:1/-1}
-</style></head>
+</style><script defer src="/seek-nav.js?v=1"></script></head>
 <body class="index"><main>${initial}</main><dialog></dialog>
 <script>
 (()=>{
@@ -23,5 +23,6 @@ ${js}
 })()
 </script></body></html>
 `)
+
 
 

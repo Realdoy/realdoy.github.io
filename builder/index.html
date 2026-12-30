@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free website builder · Seek</title><link rel="icon" href="/favicon.png">
+<link rel="canonical" href="https://seek.lu/builder/">
+<link rel="stylesheet" href="/duration.css?v=2"><link rel="stylesheet" href="/builder/builder.css">
+<script defer src="/duration.js?v=2"></script><script defer src="/builder/builder.js"></script><script defer src="/seek-nav.js?v=1"></script></head>
+<body><main id="workspace">
+<div class="commands"><h1>Website builder</h1><p id="edstatus" role="status"></p><button id="undo" aria-label="Undo" title="Undo">↶</button><button id="redo" aria-label="Redo" title="Redo">↷</button><button id="mobileView">Preview</button><button id="persist">Save</button><button id="eddownload">Download ZIP ↓</button><button id="edpublish">Host site ↗</button></div>
+<div class="edbody"><form id="edfields">
+<label>Template<select id="templatePick"></select></label>
+<div id="ednav"><button type="button">Text</button><button type="button">Design</button><button type="button">Services</button><button type="button">Contact</button></div>
+<details open><summary>Business & headline</summary>
+<label>Business name<input name="name" required maxlength="80"></label>
+<label>Location or tagline<input name="location" maxlength="100"></label>
+<label>Headline<input name="heading" required maxlength="110"></label>
+<label>Introduction<textarea name="intro" rows="3" maxlength="650"></textarea></label>
+<label>Website language<select name="language"><option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="lb">Lëtzebuergesch</option></select></label>
+</details>
+<details><summary>Colors, type & photo</summary>
+<label>Layout<select name="layout"><option value="original">Original split</option><option value="swapped">Flip sides</option><option value="poster">Big headline</option></select></label><div id="palettes"></div><div class="edcolors"><label>Background<input type="color" name="paper"></label><label>Text<input type="color" name="ink"></label></div>
+<p id="contrast"></p><label>Heading style<select name="font"><option value="serif">Classic</option><option value="clean">Simple</option><option value="bold">Bold</option></select></label>
+<label>Replace illustration<input type="file" id="edphoto" accept="image/png,image/jpeg,image/webp"></label>
+<button type="button" id="edremove">Use original illustration</button>
+<label>Image description<input name="alt" maxlength="180"></label>
+</details>
+<details><summary>Services & prices</summary>
+<label>Section and button text<input name="action" maxlength="60"></label>
+<div id="editems"></div><button id="edadd" type="button">+ Add item</button>
+</details>
+<details><summary>Public contact details</summary>
+<p>These are visible to everyone on your website.</p>
+<label>Phone<input name="phone" type="tel" maxlength="35"></label>
+<label>Email<input name="email" type="email" maxlength="120"></label>
+<label>Hours or address<textarea name="hours" rows="2" maxlength="220"></textarea></label>
+</details>
+<button type="button" id="edreset">Reset this template</button>
+</form><div class="edright">
+<div class="edtabs"><strong id="draftname"></strong><button id="edwide" aria-pressed="true">Desktop</button><button id="ednarrow" aria-pressed="false">Phone</button></div>
+<div class="canvas"><div id="edpreview"></div></div>
+<div class="hint">Click a headline, introduction or image in the preview to edit it.</div>
+</div></div></main>
+<dialog id="publish"><button id="done" aria-label="Close">×</button><h2>Host your website</h2>
+<p>Download your ZIP and upload it on Seek Hosting. Your 48 hours start after approval.</p><button id="prepare">Download ZIP ↓</button> <a class="primary" href="https://host.seek.lu/" target="_blank" rel="noopener">Open hosting ↗</a>
+<h3>After the trial · from €9/month</h3><input type="number" id="hostMonths" value="1" min="1" required></dialog></body></html>
