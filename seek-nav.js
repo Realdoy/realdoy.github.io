@@ -11,6 +11,8 @@ if(document.querySelector('body[data-view] > header .logo'))document.querySelect
 
 const productHeader=document.querySelector('body>header.bar,body>header.nav')
 const origin='https://seek.lu', hosted=location.hostname==='host.seek.lu'
+// Pages with languages.js switch their language themselves
+const own=window.seekLanguage
 const acct=origin+'/account/'
 const industries=['restaurants','barbers','garages','construction','florists','fitness']
 const group=(name,links)=>'<div><b>'+name+'</b>'+links.map(([text,url])=>'<a href="'+(url.startsWith('/')?origin:'')+url+'">'+text+'</a>').join('')+'</div>'
@@ -63,7 +65,7 @@ sh.adoptedStyleSheets=[css,skin]
 const hostURL='https://host.seek.lu/'
 function render(){
 let l=document.documentElement.lang.split('-')[0]
-try{if(!mainHeader&&!hosted)l=localStorage.lang||l}catch{}
+try{if(!mainHeader&&!hosted&&!own)l=localStorage.lang||l}catch{}
 if(!['en','fr','de','lb'].includes(l))l='en'
 const tr=(en,de,fr,lb)=>({de,fr,lb})[l]||en
 const editor=tr('Website editor','Website-Editor','Éditeur web','Websäiten-Editor'),price=tr('Pricing','Preise','Tarifs','Präisser'),explore=tr('Explore','Entdecken','Explorer','Entdecken'),account=tr('Account','Konto','Compte','Kont')
@@ -102,16 +104,17 @@ if(productHeader&&location.hostname==='seek.lu'){
    productHeader.style.setProperty('display','none','important')
  }
 }
-if(mainHeader||hosted&&document.querySelector('header [data-lang]')){
+if(own||mainHeader||hosted&&document.querySelector('header [data-lang]')){
  const originals=mainHeader||document.querySelector('body>header')
  const label=document.createElement('label')
  label.className='language'
  const select=document.createElement('select')
  select.setAttribute('aria-label','Language')
- for(const btn of originals.querySelectorAll('[data-lang]')){
+ if(own)for(const [code,name] of Object.entries(own.names))select.add(new Option(name,code,false,l===code))
+ else for(const btn of originals.querySelectorAll('[data-lang]')){
    select.add(new Option(btn.textContent,btn.dataset.lang,false,l===btn.dataset.lang))
  }
- select.onchange=()=>originals.querySelector('[data-lang="'+select.value+'"]').click()
+ select.onchange=()=>own?own.speak(select.value,true):originals.querySelector('[data-lang="'+select.value+'"]').click()
  label.append(select)
  sh.querySelector('.account').before(label)
  if(!mainHeader)return
@@ -132,7 +135,7 @@ document.addEventListener('click',e=>{
  if(!a||a.hostname!=='host.seek.lu'||a.pathname.startsWith('/api/'))return
  const u=new URL(a.href)
  let lang=document.documentElement.lang
- try{lang=localStorage.lang||lang}catch{}
+ try{if(!own)lang=localStorage.lang||lang}catch{}
  u.searchParams.set('lang',['en','fr','de','lb'].includes(lang)?lang:'en')
  a.href=u
 },true)

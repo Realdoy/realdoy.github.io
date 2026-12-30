@@ -2,7 +2,7 @@
 <title>Free website builder · Seek</title><link rel="icon" href="/favicon.png">
 <link rel="canonical" href="https://seek.lu/builder/">
 <link rel="stylesheet" href="/duration.css?v=2"><link rel="stylesheet" href="/builder/builder.css?v=6">
-<script defer src="/duration.js?v=2"></script><script defer src="/builder/cloud.js"></script><script defer src="/builder/builder.js?v=6"></script><script defer src="/seek-nav.js?v=6"></script></head>
+<script defer src="/languages.js?v=1"></script><script defer src="/duration.js?v=2"></script><script defer src="/builder/cloud.js"></script><script defer src="/builder/builder.js?v=7"></script><script defer src="/seek-nav.js?v=7"></script></head>
 <body><main id="workspace">
 <div class="commands"><h1>Site editor</h1><p id="edstatus" role="status"></p><button id="undo" aria-label="Undo" title="Undo">↶</button><button id="redo" aria-label="Redo" title="Redo">↷</button><button id="mobileView">Preview</button><button id="persist">Save</button><button id="eddownload">Export ZIP</button><button id="edpublish">Publish ↗</button></div>
 <div class="edbody"><form id="edfields">
@@ -13,12 +13,12 @@
 <label>Location or tagline<input name="location" maxlength="100"></label>
 <label>Headline<input name="heading" required maxlength="110"></label>
 <label>Introduction<textarea name="intro" rows="3" maxlength="650"></textarea></label>
-<label>Website language<select name="language"><option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="lb">Lëtzebuergesch</option></select></label>
+<label>Website language<select name="language" data-keep><option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="lb">Lëtzebuergesch</option></select></label>
 </details>
 <details><summary>Colors, type & photo</summary>
 <h2>Look & feel</h2><label>Layout<select name="layout"><option value="original">Original split</option><option value="swapped">Flip sides</option><option value="poster">Big headline</option><option value="center">Centered cover</option><option value="text">Type only</option></select></label><label>Headline size<select name="scale"><option value="normal">Balanced</option><option value="small">Compact</option><option value="large">Oversized</option></select></label>
-<div class="edcolors"><label>Image corners<select name="curve"><option value="round">Soft</option><option value="square">Square</option><option value="arch">Arch</option><option value="oval">Oval</option></select></label><label>Button style<select name="shape"><option value="pill">Pill</option><option value="sharp">Square</option><option value="line">Outline</option></select></label></div><div id="palettes"></div><div class="edcolors"><label>Background<input type="color" name="paper"></label><label>Text<input type="color" name="ink"></label></div>
-<p id="contrast"></p><label>Heading style<select name="font"><option value="serif">Classic</option><option value="clean">Simple</option><option value="bold">Bold</option></select></label>
+<div class="edcolors"><label>Image corners<select name="curve"><option value="round">Soft</option><option value="square">Square</option><option value="arch">Arch</option><option value="oval">Oval</option></select></label><label>Button style<select name="shape"><option value="pill">Pill</option><option value="sharp" data-say="Square button">Square</option><option value="line">Outline</option></select></label></div><div id="palettes"></div><div class="edcolors"><label>Background<input type="color" name="paper"></label><label>Text<input type="color" name="ink"></label></div>
+<p id="contrast" data-keep></p><label>Heading style<select name="font"><option value="serif">Classic</option><option value="clean">Simple</option><option value="bold">Bold</option></select></label>
 <label>Replace illustration<input type="file" id="edphoto" accept="image/png,image/jpeg,image/webp"></label>
 <button type="button" id="edremove">Use original illustration</button>
 <label>Image description<input name="alt" maxlength="180"></label>
@@ -43,7 +43,7 @@
 <label>Quote by<input name="author" maxlength="90"></label>
 </details><button type="button" id="edreset">Reset this template</button>
 </form><div class="edright">
-<div class="edtabs"><strong id="draftname"></strong><button id="edwide" aria-pressed="true">Desktop</button><button id="ednarrow" aria-pressed="false">Phone</button></div>
+<div class="edtabs"><strong id="draftname" data-keep></strong><button id="edwide" aria-pressed="true">Desktop</button><button id="ednarrow" data-say="Phone view" aria-pressed="false">Phone</button></div>
 <div class="canvas"><div id="edpreview"></div></div>
 <div class="hint">Click a headline, introduction or image in the preview to edit it.</div>
 </div></div></main>

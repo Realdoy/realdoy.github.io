@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
-<title>Your workspace · Seek</title><link rel="icon" href="/favicon.png"><script defer src="/seek-nav.js?v=6"></script>
+<title>Your workspace · Seek</title><link rel="icon" href="/favicon.png"><script defer src="/seek-nav.js?v=7"></script>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#142d26;background:#f7f6ed;font:16px/1.5 Inter,system-ui,sans-serif;letter-spacing:-.02em}
 main{width:min(1140px,91%);margin:clamp(28px,6vw,80px) auto}
@@ -27,47 +27,49 @@ aside .btn:nth-of-type(n+2){color:#142d26;background:#edeee5}aside .btn:hover{ba
 <section id="online" hidden><h2>Saved projects</h2><div id="projects"></div></section>
 <section><h2>On this device</h2><div id="drafts"></div></section>
 </div><aside id="account"><h2>Account</h2><p>Checking your account…</p></aside></div>
-</main><script src="/builder/cloud.js"></script><script>
+</main><script src="/languages.js?v=1"></script><script src="/builder/cloud.js"></script><script>
 const el=id=>document.getElementById(id)
-let lang='en'
-try{if(['en','fr','de','lb'].includes(localStorage.lang))lang=localStorage.lang}catch{}
-const host='https://host.seek.lu/',url=(view='account')=>host+'?lang='+lang+'&view='+view+'#account'
+const words=seekLanguage,{T,put,date}=words
+const host='https://host.seek.lu/',url=(view='account')=>host+'?lang='+words.lang+'&view='+view+'#account'
+// A label is a text to translate, or [text, values]. Names from people go in as a value and stay as they are.
+const raw=s=>['{s}',{s}]
 function node(tag,parent,label,href){
- const n=document.createElement(tag);if(label)n.textContent=label;if(href)n.href=href;parent.append(n);return n
+ const n=document.createElement(tag);if(label)put(n,...[label].flat());if(href)n.href=href;parent.append(n);return n
 }
 const box=el('account')
 function action(title,href){node('a',box,title,href).className='btn'}
 function project(list,title,href,desc,remove){
  const row=node('article',el(list)),info=node('div',row)
- node('a',info,title||'Untitled website',href);node('small',info,desc)
+ node('a',info,title?raw(title):'Untitled website',href);node('small',info,desc)
  if(remove)node('button',row,'Remove draft').onclick=async()=>{
-  if(!confirm('Remove this editable draft? A hosted site will stay online.'))return
-  try{await remove();row.remove()}catch{alert('Could not remove. Refresh and retry.')}
+  if(!confirm(T('Remove this editable draft? A hosted site will stay online.')))return
+  try{await remove();row.remove()}catch{alert(T('Could not remove. Refresh and retry.'))}
  }
 }
-for(const key of ['restaurants','barbers','garages','fitness','construction','florists']){
- try{const draft=JSON.parse(localStorage.getItem('seek-project:'+key));if(draft)project('drafts',draft.name,'/builder/?template='+key+'&saved=1','Local copy · '+key,()=>{localStorage.removeItem('seek-project:'+key);sessionStorage.removeItem('seek-draft-v1:'+key)})}catch{}
+for(const [key,kind] of Object.entries({restaurants:'Restaurant',barbers:'Barber',garages:'Garage',fitness:'Fitness studio',construction:'Construction',florists:'Florist'})){
+ try{const draft=JSON.parse(localStorage.getItem('seek-project:'+key));if(draft)project('drafts',draft.name,'/builder/?template='+key+'&saved=1',['Local copy · {template}',{template:()=>T(kind)}],()=>{localStorage.removeItem('seek-project:'+key);sessionStorage.removeItem('seek-draft-v1:'+key)})}catch{}
 }
 if(!el('drafts').children.length)node('p',el('drafts'),'Local drafts you save in this browser will appear here.')
 async function init(){
  try{
   const d=await seekProjects()
-  box.replaceChildren();el('jump').textContent='Account settings ↓'
+  box.replaceChildren();put(el('jump'),'Account settings ↓')
   node('h2',box,'Payment card')
-  node('p',box,d.card?'Verified'+(d.last4?' · •••• '+d.last4:''):'Verify a card to start hosting. No charge for verification.')
+  node('p',box,d.card?['{verified}{last4}',{verified:()=>T('Verified'),last4:d.last4?' · •••• '+d.last4:''}]:'Verify a card to start hosting. No charge for verification.')
   action(d.card?'Change card':'Verify card',url('card'))
   action('Sign-in & settings',url())
   el('online').hidden=false
-  for(const p of d.projects)project('projects',p.title,'/builder/?project='+p.id,(p.name?p.name+'.seek.lu':'Draft')+' · '+new Date(p.updated*1000).toLocaleDateString(lang),()=>seekProjects('/'+p.id+'/remove?rev='+p.rev,{}))
+  for(const p of d.projects)project('projects',p.title,'/builder/?project='+p.id,['{site} · {date}',{site:()=>p.name?p.name+'.seek.lu':T('Draft'),date:()=>date(p.updated)}],()=>seekProjects('/'+p.id+'/remove?rev='+p.rev,{}))
   if(!d.projects.length)node('p',el('projects'),'Choose Save in the editor to keep a project here.')
   el('live').hidden=false
   if(!d.sites)node('a',el('sites'),'See hosting & payments →',url())
   else if(!d.sites.length)node('p',el('sites'),'Get 48 hours free after approval. Then choose your months from €9/month. No automatic renewal.')
   for(const s of d.sites||[]){
-   const link=host+'my?lang='+lang+'#site-'+s.id
+   const link=host+'my?lang='+words.lang+'#site-'+s.id
    const row=node('article',el('sites')),info=node('div',row)
-   node('a',info,s.name+'.seek.lu',link)
-   node('small',info,({waiting:'In review',new:'Awaiting upload',live:s.plan==='paid'?'Paid':'Free trial',stopped:'Offline',late:'Expired',refused:'Declined'})[s.state]+(s.ends?' · '+new Date(s.ends*1000).toLocaleDateString(lang):''))
+   node('a',info,raw(s.name+'.seek.lu'),link)
+   const state={waiting:'In review',new:'Awaiting upload',live:s.plan==='paid'?'Paid':'Free trial',stopped:'Offline',late:'Expired',refused:'Declined'}[s.state]
+   node('small',info,['{state}{ends}',{state:()=>T(state||''),ends:()=>s.ends?' · '+date(s.ends):''}])
    node('a',row,s.pay?(s.plan==='paid'?'Extend hosting':'Buy hosting'):'Manage',s.pay?link.replace('my?','my?pay=1&'):link).className='btn'
   }
  }catch(err){
@@ -76,7 +78,7 @@ async function init(){
    const status=await (await fetch(host+'api/account/status',{cache:'no-store'})).json()
    if(!status.enabled)throw Error()
    node('p',box,'Open your projects on any device and manage hosting.')
-   for(const [key,name] of [['google','Google'],['github','GitHub']])if(status.providers.includes(key))action('Continue with '+name,host+'api/account/oauth/'+key+'?lang='+lang)
+   for(const [key,name] of [['google','Google'],['github','GitHub']])if(status.providers.includes(key))action(['Continue with {name}',{name}],host+'api/account/oauth/'+key+'?lang='+words.lang)
    action('Continue with email',url())
   }catch{node('p',box,'Account connection unavailable.');action('Open hosting',url())}
  }
