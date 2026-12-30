@@ -11,7 +11,7 @@ const img=i=>'<img alt="" src="'+i+'.webp" width="504" height="504">'
 const name=i=>t.steps[i][0], info=i=>t.steps[i][1]
 const btn=(i,body)=>'<button data-i="'+i+'" aria-label="'+name(i)+'">'+body+'</button>'
 const order=[2,1,3,4,5,0], map=(fn,arr=order)=>arr.map(fn).join('')
-const title='<h1>'+t.h1+'</h1>', brand='<strong>JCLopes</strong>', town='Warken · Luxembourg'
+const title='<h1>'+t.h1+'</h1>', brand='<img class="logo" src="logo.webp" width="520" height="243" alt="JCLopes">', town='Warken · Luxembourg'
 const tag='<small>Rénovation JCL &nbsp; / &nbsp; '+town+'</small>'
 const more='<a class="action" href="#work">'+t.sTitle+' ↓</a>'
 const line=i=>btn(i,'<span>'+name(i)+'</span><b>↗</b>')
@@ -19,7 +19,7 @@ const strip=()=>'<div class="strip">'+map(line)+'</div>'
 const all='<a href="'+url(0)+'">▦ &nbsp;'+gallery+'</a>'
 if(!Number.isInteger(n)||n<1||n>10){
  document.body.className='index'
- main.innerHTML='<header>'+brand+languages+'</header><section><small>JCLopes &nbsp; / &nbsp; '+town+'</small><h1>'+L('Dix façons de visiter la maison.','Zehn Wege durchs Haus.','Zéng Weeër duerch d’Haus.','Ten ways through the house.')+'</h1><p>'+demo+'</p></section><div class="proofs">'+names.map((a,i)=>'<a href="'+url(i+1)+'"><img width="720" height="480" src="p'+(i+1)+'.webp" alt=""><span><em>'+num(i+1)+'</em>'+a+' <b>↗</b></span></a>').join('')+'</div>'
+ main.innerHTML='<header>'+brand+languages+'</header><section><small>JCLopes &nbsp; / &nbsp; '+town+'</small><h1>'+L('Dix façons de visiter la maison.','Zehn Wege durchs Haus.','Zéng Weeër duerch d’Haus.','Ten ways through the house.')+'</h1><p>'+demo+'</p></section><div class="proofs">'+names.map((a,i)=>'<a href="'+url(i+1)+'"><img width="720" height="480" src="p'+(i+1)+'.webp?logo=1" alt=""><span><em>'+num(i+1)+'</em>'+a+' <b>↗</b></span></a>').join('')+'</div>'
 }else{
  document.title=num(n)+' · '+names[n-1]+' — JCLopes'
  document.body.className='v'+n
@@ -64,4 +64,5 @@ if(!Number.isInteger(n)||n<1||n>10){
  }
  dialog.onclick=e=>{if(e.target===dialog&&e.target.closest('dialog')&&(e.clientX<dialog.getBoundingClientRect().left||e.clientX>dialog.getBoundingClientRect().right||e.clientY<dialog.getBoundingClientRect().top||e.clientY>dialog.getBoundingClientRect().bottom))dialog.close()}
 }
+
 
