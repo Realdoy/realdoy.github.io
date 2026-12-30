@@ -2,15 +2,15 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Website price calculator for Luxembourg | Seek</title><meta name="description" content="Compare a .lu website, a multi-page design or hosting alone. See the minimum cost and compare it with your current bill.">
 <link rel="canonical" href="https://seek.lu/calculator/"><link rel="icon" href="/favicon.png">
-<link rel="stylesheet" href="/studio.css"><script defer src="/studio.js"></script>
+<link rel="stylesheet" href="/studio.css?v=7"><link rel="stylesheet" href="/duration.css?v=2"><script defer src="/duration.js?v=2"></script><script defer src="/studio.js?v=7"></script>
 </head><body data-view="calculator" >
 <header><a class="logo" href="/">↗ Seek</a><nav><a href="/examples/">Demos</a><a href="/calculator/">Prices</a><a href="https://check.seek.lu/">Free site check ↗</a></nav></header><main>
-<span class="tag">Seek / Price calculator</span><h1>What will my website cost?</h1>
-<p class="intro">Pick the closest fit for your business. These are starting prices. You’ll get an exact quote before work begins.</p>
+<span class="tag">Seek / Price calculator</span><h1>Your website budget.</h1>
+<p class="intro">Choose a service and a term. You’ll get a final quote before work begins.</p>
 <div class="pair"><div><label for="plan">What do you need?</label>
 <select id="plan"><option value="one" data-rate="49">One page</option><option value="many" data-rate="89">A few pages</option><option value="hosting" data-rate="9">Static hosting only</option><option value="shop" data-rate="0">Shop or booking system</option></select>
-<div id="period"><label for="months">Prepaid months</label><input id="months" type="number" value="1" min="1" step="1" required><small>5% off at 12 months, 10% at 24, 15% at 36 and 20% from 48 months. No automatic renewal.</small></div><div id="compare"><label for="bill">Current monthly cost in € (optional)</label><input id="bill" type="number" min="0" max="100000" step=".01" placeholder="e.g. 65">
-<small>Compare the same services. Setup costs and extras may change the result. Your bill stays in your browser.</small><p id="difference" aria-live="polite"></p></div></div>
+<div id="period"><input id="months" type="number" value="1" min="1" step="1" required></div><details id="compare"><summary>Compare with your current bill</summary><label for="bill">Current monthly cost in € (optional)</label><input id="bill" type="number" min="0" max="100000" step=".01" placeholder="e.g. 65">
+<small>Compare the same services. Setup costs and extras may change the result. Your bill stays in your browser.</small><p id="difference" aria-live="polite"></p></details></div>
 <div class="panel"><span class="tag">Your estimate</span><div aria-live="polite"><h2 id="price">From €49/mo</h2><p id="terms">Choose your term from one month.</p></div>
 <div class="actions"><a class="btn" id="quote" href="/?project=one#ask">Get an exact quote →</a><a id="trial" hidden href="https://host.seek.lu/">Try hosting free ↗</a></div></div></div>
 <p class="return"><a href="/examples/">See six example websites →</a></p></main><footer><a href="/free-website-hosting/">Free website hosting for 48 hours →</a><a href="/#ask">Contact Seek →</a><a href="https://host.seek.lu/">Try hosting for 48 hours ↗</a><small>Seek counts anonymous page views and actions to see which services people use.</small></footer>
