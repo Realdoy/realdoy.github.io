@@ -74,3 +74,35 @@ dialog a{margin-top:6px}
 #publish .consent{font-size:15px;line-height:1.5}
 #mine{width:19px;height:19px;accent-color:#36184f;flex:none}
 #submitSite{width:100%;padding:14px}
+:root{color:#152f27;background:#f8f7ef;--line:#142d2629}
+.commands{background:#203d34;color:#f8f7ee;gap:8px;padding:10px 24px}
+.commands h1{font-size:20px;letter-spacing:-.04em;font-weight:550}
+#edstatus{color:#d8e6db;line-height:1.32}
+.commands button{background:#ffffff0b;color:inherit;border:1px solid #ffffff36;border-radius:26px;font-size:14px}
+.commands button:hover{background:#ffffff22}
+#edpublish,#edpublish:hover{background:#d5f99a;color:#142d26;padding-inline:22px}
+#persist{background:#f8f7ee;color:#142d26}
+#persist:hover{background:#dfead7}
+#edfields{padding:22px;background:#faf9f2}
+#edfields h2{margin:0 0 20px;font-size:26px;letter-spacing:-.055em;font-weight:550}
+#templatePick{background:#eef1e6;border:0;border-radius:12px;padding:13px;font-weight:550}
+#ednav{background:#e8ecdf;top:-22px;border:none;padding:4px;border-radius:14px;gap:1px;margin-block:14px 24px}
+#ednav button{background:none;color:#354c42;font-size:13px;letter-spacing:-.03em;padding:8px 4px;min-height:36px;font-weight:550}
+#ednav button[aria-pressed=true]{background:#142d26;color:white}
+#edfields input,#edfields textarea,#edfields select{border-color:#142d262b}
+#edfields label{font-size:13px;letter-spacing:-.01em}
+#edfields fieldset{background:#ecefe5}
+.edright{background-color:#e4e9dc;background-image:radial-gradient(#25342721 .8px,transparent 1px);background-size:15px 15px}
+.edtabs button{padding:5px 13px;min-height:34px;background:#faf9f3}
+.edtabs button[aria-pressed=true],.primary,#submitSite{background:#142d26;color:white}
+.canvas{background:#ffffff55;box-shadow:0 10px 25px #142d260e}
+#edpreview{box-shadow:0 5px 28px #142d261c}
+.estimate{border-top:1px solid #142d2625;padding-top:18px;margin-top:22px}
+.estimate summary{cursor:pointer;font-weight:550;margin-bottom:12px}
+#publish{background:#f9f8f2}#publish .address input{background:#fff}
+#siteName[readonly]{background:#e7ecdF}
+#publishNote{color:#3a5146}
+@media(max-width:820px){#edfields{padding:16px}#ednav{top:-16px}.commands{padding:8px 12px}.commands button{font-size:13px}.edtabs{padding:8px 0}.edtabs button{font-size:12px}.edtabs strong{font-size:14px}}
+@media(max-width:365px){#ednav button{padding:6px 2px;font-size:12px}}
+@media(max-width:820px){#eddownload{grid-column:span 3}#edpublish{grid-column:span 1;padding-inline:12px}.commands{grid-template-columns:34px 34px 1fr minmax(112px,1fr)}}
+@media(min-width:821px){#edfields details>p{font-size:14px;color:#42554e}}

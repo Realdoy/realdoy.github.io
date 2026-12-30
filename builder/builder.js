@@ -7,6 +7,7 @@ function renderSite(d,base) {
  const color=(key)=>/^#[0-9a-f]{6}$/i.test(d[key])?d[key]:base[key];
  const image=/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(d.photo)?d.photo:base.image;
  const font=d.font==='serif'?'normal 400 1em Georgia,serif':d.font==='bold'?'italic 850 1em system-ui':'normal 550 1em system-ui';
+ const curve=({arch:'50% 50% 0 0',oval:'50%',square:'0'})[d.curve]||'20px'
  const css=`
  *{box-sizing:border-box}
  body{margin:0}
@@ -33,17 +34,33 @@ function renderSite(d,base) {
  .bottom{border-top:1px solid}
  .bottom p{margin:0}
  ${d.layout==='poster'?'.hero{display:flex;flex-direction:column;text-align:center;gap:32px}.hero img{order:0;max-height:420px}.hero p{max-width:54ch;margin:22px auto}':''}
+ .hero img{border-radius:${curve}}
+ .hero h1{font-size:${d.scale==='large'?'clamp(43px,8.6cqw,110px)':d.scale==='small'?'clamp(30px,5cqw,64px)':'clamp(36px,6.6cqw,84px)'}}
+ .action{border:1.5px solid ${color('ink')};margin:4px 8px 4px 0;border-radius:${d.shape==='sharp'?'0':'48px'}}
+ .secondary${d.shape==='line'?',.action':''}{background:transparent;color:inherit}
+ .story,.testimonial{padding:42px 0;border-top:1px solid}
+ .story p{font-size:clamp(18px,2.4cqw,29px);max-width:56ch}
+ blockquote{margin:0 auto 15px;max-width:34ch;font-size:clamp(23px,3.8cqw,42px);letter-spacing:-.03em;white-space:pre-line}
+ .testimonial{text-align:center}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:16px}
+ .cards article{border:1px solid;border-radius:16px;padding:20px}.cards h3{margin:0;font-size:22px}
+ ${d.layout==='center'?'.hero{display:flex;flex-direction:column;gap:26px;text-align:center}.hero p{margin-inline:auto;max-width:52ch}.hero img{order:-1;max-height:300px}':''}
+ ${d.layout==='text'?'.hero{display:block}.hero img{display:none}.hero p{max-width:54ch}':''}
  @container (max-width:680px){.hero{grid-template-columns:minmax(0,1fr);gap:24px;padding:32px 0}img{order:0;max-height:280px}.brand{padding:18px 0}.offer{padding:28px 0}}
  `;
- const rows=d.items.map((row,i)=>row.name.trim()?`<details${i===0?' open':''}><summary>${safe(row.name)}</summary><p>${safe(row.detail)}</p></details>`:'').join('');
+ const rows=d.services==="hide"?"":d.items.map((row,i)=>row.name.trim()?d.services==='cards'?`<article><h3>${safe(row.name)}</h3><p>${safe(row.detail)}</p></article>`:`<details${i===0?' open':''}><summary>${safe(row.name)}</summary><p>${safe(row.detail)}</p></details>`:'').join('');
  const email=d.email.trim();
  const phone=d.phone.replace(/[^+0-9]/g,'');
+ const about=d.story?`<section class="story">${d.aboutTitle?'<h2>'+safe(d.aboutTitle)+'</h2>':''}<p>${safe(d.story)}</p></section>`:''
+ const quote=d.quote?`<section class="testimonial"><blockquote>“${safe(d.quote)}”</blockquote>${safe(d.author)}</section>`:''
+ let destination=''
+ try{const u=new URL(d.destination);if(u.protocol==='https:')destination=u.href}catch{}
  const markup=`<div class="site"><div class="wrap">
  <header class="brand"><b>${safe(d.name)}</b><span>${safe(d.location)}</span></header>
  <main><section class="hero"><div><h1>${safe(d.heading)}</h1><p>${safe(d.intro)}</p>
- ${rows?`<a class="action" href="#services">${safe(d.action||'Learn more')} ↓</a>`:''}</div>
+ ${rows?`<a class="action" href="#services">${safe(d.action||'Learn more')} ↓</a>`:''}${destination&&d.cta?`<a class="action secondary" href="${safe(destination)}">${safe(d.cta)}</a>`:''}</div>
  <img src="${image}" alt="${safe(d.alt)}"></section>
- ${rows?`<section class="offer" id="services"><h2>${safe(d.action||'Services')}</h2>${rows}</section>`:''}</main>
+ ${d.sequence!=='last'?about:''}
+ ${rows?`<section class="offer"  id="services"><h2>${safe(d.action||'Services')}</h2><div class="${d.services==='cards'?'cards':'rows'}">${rows}</div></section>`:''}${d.sequence==='last'?about:''}${quote}</main>
  <footer class="bottom"><p>${safe(d.hours||d.name)}</p>
  ${phone?`<a href="tel:${phone}">${safe(d.phone)}</a>`:''}
  ${email?`<a href="mailto:${safe(encodeURIComponent(email).replace('%40','@'))}">${safe(email)}</a>`:''}</footer>
@@ -73,7 +90,8 @@ function packageSite(html) {
  const dialog=$("#builder"),fields=$("#edfields"),pick=$("#templatePick"),status=$("#edstatus");
  const preview=$("#edpreview").attachShadow({mode:'open'});
  const sheet=new CSSStyleSheet();preview.adoptedStyleSheets=[sheet];
- const keys=["name","heading","intro","action","location","paper","ink","font","phone","email","hours","alt","language","layout"];
+ const options={scale:'normal',curve:'round',shape:'pill',services:'list',cta:'',destination:'',aboutTitle:'',story:'',sequence:'first',quote:'',author:''}
+ const keys=[...Object.keys(options),"name" ,"heading","intro","action","location","paper","ink","font","phone","email","hours","alt","language","layout"];
  const drafts=new Map();
  let id="",draft,latest,photoBusy=false;
  const selected=new URLSearchParams(location.search).get("template");
@@ -92,7 +110,7 @@ function packageSite(html) {
   sheet.replaceSync(latest.css+' h1,.hero p,.hero img,.brand b,.brand span,.bottom p,.offer h2{cursor:pointer} :is(h1,.hero p,.hero img,.brand b,.brand span,.bottom p,.offer h2):hover{outline:2px dashed currentColor;outline-offset:4px}');
   preview.innerHTML=latest.markup;enhance();
   preview.querySelectorAll("a").forEach(a=>a.onclick=e=>{
-   e.preventDefault();if(a.hash==="#services")preview.querySelector("#services").scrollIntoView({block:"nearest"});
+   e.preventDefault();if(a.classList.contains("secondary"))return tab(4,fields.elements.namedItem("cta"));if(a.hash==="#services")preview.querySelector("#services").scrollIntoView({block:"nearest"});
   });
  }
  function addRow(row){
@@ -112,10 +130,10 @@ function packageSite(html) {
   draft=reset?null:drafts.get(key);
   if(!draft&&!reset)try{
    const stored=JSON.parse((!new URLSearchParams(location.search).has("saved")&&sessionStorage.getItem("seek-draft-v1:"+key))||localStorage.getItem("seek-project:"+key));
-   if(stored)stored.layout ||= "original";if(stored&&Array.isArray(stored.items)&&stored.items.every(x=>typeof x.name==='string'&&typeof x.detail==='string')&&keys.every(k=>typeof stored[k]==='string'))draft=stored;
+   if(stored){stored.layout ||= "original";for(const [k,v] of Object.entries(options))stored[k]??=v;}if(stored&&Array.isArray(stored.items)&&stored.items.every(x=>typeof x.name==='string'&&typeof x.detail==='string')&&keys.every(k=>typeof stored[k]==='string'))draft=stored;
   }catch{}
   status.textContent=draft?"Draft restored · Save to keep changes":"Sample content · edit to get started";
-  draft=draft||structuredClone(defaults);
+  draft={...options,...(draft||structuredClone(defaults))};
   for(const name of keys)fields.elements.namedItem(name).value=draft[name];
   $("#edphoto").value="";
   $("#editems").replaceChildren();draft.items.forEach(addRow);paint();stack=[];cursor=-1;snapshot();linkProject();
@@ -147,7 +165,11 @@ function packageSite(html) {
  $("#edwide").onclick=()=>size(false);$("#ednarrow").onclick=()=>size(true);
  function file(){
   if(photoBusy){alert("Wait for the photo to finish loading.");return}
-  if(!fields.reportValidity())return;
+  if(!fields.checkValidity()){
+    const item=fields.querySelector(':invalid:not(fieldset)')
+    const index=sections.indexOf(item?.closest('details'));if(index>=0)tab(index,item)
+    fields.reportValidity();return
+  }
   save();
   if(draft.ink===draft.paper){alert("Choose different text and background colors.");return}
   return new File([packageSite(latest.html)],id+"-website.zip",{type:"application/zip"});
@@ -187,6 +209,9 @@ function jump(delta){
 }
 $('#undo').onclick=()=>jump(-1);$('#redo').onclick=()=>jump(1)
 function enhance(){
+ preview.querySelectorAll('.story,.testimonial,.secondary').forEach(el=>{el.onclick=()=>tab(4,fields.elements.namedItem(el.matches('.story')?'story':el.matches('.testimonial')?'quote':'cta'))})
+ preview.querySelectorAll('.cards article').forEach((el,i)=>el.onclick=()=>tab(2,$('#editems').children[i]?.querySelector('input')))
+
  preview.querySelectorAll('h1,.brand b,.brand span,.hero p,.hero img,.bottom p,.offer h2').forEach(el=>{
   const k=el.matches('h1')?'heading':el.matches('b')?'name':el.matches('span')?'location':el.matches('img')?'alt':el.matches('h2')?'action':el.closest('.bottom')?'hours':'intro'
   el.title='Edit '+k
@@ -249,6 +274,8 @@ $('#persist').onclick=async()=>{
  }finally{lock(false)}
 }
 async function ready(){
+ let lang='en';try{lang=localStorage.lang||lang}catch{}
+ link.href='https://host.seek.lu/?view=card&lang='+encodeURIComponent(lang)+'#account'
  submit.hidden=true
  link.hidden=true
  $('#publishFields').hidden=true
@@ -276,7 +303,7 @@ $('#edpublish').onclick=()=>{
  $('#publish').showModal();ready()
 }
 $('#done').onclick=()=>$('#publish').close()
-window.addEventListener('focus',()=>{if($('#publish').open&&!busy&&!link.hidden)ready()})
+window.addEventListener('focus',()=>{if($('#publish').open&&!busy&&!link.hidden&&link.hostname==='host.seek.lu')ready()})
 $('#publishForm').onsubmit=async e=>{
  e.preventDefault()
  if(busy||submit.hidden)return
@@ -287,7 +314,8 @@ $('#publishForm').onsubmit=async e=>{
   const project=await storeProject()
   note.textContent='Sending your site for review…'
   const result=await seekProjects('/'+project.id+'/publish?mine=1&rev='+project.rev+'&name='+encodeURIComponent(address.value),zip)
-  note.textContent=result.name+'.seek.lu is in review. Check Account for updates.'
+  note.textContent=result.name+'.seek.lu is in review. Once approved, open Account to buy hosting.'
+  link.href='/account/';link.textContent='View websites →';link.hidden=false
   status.textContent='Saved to Account · In review'
   $('#publishFields').hidden=submit.hidden=true
  }catch(err){note.textContent=message(err)}
