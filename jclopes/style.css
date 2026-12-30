@@ -108,3 +108,9 @@ section,.stage{padding:28px 5vw}
 .bar span{display:block;order:3;flex-basis:100%;text-align:center;padding:0 0 6px;font-size:10px}
 section{scroll-margin:72px}
 }
+
+header .logo,footer .logo{width:clamp(124px,11vw,178px);height:auto}
+header{padding:10px 0}
+.index header .logo{width:clamp(142px,14vw,200px)}
+@media(max-width:760px){header .logo,footer .logo{width:clamp(92px,27vw,122px)}}
+@media(max-width:360px){header nav a{min-width:29px;font-size:14px}.index header .logo{width:118px}}
