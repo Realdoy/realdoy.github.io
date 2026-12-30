@@ -7,3 +7,70 @@
 .theme-florists{--paper:#f9d1e4;--color:#70204b}
 .theme-fitness{--paper:#352464;--color:#ffd85b}
 [hidden]{display:none!important}.tile img,.pair img{height:auto}.tile img{max-height:230px}#period,#compare{margin-top:20px}
+
+/* Pricing, examples and hosting */
+header{border-bottom:1px solid #19243426}
+header nav a,.bar a{text-decoration:none;font-weight:600}
+header nav a:hover,.bar a:hover{text-decoration:underline}
+header nav a:last-child{border-left:1px solid #19243444;padding-left:22px}
+header .logo{font-weight:780}
+main{padding-top:clamp(34px,4vw,64px)}
+main,.pair>*,.panel,.facts>*{min-width:0;overflow-wrap:anywhere}
+main>.tag{font:650 13px/1.3 system-ui;letter-spacing:.11em;text-transform:uppercase}
+body[data-view=calculator]{background:#e8daf9}
+body[data-view=calculator] h1{font-size:clamp(42px,5vw,72px);max-width:22ch}
+body[data-view=calculator] .pair{align-items:start;gap:3vw;grid-template-columns:1.13fr 1fr}
+body[data-view=calculator] .pair>div:first-child,.guidePlan{border-radius:24px;padding:clamp(18px,2.4vw,34px);background:#fffaf2;color:#29173d}
+body[data-view=calculator] select,.guidePlan select{margin-top:8px;font-size:17px}
+body[data-view=calculator] .panel{background:#2c163f;color:#fff4e8;padding:clamp(24px,3vw,46px)}
+body[data-view=calculator] .panel h2{color:#e2c6ff;letter-spacing:-.06em;overflow-wrap:anywhere}
+body[data-view=calculator] .panel .btn{background:#fff4e8;color:#2c163f}
+#compare{border-top:1px solid #29173d38;padding-top:16px}
+#compare summary{cursor:pointer;font-size:16px;font-weight:650}
+#compare label{margin:12px 0 6px}
+#compare small{display:block;margin-top:8px}
+.gallery{gap:20px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.gallery article{position:relative;display:grid;align-content:start;padding:22px;gap:8px}
+.gallery article h2{font-size:clamp(26px,2.6vw,36px);margin:0 0 18px}
+.gallery article>a{display:block}
+.gallery article .row{padding-top:12px;border-top:1px solid;gap:8px}
+.gallery article .row a{font-size:14px;font-weight:650}
+.gallery article>span{font-size:14px;font-weight:550}
+.gallery article img{height:clamp(164px,16vw,224px)}
+.gallery article:hover{box-shadow:0 0 0 2px var(--color)}
+.guide .tile{display:grid;gap:20px;text-align:center;padding:clamp(20px,4vw,52px);font-weight:bold}
+.guide .tile img{max-height:320px}
+.facts{counter-reset:guide;gap:28px 5vw}
+.facts>div{border-top:1px solid #19243445;padding-top:18px}
+.facts h3{display:flex;align-items:center;gap:12px;font-size:clamp(23px,2.3vw,32px)}
+.facts h3:before{counter-increment:guide;content:"0" counter(guide);font:600 14px monospace;border-radius:50%;background:var(--paper,#e9d8fa);color:var(--color,#29173d);display:grid;place-items:center;min-width:36px;height:36px}
+.guide .panel{background:var(--paper);color:var(--color);display:grid;grid-template-columns:1fr 1.15fr;align-items:start;gap:16px 3vw}
+.guide .panel h2{font-size:clamp(38px,4.4vw,68px)}
+.guide .actions{grid-column:1/-1}
+.guide .actions .btn{background:var(--color);color:var(--paper);margin:0}
+.guidePlan .duration{margin-top:18px}
+.mock .sample{display:grid;grid-template-columns:1fr 1fr;gap:16px 38px;align-items:start}
+.sample h2{grid-column:1/-1;margin:0}
+.sample label{font-size:16px}
+.choices{grid-column:1;display:grid;gap:6px}
+.choices button{color:inherit!important;background:transparent;border:1px solid;border-radius:8px;text-align:left;display:flex;align-items:center;justify-content:space-between}
+.choices button:after{content:"→"}
+.choices [aria-pressed=true]{color:var(--paper)!important;background:var(--color);border-color:var(--color)}
+.sample output{grid-area:2/2/4/3;align-self:stretch;border-left:3px solid;padding:18px 24px;margin:0;font-size:clamp(23px,2.6vw,38px);letter-spacing:-.03em;line-height:1.25}
+.theme-restaurants .sample output,.theme-florists .sample output{font-family:Georgia,serif;font-style:italic}
+.theme-fitness .choices button,.theme-garages .choices button{border-radius:0;text-transform:uppercase;letter-spacing:.04em}
+.theme-barbers .choices button{border-radius:40px}
+.theme-construction .choices button{border:0;border-bottom:1px solid;border-radius:0}
+.free .panel{background:#173830;color:#fff8df}
+.free .ruler{display:flex;align-items:baseline;justify-content:space-between;color:#cffd95;line-height:1;font-size:24px;flex-wrap:wrap}
+.free .ruler b{font-size:72px;letter-spacing:-.06em}
+.free .ruler:after{content:"";width:100%;margin:16px 0 22px;background:repeating-linear-gradient(90deg,#cffd95 0 3px,transparent 3px calc(100% / 48));height:18px}
+.free .panel p{font-size:16px;margin:8px 0 22px;color:#e4eddd}
+.free .panel h3{font-size:23px}
+.free .panel a{color:#cffd95}
+.free .btn{background:#173830}
+@media(max-width:980px){.gallery{grid-template-columns:1fr 1fr}.guide .panel,body[data-view=calculator] .pair{grid-template-columns:1fr}.guidePlan{max-width:100%}}
+@media(max-width:740px){header nav{width:100%;justify-content:space-between;gap:10px;font-size:14px}header nav a:last-child{border:0;padding:0}.gallery,.mock .sample{grid-template-columns:minmax(0,1fr)}.mock .bar span{order:3;width:100%;font-size:13px}.sample output{grid-area:auto;padding:16px}.gallery article img{height:200px}.guide .panel{padding:18px}.guidePlan{padding:12px}.mock .bar{font-size:14px}.pair img{max-height:300px}footer{gap:24px}.row a{padding:8px 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+
