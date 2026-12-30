@@ -1,38 +1,47 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free website builder · Seek</title><link rel="icon" href="/favicon.png">
 <link rel="canonical" href="https://seek.lu/builder/">
-<link rel="stylesheet" href="/duration.css?v=2"><link rel="stylesheet" href="/builder/builder.css?v=3">
-<script defer src="/duration.js?v=2"></script><script defer src="/builder/cloud.js"></script><script defer src="/builder/builder.js?v=3"></script><script defer src="/seek-nav.js?v=1"></script></head>
+<link rel="stylesheet" href="/duration.css?v=2"><link rel="stylesheet" href="/builder/builder.css?v=6">
+<script defer src="/duration.js?v=2"></script><script defer src="/builder/cloud.js"></script><script defer src="/builder/builder.js?v=6"></script><script defer src="/seek-nav.js?v=5"></script></head>
 <body><main id="workspace">
-<div class="commands"><h1>Website builder</h1><p id="edstatus" role="status"></p><button id="undo" aria-label="Undo" title="Undo">↶</button><button id="redo" aria-label="Redo" title="Redo">↷</button><button id="mobileView">Preview</button><button id="persist">Save</button><button id="eddownload">Download ZIP ↓</button><button id="edpublish">Publish</button></div>
+<div class="commands"><h1>Site editor</h1><p id="edstatus" role="status"></p><button id="undo" aria-label="Undo" title="Undo">↶</button><button id="redo" aria-label="Redo" title="Redo">↷</button><button id="mobileView">Preview</button><button id="persist">Save</button><button id="eddownload">Export ZIP</button><button id="edpublish">Publish ↗</button></div>
 <div class="edbody"><form id="edfields">
 <label>Template<select id="templatePick"></select></label>
-<div id="ednav"><button type="button">Text</button><button type="button">Design</button><button type="button">Services</button><button type="button">Contact</button></div>
+<div id="ednav"><button type="button">Text</button><button type="button">Design</button><button type="button">Services</button><button type="button">Contact</button><button type="button">Extras</button></div>
 <details open><summary>Business & headline</summary>
-<label>Business name<input name="name" required maxlength="80"></label>
+<h2>First impression</h2><label>Business name<input name="name" required maxlength="80"></label>
 <label>Location or tagline<input name="location" maxlength="100"></label>
 <label>Headline<input name="heading" required maxlength="110"></label>
 <label>Introduction<textarea name="intro" rows="3" maxlength="650"></textarea></label>
 <label>Website language<select name="language"><option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="lb">Lëtzebuergesch</option></select></label>
 </details>
 <details><summary>Colors, type & photo</summary>
-<label>Layout<select name="layout"><option value="original">Original split</option><option value="swapped">Flip sides</option><option value="poster">Big headline</option></select></label><div id="palettes"></div><div class="edcolors"><label>Background<input type="color" name="paper"></label><label>Text<input type="color" name="ink"></label></div>
+<h2>Look & feel</h2><label>Layout<select name="layout"><option value="original">Original split</option><option value="swapped">Flip sides</option><option value="poster">Big headline</option><option value="center">Centered cover</option><option value="text">Type only</option></select></label><label>Headline size<select name="scale"><option value="normal">Balanced</option><option value="small">Compact</option><option value="large">Oversized</option></select></label>
+<div class="edcolors"><label>Image corners<select name="curve"><option value="round">Soft</option><option value="square">Square</option><option value="arch">Arch</option><option value="oval">Oval</option></select></label><label>Button style<select name="shape"><option value="pill">Pill</option><option value="sharp">Square</option><option value="line">Outline</option></select></label></div><div id="palettes"></div><div class="edcolors"><label>Background<input type="color" name="paper"></label><label>Text<input type="color" name="ink"></label></div>
 <p id="contrast"></p><label>Heading style<select name="font"><option value="serif">Classic</option><option value="clean">Simple</option><option value="bold">Bold</option></select></label>
 <label>Replace illustration<input type="file" id="edphoto" accept="image/png,image/jpeg,image/webp"></label>
 <button type="button" id="edremove">Use original illustration</button>
 <label>Image description<input name="alt" maxlength="180"></label>
 </details>
 <details><summary>Services & prices</summary>
-<label>Section and button text<input name="action" maxlength="60"></label>
+<h2>Services & prices</h2><label>Display as<select name="services"><option value="list">Accordion</option><option value="cards">Open cards</option><option value="hide">Hidden</option></select></label><label>Section and button text<input name="action" maxlength="60"></label>
 <div id="editems"></div><button id="edadd" type="button">+ Add item</button>
 </details>
 <details><summary>Public contact details</summary>
-<p>These are visible to everyone on your website.</p>
+<h2>Contact</h2><p>These are visible to everyone on your website.</p>
 <label>Phone<input name="phone" type="tel" maxlength="35"></label>
 <label>Email<input name="email" type="email" maxlength="120"></label>
 <label>Hours or address<textarea name="hours" rows="2" maxlength="220"></textarea></label>
 </details>
-<button type="button" id="edreset">Reset this template</button>
+<details><summary>More sections</summary><h2>Extra sections</h2><p>Blank sections stay hidden.</p>
+<label>Second button label<input name="cta" maxlength="50" placeholder="Book an appointment"></label>
+<label>Button link<input name="destination" placeholder="https://…" type="url" pattern="https://.+" maxlength="600"></label>
+<label>About section title<input name="aboutTitle" maxlength="90"></label>
+<label>About your business<textarea name="story" maxlength="1400"></textarea></label>
+<label>Section order<select name="sequence"><option value="first">About first</option><option value="last">Services first</option></select></label>
+<label>Customer quote<textarea name="quote" maxlength="440"></textarea></label>
+<label>Quote by<input name="author" maxlength="90"></label>
+</details><button type="button" id="edreset">Reset this template</button>
 </form><div class="edright">
 <div class="edtabs"><strong id="draftname"></strong><button id="edwide" aria-pressed="true">Desktop</button><button id="ednarrow" aria-pressed="false">Phone</button></div>
 <div class="canvas"><div id="edpreview"></div></div>
@@ -40,9 +49,9 @@
 </div></div></main>
 <dialog id="publish" aria-labelledby="publishTitle">
 <button id="done" aria-label="Close">×</button><h2 id="publishTitle">Publish your website</h2>
-<p id="publishNote" role="status"></p><a id="manageAccount" class="primary" hidden href="https://host.seek.lu/#account" target="_blank" rel="noopener">Sign in ↗</a>
+<p id="publishNote" role="status"></p><a id="manageAccount" class="primary" hidden href="https://host.seek.lu/?view=card#account" target="_blank" rel="noopener">Sign in ↗</a>
 <form id="publishForm"><div id="publishFields" hidden><label for="siteName">Website address</label>
 <div class="address"><input id="siteName" required pattern="[a-z0-9][a-z0-9\-]{1,30}[a-z0-9]" maxlength="32" autocomplete="off" spellcheck="false"><span>.seek.lu</span></div>
 <label class="consent"><input type="checkbox" id="mine" required> I have the right to publish this content.</label></div>
 <button type="submit" class="primary" id="submitSite" hidden>Submit for review</button></form>
-<h3>Hosting estimate · from €9/month</h3><input type="number" id="hostMonths" value="1" min="1" required></dialog></body></html>
+<details class="estimate"><summary>After the trial · calculate hosting from €9/month</summary><input type="number" id="hostMonths" value="1" min="1" required></details></dialog></body></html>

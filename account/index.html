@@ -1,47 +1,85 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
-<title>Account · Seek</title><link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/studio.css?v=8">
-<style>main{max-width:1260px;margin:auto;padding-inline:5%}h1{font-size:clamp(42px,6vw,76px)}.pair{align-items:start;margin:35px 0}.panel{background:#e8daf9;color:#29173d;padding:26px}.panel h2,h2{font-size:32px}.btn{background:#29173d;color:white;border-radius:12px}article{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid #29173d40;padding:15px 0}article a{overflow-wrap:anywhere}article button{background:none;color:#842a28;padding:8px}#drafts{margin-top:22px}p{margin:16px 0}small{display:block}</style><script defer src="/seek-nav.js?v=1"></script></head>
-<body><main><span class="tag">Seek / Account</span><h1>Your websites</h1>
-<div class="pair"><div><h2>Drafts on this device</h2><p>Save a design in the builder to reopen it here. Drafts stay in this browser.</p><div id="drafts"></div><a class="btn" href="/builder/">Open website builder →</a></div>
-<div class="panel"><h2>Hosting account</h2><div id="auth" aria-live="polite"><p>Online sign-in is unavailable. Already hosting a site? Open the private management link you saved when you uploaded it.</p><a href="mailto:support@seek.lu">Contact support</a></div></div></div>
-<section id="online" hidden><h2>Saved to your account</h2><div id="projects"></div></section>
+<title>Your workspace · Seek</title><link rel="icon" href="/favicon.png"><script defer src="/seek-nav.js?v=5"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142d26;background:#f7f6ed;font:16px/1.5 Inter,system-ui,sans-serif;letter-spacing:-.02em}
+main{width:min(1140px,91%);margin:clamp(28px,6vw,80px) auto}
+header,article,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1,h2,p{margin:0}h1{font-size:clamp(46px,6vw,84px);font-weight:550;letter-spacing:-.075em;line-height:1.04}
+h2{font-size:clamp(25px,3vw,36px);letter-spacing:-.055em;font-weight:550;line-height:1.14}
+a,button{color:inherit;text-underline-offset:4px;cursor:pointer;font:inherit;letter-spacing:inherit}button{border:none;background:none;text-decoration:underline;font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:12px 19px;border-radius:32px;background:#142d26;color:white;font-weight:550}
+.btn:hover{background:#365c49}.paths{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:32px 0}
+.path{border-radius:24px;padding:clamp(22px,3vw,36px);text-decoration:none;background:#d7edbd;position:relative;overflow:hidden}
+.path+ .path{background:#e2d6f7}.path span{display:inline-grid;place-items:center;border:1px solid currentColor;width:42px;height:42px;border-radius:14px;font-size:22px;margin-bottom:32px}
+.path:after{content:'↗';position:absolute;right:26px;top:24px;font-size:28px;transition:transform .2s}.path:hover:after{transform:translate(4px,-4px)}
+p{margin-top:9px;color:#42554e}.grid{display:grid;grid-template-columns:1.75fr 1fr;gap:32px;align-items:start}
+section{padding:25px 0;border-top:1px solid #142d2635}
+aside{background:#fffefa;padding:25px;border:1px solid #142d261c;border-radius:20px;display:grid;gap:12px}aside p{margin:0}
+article{padding:18px 0;border-bottom:1px solid #142d261f;overflow-wrap:anywhere}article a{font-weight:600}article small{display:block;color:#54695c}
+aside .btn:nth-of-type(n+2){color:#142d26;background:#edeee5}aside .btn:hover{background:#345943;color:white}
+@media(max-width:720px){.grid,.paths{grid-template-columns:1fr}.grid{gap:20px}aside{grid-row:1}.paths{gap:10px;margin:22px 0}.path span{display:none}.path p{font-size:14px}.path{padding-right:46px}.path:after{right:16px;top:14px}}
+</style></head>
+<body><main><header><h1>Your websites</h1><a href="#account" id="jump">Sign in ↓</a></header>
+<div class="paths"><a class="path" href="https://host.seek.lu/?view=upload"><span>↑</span><h2>Host an existing site</h2><p>Upload a ZIP or connect a public GitHub repository.</p></a>
+<a class="path" href="/builder/"><span>✦</span><h2>Build a new site</h2><p>Start with a free template and publish from the editor.</p></a></div>
+<div class="grid"><div>
+<section id="live" hidden><h2>Hosting</h2><div id="sites"></div></section>
+<section id="online" hidden><h2>Saved projects</h2><div id="projects"></div></section>
+<section><h2>On this device</h2><div id="drafts"></div></section>
+</div><aside id="account"><h2>Account</h2><p>Checking your account…</p></aside></div>
 </main><script src="/builder/cloud.js"></script><script>
-for(const key of ['restaurants','barbers','garages','fitness','construction','florists']){
- try{
- const draft=JSON.parse(localStorage.getItem('seek-project:'+key));if(!draft)continue
- const row=document.createElement('article'),a=document.createElement('a'),del=document.createElement('button')
- a.textContent=(draft.name||'Untitled website')+' ↗';a.href='/builder/?template='+key+'&saved=1'
- del.textContent='Remove';del.onclick=()=>{if(confirm('Remove this draft from this device?')){localStorage.removeItem('seek-project:'+key);sessionStorage.removeItem('seek-draft-v1:'+key);row.remove()}}
- row.append(a,del);document.querySelector('#drafts').append(row)
- }catch{}
+const el=id=>document.getElementById(id)
+let lang='en'
+try{if(['en','fr','de','lb'].includes(localStorage.lang))lang=localStorage.lang}catch{}
+const host='https://host.seek.lu/',url=(view='account')=>host+'?lang='+lang+'&view='+view+'#account'
+function node(tag,parent,label,href){
+ const n=document.createElement(tag);if(label)n.textContent=label;if(href)n.href=href;parent.append(n);return n
 }
-fetch('https://host.seek.lu/api/account/status',{credentials:'omit',cache:'no-store'}).then(r=>r.ok?r.json():null).then(async info=>{
- if(!info?.enabled)return
- const auth=document.querySelector('#auth')
- try{
-  const {projects}=await seekProjects()
-  const list=document.querySelector('#projects')
-  document.querySelector('#online').hidden=false
-  if(!projects.length)list.textContent='Click Save in the builder to add a project here.'
-  for(const p of projects){
-   const row=document.createElement('article'),a=document.createElement('a'),del=document.createElement('button')
-   a.href='/builder/?project='+p.id
-   a.textContent=(p.title||'Untitled website')+(p.name?' · '+p.name+'.seek.lu':'')+' ↗'
-   del.textContent='Remove draft'
-   del.onclick=async()=>{
-    if(!confirm('Remove this editable project from Account? Any hosted site will stay online.'))return
-    try{await seekProjects('/'+p.id+'/remove?rev='+p.rev,{});row.remove()}catch{alert('Could not remove. Refresh and retry.')}
-   }
-   row.append(a,del);list.append(row)
-  }
-  auth.innerHTML='<a class="btn" href="https://host.seek.lu/#account">Manage hosting, cards and payments →</a>'
-  return
- }catch{}
- auth.innerHTML='<p>Sign in on Seek Hosting to manage your sites, payments and cards.</p>'
- for(const [key,name] of [['google','Google'],['github','GitHub'],['email','email']]){
- if(key!=='email'&&!info.providers.includes(key))continue
- const a=document.createElement('a');a.className='btn';a.href='https://host.seek.lu/'+(key==='email'?'#account':'api/account/oauth/'+key)
- a.textContent='Continue with '+name;auth.append(a,document.createElement('br'))
+const box=el('account')
+function action(title,href){node('a',box,title,href).className='btn'}
+function project(list,title,href,desc,remove){
+ const row=node('article',el(list)),info=node('div',row)
+ node('a',info,title||'Untitled website',href);node('small',info,desc)
+ if(remove)node('button',row,'Remove draft').onclick=async()=>{
+  if(!confirm('Remove this editable draft? A hosted site will stay online.'))return
+  try{await remove();row.remove()}catch{alert('Could not remove. Refresh and retry.')}
  }
-}).catch(()=>{})
+}
+for(const key of ['restaurants','barbers','garages','fitness','construction','florists']){
+ try{const draft=JSON.parse(localStorage.getItem('seek-project:'+key));if(draft)project('drafts',draft.name,'/builder/?template='+key+'&saved=1','Local copy · '+key,()=>{localStorage.removeItem('seek-project:'+key);sessionStorage.removeItem('seek-draft-v1:'+key)})}catch{}
+}
+if(!el('drafts').children.length)node('p',el('drafts'),'Local drafts you save in this browser will appear here.')
+async function init(){
+ try{
+  const d=await seekProjects()
+  box.replaceChildren();el('jump').textContent='Account settings ↓'
+  node('h2',box,'Payment card')
+  node('p',box,d.card?'Verified'+(d.last4?' · •••• '+d.last4:''):'Verify a card to start hosting. No charge for verification.')
+  action(d.card?'Change card':'Verify card',url('card'))
+  action('Sign-in & settings',url())
+  el('online').hidden=false
+  for(const p of d.projects)project('projects',p.title,'/builder/?project='+p.id,(p.name?p.name+'.seek.lu':'Draft')+' · '+new Date(p.updated*1000).toLocaleDateString(lang),()=>seekProjects('/'+p.id+'/remove?rev='+p.rev,{}))
+  if(!d.projects.length)node('p',el('projects'),'Choose Save in the editor to keep a project here.')
+  el('live').hidden=false
+  if(!d.sites)node('a',el('sites'),'See hosting & payments →',url())
+  else if(!d.sites.length)node('p',el('sites'),'Get 48 hours free after approval. Then choose your months from €9/month. No automatic renewal.')
+  for(const s of d.sites||[]){
+   const link=host+'my?lang='+lang+'#site-'+s.id
+   const row=node('article',el('sites')),info=node('div',row)
+   node('a',info,s.name+'.seek.lu',link)
+   node('small',info,({waiting:'In review',new:'Awaiting upload',live:s.plan==='paid'?'Paid':'Free trial',stopped:'Offline',late:'Expired',refused:'Declined'})[s.state]+(s.ends?' · '+new Date(s.ends*1000).toLocaleDateString(lang):''))
+   node('a',row,s.pay?(s.plan==='paid'?'Extend hosting':'Buy hosting'):'Manage',s.pay?link.replace('my?','my?pay=1&'):link).className='btn'
+  }
+ }catch(err){
+  box.replaceChildren();node('h2',box,'Sign in')
+  try{
+   const status=await (await fetch(host+'api/account/status',{cache:'no-store'})).json()
+   if(!status.enabled)throw Error()
+   node('p',box,'Open your projects on any device and manage hosting.')
+   for(const [key,name] of [['google','Google'],['github','GitHub']])if(status.providers.includes(key))action('Continue with '+name,host+'api/account/oauth/'+key+'?lang='+lang)
+   action('Continue with email',url())
+  }catch{node('p',box,'Account connection unavailable.');action('Open hosting',url())}
+ }
+}
+init();window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
 </script></body></html>
