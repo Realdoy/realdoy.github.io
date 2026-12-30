@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Account · Seek</title><link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/studio.css?v=8">
+<style>main{max-width:1260px;margin:auto;padding-inline:5%}h1{font-size:clamp(42px,6vw,76px)}.pair{align-items:start;margin:35px 0}.panel{background:#e8daf9;color:#29173d;padding:26px}.panel h2,h2{font-size:32px}.btn{background:#29173d;color:white;border-radius:12px}article{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid #29173d40;padding:15px 0}article a{overflow-wrap:anywhere}article button{background:none;color:#842a28;padding:8px}#drafts{margin-top:22px}p{margin:16px 0}small{display:block}</style><script defer src="/seek-nav.js?v=1"></script></head>
+<body><main><span class="tag">Seek / Account</span><h1>Your websites</h1>
+<div class="pair"><div><h2>Drafts on this device</h2><p>Save a design in the builder to reopen it here. Drafts stay in this browser.</p><div id="drafts"></div><a class="btn" href="/builder/">Open website builder →</a></div>
+<div class="panel"><h2>Hosting account</h2><div id="auth" aria-live="polite"><p>Online sign-in is unavailable. Already hosting a site? Open the private management link you saved when you uploaded it.</p><a href="mailto:support@seek.lu">Contact support</a></div></div></div>
+</main><script>
+for(const key of ['restaurants','barbers','garages','fitness','construction','florists']){
+ try{
+ const draft=JSON.parse(localStorage.getItem('seek-project:'+key));if(!draft)continue
+ const row=document.createElement('article'),a=document.createElement('a'),del=document.createElement('button')
+ a.textContent=(draft.name||'Untitled website')+' ↗';a.href='/builder/?template='+key+'&saved=1'
+ del.textContent='Remove';del.onclick=()=>{if(confirm('Remove this draft from this device?')){localStorage.removeItem('seek-project:'+key);sessionStorage.removeItem('seek-draft-v1:'+key);row.remove()}}
+ row.append(a,del);document.querySelector('#drafts').append(row)
+ }catch{}
+}
+fetch('https://host.seek.lu/api/account/status',{credentials:'omit',cache:'no-store'}).then(r=>r.ok?r.json():null).then(info=>{
+ if(!info?.enabled)return
+ const auth=document.querySelector('#auth')
+ auth.innerHTML='<p>Sign in on Seek Hosting to manage your sites, payments and cards.</p>'
+ for(const [key,name] of [['google','Google'],['github','GitHub'],['email','email']]){
+ if(key!=='email'&&!info.providers.includes(key))continue
+ const a=document.createElement('a');a.className='btn';a.href='https://host.seek.lu/'+(key==='email'?'#account':'api/account/oauth/'+key)
+ a.textContent='Continue with '+name;auth.append(a,document.createElement('br'))
+ }
+}).catch(()=>{})
+</script></body></html>

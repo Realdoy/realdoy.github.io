@@ -4,12 +4,12 @@
 <meta name="description" content="Try free website hosting for 48 hours after approval. Upload a ZIP or connect a public GitHub repo. Your site stops automatically unless you continue from €9/month.">
 <link rel="canonical" href="https://seek.lu/free-website-hosting/">
 <link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/studio.css?v=8"><script defer src="/studio.js?v=7"></script>
-<link rel="stylesheet" href="/free-website-hosting/editor.css"><script defer src="/free-website-hosting/editor.js"></script></head><body data-view="industry" class="free">
+<script>if(new URLSearchParams(location.search).has("template"))location.replace("/builder/"+location.search)</script><script defer src="/seek-nav.js?v=1"></script></head><body data-view="industry" class="free">
 <header><a class="logo" href="/">↗ Seek</a><nav><a href="/examples/">Demos</a><a href="/calculator/">Prices</a><a href="https://check.seek.lu/">Free site check ↗</a></nav></header>
 <main><span class="tag">Seek Hosting / Luxembourg</span>
 <div class="pair"><div><h1>Free website hosting for 48 hours.</h1>
 <p class="intro">Share a portfolio, test a redesign or show a client a working website. Get a public address like <b>my-studio.seek.lu</b> while your current site stays where it is.</p>
-<div class="actions"><a class="btn" href="https://host.seek.lu/?template=choose">Build with the free editor →</a><a href="https://host.seek.lu/">Upload your own files</a></div></div>
+<div class="actions"><a class="btn" href="/builder/">Build with the free editor →</a><a href="https://host.seek.lu/">Upload your own files</a></div></div>
 <div class="panel"><span class="tag">Your trial timeline</span><div class="ruler"><b>€0</b><span>48 hours</span></div><h3>Before the trial</h3><p>Choose an available address and upload your site. Seek reviews the files before the clock starts.</p>
 <h3>Hours 1–48 · €0</h3><p>Your site goes live. Open it on your phone, check your links and share the address.</p>
 <h3>After 48 hours</h3><p>The trial stops automatically. You owe nothing. If you choose to stay online, hosting starts at €9 per month.</p><a href="/calculator/?plan=hosting">Compare paid hosting costs →</a></div></div>
@@ -18,42 +18,6 @@
 <div><h3>What can I host?</h3><p>Static websites made with HTML, CSS, JavaScript and images. For a framework project, build it first and upload the output. Server-side PHP, Node apps and databases aren’t included.</p></div>
 <div><h3>How do I upload my site?</h3><p>Upload a ZIP up to 50 MB with an index.html file at the top level, or link a public GitHub repository. Leave out passwords, private files and API keys. Your published files are public.</p></div>
 <div><h3>Is it free forever?</h3><p>No. The free trial lasts two days after approval. Keep a local copy of your files. The trial applies to website hosting only, and custom web design and Minecraft servers have separate pricing.</p></div>
-<div><h3>Start with a free template</h3><p><a href="/examples/">Browse six free designs</a> and choose Host with Seek. Change text, colors, services, photos and contact details in the editor. Download a ZIP for any host or attach it to the free trial form.</p><p><button type="button" id="openEditor">Edit a ZIP here instead</button></p><p>Try a one-page portfolio. Unzip the example, edit the words in index.html and preview it in a browser. Zip the file again when you’re ready to share it.</p><p><a class="btn" href="seek-starter.zip" download>Download the free starter ZIP ↓</a> &nbsp; <a href="starter/">Preview it ↗</a></p></div>
+<div><h3>Start with a free template</h3><p><a href="/examples/">Browse six free designs</a> and choose Edit. Change text, colors, services, photos and contact details in the editor. Download a ZIP for any host or upload it for a free trial.</p><p><a class="btn" href="/builder/">Start editing →</a></p><p>Try a one-page portfolio. Unzip the example, edit the words in index.html and preview it in a browser. Zip the file again when you’re ready to share it.</p><p><a class="btn" href="seek-starter.zip" download>Download the free starter ZIP ↓</a> &nbsp; <a href="starter/">Preview it ↗</a></p></div>
 </div><div class="actions"><a class="btn" href="https://host.seek.lu/">Try hosting for 48 hours →</a><a href="https://check.seek.lu/">Check an existing site ↗</a></div>
-</main><footer><a href="/#ask">Contact Seek →</a><a href="https://host.seek.lu/">Try hosting for 48 hours ↗</a><small>Seek counts anonymous page views and actions to see which services people use.</small></footer><dialog id="builder" aria-labelledby="builder-title" lang="en">
-<div class="edtop"><b id="builder-title">Seek / Website editor</b><button type="button" id="edclose" aria-label="Close editor">Close ×</button></div>
-<div class="edbody">
-<form id="edfields">
-<label>Free template<select id="templatePick"></select></label>
-<p id="edstatus" role="status">Edits stay in this tab until you download or submit.</p>
-<details open><summary>Business & headline</summary>
-<label>Business name<input name="name" required maxlength="80"></label>
-<label>Location or tagline<input name="location" maxlength="100"></label>
-<label>Headline<input name="heading" required maxlength="110"></label>
-<label>Introduction<textarea name="intro" rows="3" maxlength="650"></textarea></label>
-<label>Website language<select name="language"><option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="lb">Lëtzebuergesch</option></select></label>
-</details>
-<details><summary>Colors, type & photo</summary>
-<div class="edcolors"><label>Background<input type="color" name="paper"></label><label>Text<input type="color" name="ink"></label></div>
-<label>Heading style<select name="font"><option value="serif">Classic</option><option value="clean">Simple</option><option value="bold">Bold</option></select></label>
-<label>Replace illustration<input type="file" id="edphoto" accept="image/png,image/jpeg,image/webp"></label>
-<button type="button" id="edremove">Use original illustration</button>
-<label>Image description<input name="alt" maxlength="180"></label>
-</details>
-<details><summary>Services & prices</summary>
-<label>Section and button text<input name="action" maxlength="60"></label>
-<div id="editems"></div><button id="edadd" type="button">+ Add item</button>
-</details>
-<details><summary>Public contact details</summary>
-<p>These are visible to everyone on your website.</p>
-<label>Phone<input name="phone" type="tel" maxlength="35"></label>
-<label>Email<input name="email" type="email" maxlength="120"></label>
-<label>Hours or address<textarea name="hours" rows="2" maxlength="220"></textarea></label>
-</details>
-<button type="button" id="edreset">Reset this template</button>
-</form>
-<div class="edright"><div class="edtabs"><b>Live preview</b><button id="edwide" aria-pressed="true">Wide</button><button id="ednarrow" aria-pressed="false">Phone</button></div>
-<div id="edpreview"></div></div></div>
-<div class="edbottom"><span>Save & host downloads your ZIP for upload. Free for 48 hours after approval.</span><button id="eddownload">Download ZIP</button><button id="edhost">Save & host →</button></div>
-</dialog>
-</body></html>
+</main><footer><a href="/#ask">Contact Seek →</a><a href="https://host.seek.lu/">Try hosting for 48 hours ↗</a><small>Seek counts anonymous page views and actions to see which services people use.</small></footer></body></html>

@@ -291,8 +291,13 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
  #price .cost b{font-size:19px}
  #price .cost strong{font-size:15px}
 }
+header.subnav{position:relative;justify-content:flex-end;height:auto;min-height:50px;padding:4px 4vw;background:#fffcf5;color:#28173d}
+header.subnav nav{margin-right:auto}
+header.subnav .btn{min-height:38px;font-size:14px}
+@media(max-width:1080px){header.subnav{justify-content:space-between;padding:4px 10px}.subnav .lang{margin:0}}
+@media(max-width:380px){header.subnav .btn{padding:0 6px;font-size:12px}}
 </style>
-<link rel="stylesheet" href="/duration.css?v=2"><script src="/duration.js?v=2"></script></head>
+<link rel="stylesheet" href="/duration.css?v=2"><script src="/duration.js?v=2"></script><script defer src="/seek-nav.js?v=1"></script></head>
 <body data-view="home">
 <script src="/studio.js"></script>
 <a class="skip" href="#web">Skip to content</a>
@@ -305,9 +310,9 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
 <section id="web" data-at="web"><div class="in">
 <div class="top"><h1>Your place on the internet.</h1>
 <p class="lede">Website hosting in Luxembourg, Minecraft servers and custom websites with a .lu address.</p></div>
-<div class="build-now"><a href="https://host.seek.lu/?template=choose" class="build-link"><span>Build your website for free</span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+<div class="build-now"><a href="/builder/" class="build-link"><span>Build your website for free</span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
 <p>Edit and download for free. Hosting is free for 48 hours after approval.</p></div>
-<div class="tools"><a href="/free-website-builder/">Free website builder</a><a href="/examples/">Free website templates</a><a href="/calculator/">Calculate my price</a><a href="https://check.seek.lu/">Free website check</a></div>
+<div class="tools"><a href="/builder/">Free website builder</a><a href="/examples/">Free website templates</a><a href="/calculator/">Calculate my price</a><a href="https://check.seek.lu/">Free website check</a></div>
 <div><ul class="ways">
 <li class="first"><b>Host my website</b><p>Keep your website and choose how many months to host it.</p><strong>from 9 € a month</strong><span>The first 48 hours are free</span><a class="btn" data-host href="https://host.seek.lu/">Try it for 48 hours</a></li>
 <li><b>Minecraft server</b><p>For you and your friends, with an address of your own.</p><strong>Your price before I start</strong><span>It costs nothing to ask</span><a class="btn" data-host="minecraft" href="https://host.seek.lu/minecraft/">Ask for a server</a></li>

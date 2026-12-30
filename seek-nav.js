@@ -1,0 +1,57 @@
+(()=>{
+if(document.querySelector('seek-nav'))return
+const bar=document.createElement('seek-nav')
+const sh=bar.attachShadow({mode:'open'})
+document.body.prepend(bar)
+const mainHeader=document.querySelector('body[data-view=home] > header')
+if(mainHeader){
+ mainHeader.querySelector('.home')?.remove()
+ mainHeader.classList.add('subnav')
+}
+if(document.querySelector('body[data-view] > header .logo'))document.querySelector('body[data-view] > header').hidden=true
+
+const origin='https://seek.lu', hosted=location.hostname==='host.seek.lu'
+const acct=hosted&&document.body.dataset.accounts==='on'?'https://host.seek.lu/#account':origin+'/account/'
+const industries=['restaurants','barbers','garages','construction','florists','fitness']
+const group=(name,links)=>'<div><b>'+name+'</b>'+links.map(([text,url])=>'<a href="'+(url.startsWith('/')?origin:'')+url+'">'+text+'</a>').join('')+'</div>'
+const css=new CSSStyleSheet()
+css.replaceSync(`
+:host{display:block;position:sticky;top:0;z-index:1000;font:500 15px/1.35 Inter,system-ui,sans-serif;letter-spacing:-.02em;color:#202735;text-align:left;background:#fffcf5;border-bottom:1px solid #25233820}
+*{box-sizing:border-box}
+nav,.quick,.side{display:flex;align-items:center;gap:6px}
+nav{max-width:1520px;margin:auto;padding:10px clamp(12px,4vw,60px);min-height:64px}
+a,button{font:inherit;color:inherit;text-decoration:none;padding:11px 13px;border:0;border-radius:10px;background:transparent;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:7px}
+a:hover,button:hover,button[aria-expanded=true]{background:#e8ddfa;color:#321b4b}
+a:focus-visible,button:focus-visible{outline:3px solid #8061b3;outline-offset:1px}
+.logo{margin-right:14px;padding:8px 0}.logo svg{height:24px;width:auto}
+.side{margin-left:auto}.account{background:#25143b;color:white;padding:12px 17px;font-weight:600}
+.panel{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;position:absolute;inset:100% 0 auto;background:#fffcf5;padding:22px max(4vw,(100% - 1380px)/2) 32px;max-height:calc(100dvh - 70px);overflow:auto;border-top:1px solid #29173d30;box-shadow:0 24px 30px #130a251a}
+.panel[hidden]{display:none}
+.panel a{display:flex;white-space:normal;min-height:42px}
+b{display:block;color:#624e76;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:10px 13px}
+#all:after{content:'⌄';font-size:17px;line-height:1;transform:translateY(-2px)}
+#all[aria-expanded=true]:after{transform:rotate(180deg)}
+@media(max-width:930px){.quick{display:none}.side .edit{display:none}.panel{grid-template-columns:1fr 1fr}.logo{margin-right:0}}
+@media(max-width:520px){nav{gap:4px;padding:8px 10px;min-height:58px}.logo svg{height:18px}a,button{padding:10px 8px;font-size:14px}.account{padding:11px 12px}.panel{gap:12px;padding:12px 8px 22px}b{padding:8px}.panel a{min-height:44px}}
+`)
+sh.adoptedStyleSheets=[css]
+const hostURL='https://host.seek.lu/'
+function render(){
+const l=document.documentElement.lang.split('-')[0],tr=(en,de,fr,lb)=>({de,fr,lb})[l]||en
+const editor=tr('Website editor','Website-Editor','Éditeur web','Websäiten-Editor'),price=tr('Pricing','Preise','Tarifs','Präisser'),explore=tr('Explore','Entdecken','Explorer','Entdecken'),account=tr('Account','Konto','Compte','Kont')
+const links=industries.map(i=>[i[0].toUpperCase()+i.slice(1),'/websites/'+i+'/'])
+sh.innerHTML='<nav aria-label="Seek"><a class="logo" href="'+origin+'/" aria-label="Seek"><svg class="mark" viewBox="-5 -5 338 90" height="22" fill="currentColor" role="img" aria-label="Seek"><g transform="scale(.36)"><path d="M0 98 234 0 143 221 118 146 36 200 122 110 141 167 147 80Z"/></g><g transform="translate(102 8)" fill-rule="evenodd"><path d="M54 11 44 19C37 10 16 8 16 18C16 29 55 21 55 44C55 68 15 71 0 50L11 43C19 55 41 55 41 45C41 34 2 42 2 19C2 -3 39 -7 54 11Z"/><path transform="translate(60)" d="M52 43H14C17 54 32 57 41 48L50 55C45 61 38 64 27 64C11 64 0 54 0 39C0 25 11 15 26 15C43 15 53 26 52 43ZM14 34H38C36 22 17 22 14 34Z"/><path transform="translate(116)" d="M52 43H14C17 54 32 57 41 48L50 55C45 61 38 64 27 64C11 64 0 54 0 39C0 25 11 15 26 15C43 15 53 26 52 43ZM14 34H38C36 22 17 22 14 34Z"/><path d="M174 1H188V35L207 16H225L202 38 226 63H208L188 42V63H174Z"/></g></svg></a><button type="button" id="all" aria-expanded="false" aria-controls="panel">'+explore+'</button><div class="quick"><a href="'+origin+'/examples/">Demos</a><a href="'+hostURL+'">Hosting</a><a href="'+origin+'/calculator/">'+price+'</a></div><div class="side"><a class="edit" href="'+origin+'/builder/">'+editor+'</a><a class="account" href="'+acct+'"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="6" r="3.7"/><path d="M3 18v-1a7 5 0 0 1 14 0v1"/></svg>'+account+'</a></div></nav><div id="panel" class="panel" hidden>'+
+group(tr('Websites','Websites','Sites web','Websäiten'),[[editor,'/builder/'],['Hosting',hostURL],[tr('Free hosting','Gratis testen','Essai gratuit','Gratis testen'),'/free-website-hosting/'],['Minecraft',hostURL+'minecraft/'],[price,'/calculator/'],['Website check','https://check.seek.lu/'],['Contact','/#ask'],['.lu · EN','/lu-websites/'],['.lu · DE','/website-erstellen-luxemburg/'],['.lu · FR','/creation-site-internet-luxembourg/']])+
+group('Demos',[['All templates','/examples/'],...links.map(([k,u])=>[k,u.replace('websites','examples')])])+
+group(tr('Industries','Branchen','Secteurs','Branchen'),links)+
+group('Seek',[['Seek Browser','/seek/'],['Seek Phone','/seek-phone/'],['WinDotra','/windotra/'],['Claude Phone','/claude-phone/'],['One Dollar','/one-dollar/'],['Skins','/seek/skins.html'],['Privacy','/seek/privacy.html'],['Starter','/free-website-hosting/starter/']])+'</div>'
+}
+function toggle(open){
+ const b=sh.querySelector('#all');b.setAttribute('aria-expanded',String(open));sh.querySelector('#panel').hidden=!open
+}
+render()
+sh.addEventListener('click',e=>{if(e.target.closest('#all'))toggle(sh.querySelector('#panel').hidden);else if(e.target.closest('a'))toggle(false)})
+document.addEventListener('click',e=>{if(!e.composedPath().includes(bar))toggle(false)})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sh.querySelector('#panel').hidden){toggle(false);sh.querySelector('#all').focus()}})
+new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
+})()
