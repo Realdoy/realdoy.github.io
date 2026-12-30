@@ -4,7 +4,8 @@
 <body><main><span class="tag">Seek / Account</span><h1>Your websites</h1>
 <div class="pair"><div><h2>Drafts on this device</h2><p>Save a design in the builder to reopen it here. Drafts stay in this browser.</p><div id="drafts"></div><a class="btn" href="/builder/">Open website builder →</a></div>
 <div class="panel"><h2>Hosting account</h2><div id="auth" aria-live="polite"><p>Online sign-in is unavailable. Already hosting a site? Open the private management link you saved when you uploaded it.</p><a href="mailto:support@seek.lu">Contact support</a></div></div></div>
-</main><script>
+<section id="online" hidden><h2>Saved to your account</h2><div id="projects"></div></section>
+</main><script src="/builder/cloud.js"></script><script>
 for(const key of ['restaurants','barbers','garages','fitness','construction','florists']){
  try{
  const draft=JSON.parse(localStorage.getItem('seek-project:'+key));if(!draft)continue
@@ -14,9 +15,28 @@ for(const key of ['restaurants','barbers','garages','fitness','construction','fl
  row.append(a,del);document.querySelector('#drafts').append(row)
  }catch{}
 }
-fetch('https://host.seek.lu/api/account/status',{credentials:'omit',cache:'no-store'}).then(r=>r.ok?r.json():null).then(info=>{
+fetch('https://host.seek.lu/api/account/status',{credentials:'omit',cache:'no-store'}).then(r=>r.ok?r.json():null).then(async info=>{
  if(!info?.enabled)return
  const auth=document.querySelector('#auth')
+ try{
+  const {projects}=await seekProjects()
+  const list=document.querySelector('#projects')
+  document.querySelector('#online').hidden=false
+  if(!projects.length)list.textContent='Click Save in the builder to add a project here.'
+  for(const p of projects){
+   const row=document.createElement('article'),a=document.createElement('a'),del=document.createElement('button')
+   a.href='/builder/?project='+p.id
+   a.textContent=(p.title||'Untitled website')+(p.name?' · '+p.name+'.seek.lu':'')+' ↗'
+   del.textContent='Remove draft'
+   del.onclick=async()=>{
+    if(!confirm('Remove this editable project from Account? Any hosted site will stay online.'))return
+    try{await seekProjects('/'+p.id+'/remove?rev='+p.rev,{});row.remove()}catch{alert('Could not remove. Refresh and retry.')}
+   }
+   row.append(a,del);list.append(row)
+  }
+  auth.innerHTML='<a class="btn" href="https://host.seek.lu/#account">Manage hosting, cards and payments →</a>'
+  return
+ }catch{}
  auth.innerHTML='<p>Sign in on Seek Hosting to manage your sites, payments and cards.</p>'
  for(const [key,name] of [['google','Google'],['github','GitHub'],['email','email']]){
  if(key!=='email'&&!info.providers.includes(key))continue

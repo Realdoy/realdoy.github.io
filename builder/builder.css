@@ -64,3 +64,13 @@ dialog a{margin-top:6px}
 .commands button{min-height:38px}
 #edstatus{grid-column:1/-1;text-align:center}
 }
+
+#publish [hidden]{display:none!important}
+#publish{max-height:92dvh;overflow:auto}
+#publish p{line-height:1.55}
+#publish h3{margin:24px 0 12px;border-top:1px solid #28163426;padding-top:22px}
+#publish .address,#publish .consent{display:flex;align-items:center;gap:10px;margin:10px 0 18px}
+.address input{flex:1;min-width:0;font:inherit;padding:12px;border-radius:10px;border:1px solid #30194055}
+#publish .consent{font-size:15px;line-height:1.5}
+#mine{width:19px;height:19px;accent-color:#36184f;flex:none}
+#submitSite{width:100%;padding:14px}
