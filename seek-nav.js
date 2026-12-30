@@ -9,6 +9,7 @@ if(mainHeader){
 }
 if(document.querySelector('body[data-view] > header .logo'))document.querySelector('body[data-view] > header').hidden=true
 
+const productHeader=document.querySelector('body>header.bar,body>header.nav')
 const origin='https://seek.lu', hosted=location.hostname==='host.seek.lu'
 const acct=origin+'/account/'
 const industries=['restaurants','barbers','garages','construction','florists','fitness']
@@ -48,6 +49,8 @@ nav{min-height:62px;padding:9px clamp(14px,4vw,60px);max-width:1640px}
 .account,.account:hover{color:#142d26;background:#d5f99a;border-radius:30px}
 .account:hover{background:#ecffc9}
 .edit{color:#f4f4e8;background:none}
+.appAction{background:#ffffff18;color:white;border-radius:28px}
+@media(max-width:540px){.appAction{display:none}}
 a:hover,button:hover,button[aria-expanded=true]{background:#ffffff18;color:#edffcb}
 .panel{color:#142d26;background:#faf9ef;border:0;border-bottom:1px solid #142d2620}
 .panel a:hover{color:#142d26;background:#e4eedb}
@@ -71,6 +74,34 @@ group('Demos',[['All templates','/examples/'],...links.map(([k,u])=>[k,u.replace
 group(tr('Industries','Branchen','Secteurs','Branchen'),links)+
 group('Seek',[['Seek Browser','/seek/'],['Seek Phone','/seek-phone/'],['WinDotra','/windotra/'],['Claude Phone','/claude-phone/'],['One Dollar','/one-dollar/'],['Skins','/seek/skins.html'],['Privacy','/seek/privacy.html'],['Starter','/free-website-hosting/starter/']])+'</div>'
 sh.querySelectorAll('a[href^="https://host.seek.lu/"]').forEach(a=>{const u=new URL(a.href);u.searchParams.set('lang',l);a.href=u})
+if(productHeader&&location.hostname==='seek.lu'){
+ const local=[...productHeader.querySelectorAll('a[href]:not(.brand):not(.seek)')]
+ const actions=local.filter(a=>a.textContent.trim())
+ const attach=(container,a)=>{
+   const link=document.createElement('a')
+   link.textContent=a.textContent.trim()
+   link.href=a.href
+   link.addEventListener('click',e=>{
+    if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+    e.preventDefault();a.click()
+   })
+   container.append(link)
+   return link
+ }
+ if(actions.length){
+   const menu=sh.querySelector('.panel div:last-child')
+   const section=document.createElement('div')
+   actions.forEach(a=>attach(section,a))
+   menu.querySelector('b').after(section)
+   const quick=sh.querySelector('.quick')
+   quick.replaceChildren()
+   actions.slice(0,3).filter(a=>a!==actions.at(-1)).forEach(a=>attach(quick,a))
+   const cta=attach(sh.querySelector('.side'),actions.at(-1))
+   cta.className='appAction'
+   sh.querySelector('.edit').replaceWith(cta)
+   productHeader.style.setProperty('display','none','important')
+ }
+}
 if(mainHeader||hosted&&document.querySelector('header [data-lang]')){
  const originals=mainHeader||document.querySelector('body>header')
  const label=document.createElement('label')
@@ -97,7 +128,7 @@ function toggle(open){
  const b=sh.querySelector('#all');b.setAttribute('aria-expanded',String(open));sh.querySelector('#panel').hidden=!open
 }
 document.addEventListener('click',e=>{
- const a=e.target.closest('a[href]')
+ const a=e.target.closest?.('a[href]')
  if(!a||a.hostname!=='host.seek.lu'||a.pathname.startsWith('/api/'))return
  const u=new URL(a.href)
  let lang=document.documentElement.lang
