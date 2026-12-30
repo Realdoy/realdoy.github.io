@@ -12,6 +12,9 @@ if(document.querySelector('body[data-view] > header .logo'))document.querySelect
 const productHeader=document.querySelector('body>header.bar,body>header.nav')
 const origin='https://seek.lu', hosted=location.hostname==='host.seek.lu'
 const acct=origin+'/account/'
+// Google Analytics: put the Measurement ID (G-...) here. Until then nothing loads and nobody is asked.
+const statsId='G-YOUR-ID-HERE'
+const statsOn=/^G-[A-Z0-9]+$/.test(statsId)
 const industries=['restaurants','barbers','garages','construction','florists','fitness']
 const group=(name,links)=>'<div><b>'+name+'</b>'+links.map(([text,url])=>'<a href="'+(url.startsWith('/')?origin:'')+url+'">'+text+'</a>').join('')+'</div>'
 const css=new CSSStyleSheet()
@@ -65,6 +68,7 @@ function render(){
 let l=document.documentElement.lang.split('-')[0]
 try{if(!mainHeader&&!hosted)l=localStorage.lang||l}catch{}
 if(!['en','fr','de','lb'].includes(l))l='en'
+bar.lang=l
 const tr=(en,de,fr,lb)=>({de,fr,lb})[l]||en
 const editor=tr('Website editor','Website-Editor','Éditeur web','Websäiten-Editor'),price=tr('Pricing','Preise','Tarifs','Präisser'),explore=tr('Explore','Entdecken','Explorer','Entdecken'),account=tr('Account','Konto','Compte','Kont')
 const links=industries.map(i=>[i[0].toUpperCase()+i.slice(1),'/websites/'+i+'/'])
@@ -72,7 +76,7 @@ sh.innerHTML='<nav aria-label="Seek"><a class="logo" href="'+origin+'/" aria-lab
 group(tr('Websites','Websites','Sites web','Websäiten'),[[editor,'/builder/'],['Hosting',hostURL],[tr('Free hosting','Gratis testen','Essai gratuit','Gratis testen'),'/free-website-hosting/'],['Minecraft',hostURL+'minecraft/'],[price,'/calculator/'],['Website check','https://check.seek.lu/'],['Contact','/#ask'],['.lu · EN','/lu-websites/'],['.lu · DE','/website-erstellen-luxemburg/'],['.lu · FR','/creation-site-internet-luxembourg/']])+
 group('Demos',[['All templates','/examples/'],...links.map(([k,u])=>[k,u.replace('websites','examples')])])+
 group(tr('Industries','Branchen','Secteurs','Branchen'),links)+
-group('Seek',[['Seek Browser','/seek/'],['Seek Phone','/seek-phone/'],['WinDotra','/windotra/'],['Claude Phone','/claude-phone/'],['One Dollar','/one-dollar/'],['Skins','/seek/skins.html'],['Privacy','/seek/privacy.html'],['Starter','/free-website-hosting/starter/']])+'</div>'
+group('Seek',[['Seek Browser','/seek/'],['Seek Phone','/seek-phone/'],['WinDotra','/windotra/'],['Claude Phone','/claude-phone/'],['One Dollar','/one-dollar/'],['Skins','/seek/skins.html'],['Privacy','/seek/privacy.html'],...(statsOn?[[tr('Cookies','Cookies','Cookies','Cookien'),'/#cookies']]:[]),['Starter','/free-website-hosting/starter/']])+'</div>'
 sh.querySelectorAll('a[href^="https://host.seek.lu/"]').forEach(a=>{const u=new URL(a.href);u.searchParams.set('lang',l);a.href=u})
 if(productHeader&&location.hostname==='seek.lu'){
  const local=[...productHeader.querySelectorAll('a[href]:not(.brand):not(.seek)')]
@@ -141,4 +145,10 @@ sh.addEventListener('click',e=>{if(e.target.closest('#all'))toggle(sh.querySelec
 document.addEventListener('click',e=>{if(!e.composedPath().includes(bar))toggle(false)})
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!sh.querySelector('#panel').hidden){toggle(false);sh.querySelector('#all').focus()}})
 new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
+// Not on the account page (private), the client preview, the moved Claude Phone page or the starter template
+if(statsOn&&location.hostname==='seek.lu'&&window.top===window&&!/^\/(account|jclopes|claude-phone|free-website-hosting\/starter)\//.test(location.pathname)){
+ const s=document.createElement('script')
+ s.src='/stats.js';s.dataset.id=statsId
+ document.head.append(s)
+}
 })()
