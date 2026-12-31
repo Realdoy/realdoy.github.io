@@ -15,7 +15,7 @@ function seekDuration(input,readRate,readLanguage){
  }
  function paint(){
   const l=readLanguage(), tr=(en,de,fr,lb)=>({de,fr,lb})[l]||en
-  const fmt=c=>(c/100).toLocaleString(l,{style:'currency',currency:'EUR',minimumFractionDigits:c%100?2:0})
+  const fmt=c=>(c/100).toLocaleString(l==='lb'?'de':l,{style:'currency',currency:'EUR',minimumFractionDigits:c%100?2:0})
   const m=input.valueAsNumber, cents=Math.round(100*Number(readRate()||0)),valid=input.validity.valid&&m>=1&&Number.isSafeInteger(m*Math.max(100,cents))
   const level=valid?Math.min(4,Math.floor(m/12)):-1
   const label=tr('Months','Monate','Mois','Méint')
