@@ -45,6 +45,8 @@ const BASE=`
 @container (max-width:700px){:where(.site) h1{font-size:max(28px,var(--m))}:where(.site) .size{font-size:max(22px,var(--m))}.gal{grid-template-columns:repeat(min(2,var(--n)),1fr)}}
 `
 
+// Fonts that have only one weight
+const ONE=new Set(['Dela','Caprasimo','Young','Bagel','Krona','Tenor','VT','Gloock','Lilita','Flap','Neon','Sign','Caslon','Rozha','Marcellus','Bowlby','Titan','Pirata','Standard'])
 const D={}
 
 /* 1. A magazine: the name is the masthead, the services are the table of contents */
@@ -413,7 +415,7 @@ function render(d,{files=(kind,name)=>'/builder/'+kind+'/'+name,edit=false}={}){
   gallery:()=>pics.length?`<div class="gal" style="--n:${Math.min(4,pics.length)}">${pics.map(x=>`<img src="${x}" alt="">`).join('')}</div>`:'',
   contact:(cls,extra='',box='')=>`<footer class="${cls}" id="contact">${box?`<div class="${box}">`:''}<h2>${word('contact')}</h2><div>${extra}${lines()}</div>${box?'</div>':''}</footer>`}
  const css=BASE+design.css(c)
- const faces=Object.entries(design.fonts).map(([f,file])=>`@font-face{font-family:${f};src:url(${files('fonts',file+'.woff2')}) format("woff2");font-weight:${['Dela','Caprasimo','Young','Bagel','Krona','Tenor','VT','Gloock'].includes(f)?'400':'100 900'};font-display:swap}`).join('\n')
+ const faces=Object.entries(design.fonts).map(([f,file])=>`@font-face{font-family:${f};src:url(${files('fonts',file+'.woff2')}) format("woff2");font-weight:${ONE.has(f)?'400':'100 900'};font-display:swap}`).join('\n')
  const w=Math.max(4,...items.flatMap(o=>String(o.x.name||'').split(/\s+/).map(x=>x.length)))
  const markup=`<div class="site d-${d.design}" id="top" style="--w:${w}">${design.body(h)}</div>`
  const html=()=>`<!doctype html>
@@ -438,5 +440,5 @@ function zip(html){
  put(end,0,[0x06054b50],0,0,1,1,[46+name.length],[30+name.length+data.length],0)
  return [header,name,data,directory,name,end]
 }
-globalThis.seekDesigns={all:D,order:['table','hair','architect','flowers','car-care','lamp','roofer','ice-cream','accountant','track','cabin','computer-repair'],LANGS,sample,render,zip,contrast,on,safe}
+globalThis.seekDesigns={all:D,ONE,tools:{mix,light,legible,fit,rnd,uri},order:['table','hair','architect','flowers','car-care','lamp','roofer','ice-cream','accountant','track','cabin','computer-repair'],LANGS,sample,render,zip,contrast,on,safe}
 })()

@@ -171,6 +171,8 @@ function open(i){
  if(i===0)minis();if(i===4)ready()
 }
 tabs.forEach((b,i)=>b.onclick=()=>open(i));$('#next').onclick=()=>open(step+1)
+let all=false
+$('#moreDesigns').onclick=()=>{all=true;minis()}
 function minis(){
  const box=$('#minis')
  const ids=[...(draft.classic?['']:[]),...S.order]
@@ -181,6 +183,10 @@ function minis(){
    b.onclick=()=>wear(id);return b
   }))
  }
+ // In the narrow column first only the designs for the same trade
+ const near=Object.values(S.groups).find(g=>g.includes(draft.design))||S.order.slice(0,6)
+ for(const b of box.children)b.hidden=!all&&!!b.dataset.id&&!near.includes(b.dataset.id)
+ $('#moreDesigns').hidden=all
  for(const b of box.children){b.setAttribute('aria-pressed',b.dataset.id===draft.design);b.lastChild.textContent=b.dataset.id?S.all[b.dataset.id].label[S.LANGS.indexOf(seekWords.lang)]:T('Your earlier design');if(b.firstChild.stale){b.firstChild.stale=false;b.firstChild.redraw()}}
  const D=S.all[draft.design],sets=D?[D.colors,...D.more]:[['#fff1d2','#662719'],['#182d29','#d6f39c'],['#d9e8ff','#192952'],['#fafaf5','#202020']]
  $('#palettes').replaceChildren(...sets.map(c=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',c.join(' '));b.setAttribute('aria-pressed',c.every((x,i)=>draft[['paper','ink','accent'][i]].toLowerCase()===x));b.append(...c.map(x=>{const i=document.createElement('i');i.style.background=x;return i}))
@@ -255,8 +261,14 @@ function left(){
 const pack=async()=>new File([await seekMini.file(draft)],(slug(draft.name)||'website')+'.zip',{type:'application/zip'})
 const slug=s=>s.toLowerCase().replace(/ß/g,'ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,32).replace(/-$/,'')
 $('#download').onclick=async()=>{
+ const say=(...a)=>{const n=$('#zipNote');n.hidden=false;put(n,...a)}
+ $('#zipNote').hidden=true
+ try{
+  // Only an account without Plus says plus:false. Without that field the download stays open
+  if((await account()).plus===false)return say('The ZIP comes with Plus. Put your website online here, choose Plus in your account, then you can download it.')
+ }catch(e){return say(e.message==='signin'?'Sign in first. The ZIP comes with Plus.':why(e))}
  try{const f=await pack();seekMini.save(f,f.name)}
- catch(e){put($('#status'),why(e))}
+ catch(e){say(why(e))}
 }
 $('#reset').onclick=()=>{
  if(!confirm(T('Throw away your changes to this website?')))return
@@ -322,12 +334,13 @@ send.onclick=async()=>{
 const tryName=$('#tryName')
 $('#designs').append(...S.order.map(id=>{
  const li=document.createElement('li'),a=document.createElement('a'),m=document.createElement('div'),b=document.createElement('b')
- a.href='/builder/?design='+id;m.className='mini';a.append(m,b);li.append(a)
+ li.dataset.design=id;a.href='/builder/?design='+id;m.className='mini';a.append(m,b);li.append(a)
  mini(m,()=>{const d=S.sample(id,seekWords.lang);if(tryName.value.trim())d.name=tryName.value.trim();return d})
  a.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();if(begin(id,true))scrollTo(0,0)}
  li.relabel=()=>{b.textContent=S.all[id].label[S.LANGS.indexOf(seekWords.lang)];m.redraw()}
  return li
 }))
+seekMini.filter($('#designs'))
 let typing=0
 tryName.oninput=()=>{clearTimeout(typing);typing=setTimeout(()=>document.querySelectorAll('#designs .mini').forEach(m=>m.redraw()),120)}
 function drafts(){
@@ -356,7 +369,7 @@ function choose(){
 function start(k,d,from){
  run++;slot=k;draft=d;cloud=from;stack=[];at=-1;dirty=blocked=false;sent='';nameBox.value='';$('#mine').checked=false;link.hidden=true
  $('#choose').hidden=true;work.hidden=false;document.body.classList.add('editing');work.classList.remove('view');looking();$('#minis').replaceChildren()
- step=-1;fill();paint();open(0);stage.scrollTop=0;left();remember()
+ step=-1;all=false;fill();paint();open(0);stage.scrollTop=0;left();remember()
 }
 $('#back').onclick=async()=>{
  flush();clearTimeout(timer)

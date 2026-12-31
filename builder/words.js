@@ -2,9 +2,9 @@
 (()=>{
 const words={
 // Choosing a design
-"Website editor and free templates | Seek":["Website-Editor und kostenlose Vorlagen | Seek","Websäiten-Editor a gratis Virlagen | Seek","Éditeur de site et modèles gratuits | Seek"],
+"Website editor with 30 templates | Seek":["Website-Editor mit 30 Vorlagen | Seek", "Websäiten-Editor mat 30 Virlagen | Seek", "Éditeur de site avec 30 modèles | Seek"],
 "Pick a design.":["Suchen Sie ein Design aus.","Sicht Iech en Design eraus.","Choisissez un design."],
-"Type your name and see it in all twelve. You can change everything later, the design too.":["Tippen Sie Ihren Namen ein und sehen Sie ihn in allen zwölf. Sie können später alles ändern, auch das Design.","Tippt Ären Numm an a kuckt en an allen zwielef. Dir kënnt spéider alles änneren, och den Design.","Tapez votre nom et voyez-le dans les douze designs. Vous pourrez tout changer ensuite, même le design."],
+"Type your name and see it in all of them. You can change everything later, the design too.":["Tippen Sie Ihren Namen ein und sehen Sie ihn in allen Vorlagen. Sie können später alles ändern, auch das Design.", "Tippt Ären Numm an a kuckt en an alle Virlagen. Dir kënnt spéider alles änneren, och den Design.", "Tapez votre nom et voyez-le dans tous les modèles. Vous pourrez tout changer plus tard, même le design."],
 "What is your business called?":["Wie heißt Ihr Betrieb?","Wéi heescht Äre Betrib?","Comment s’appelle votre entreprise ?"],
 "Your business":["Ihr Betrieb","Äre Betrib","Votre entreprise"],
 "Carry on with":["Weiterarbeiten an","Weiderschaffen un","Reprendre"],
@@ -15,6 +15,10 @@ const words={
 "Edit this design":["Dieses Design bearbeiten","Dësen Design änneren","Modifier ce design"],
 "You already have six drafts on this device. Delete one or save one to your account.":["Sie haben schon sechs Entwürfe auf diesem Gerät. Löschen Sie einen oder speichern Sie einen im Konto.","Dir hutt schonn sechs Entwërf op dësem Apparat. Läscht een oder späichert een am Kont.","Vous avez déjà six brouillons sur cet appareil. Supprimez-en un ou enregistrez-en un dans votre compte."],
 // Bar
+"Show all 30 designs":["Alle 30 Designs zeigen","All 30 Designe weisen","Voir les 30 designs"],
+"Services and advice":["Dienste und Beratung","Servicer a Berodung","Services et conseil"],"All":["Alle","All","Tous"],"Food and drink":["Essen und Trinken","Iessen an Drénken","Restauration"],"Trades":["Handwerk","Handwierk","Artisans"],"Beauty, health, sport":["Schönheit, Gesundheit, Sport","Schéinheet, Gesondheet, Sport","Beauté, santé, sport"],"Shops":["Läden","Geschäfter","Boutiques"],
+"The ZIP comes with Plus. Put your website online here, choose Plus in your account, then you can download it.":["Das ZIP gehört zu Plus. Stellen Sie Ihre Website hier online und wählen Sie Plus in Ihrem Konto. Dann können Sie es herunterladen.","Den ZIP gehéiert zu Plus. Stellt Är Websäit hei online a wielt Plus an Ärem Kont. Da kënnt Dir en eroflueden.","Le ZIP est inclus dans Plus. Mettez votre site en ligne ici et choisissez Plus dans votre compte. Vous pourrez alors le télécharger."],
+"Sign in first. The ZIP comes with Plus.":["Melden Sie sich zuerst an. Das ZIP gehört zu Plus.","Mellt Iech als éischt un. Den ZIP gehéiert zu Plus.","Connectez-vous d’abord. Le ZIP est inclus dans Plus."],
 "All designs":["Alle Designs","All Designen","Tous les designs"],
 "Undo":["Rückgängig","Réckgängeg","Annuler"],"Redo":["Wiederholen","Widderhuelen","Rétablir"],
 "Computer":["Computer","Computer","Ordinateur"],"Phone":["Handy","Handy","Téléphone"],
@@ -71,7 +75,7 @@ const words={
 "Still example text":["Noch Beispieltext","Nach Beispilltext","Encore du texte d’exemple"],
 "Everything is yours. Ready to go.":["Alles ist von Ihnen. Es kann losgehen.","Alles ass vun Iech. Et kann lassgoen.","Tout est à vous. C’est prêt."],
 "The name of your business":["Der Name Ihres Betriebs","Den Numm vun Ärem Betrib","Le nom de votre entreprise"],"The headline and introduction":["Überschrift und Einleitung","Iwwerschrëft an Aleedung","Le titre et l’introduction"],"The second text":["Der zweite Text","Den zweeten Text","Le deuxième texte"],"Your services and prices":["Ihr Angebot und Ihre Preise","Ären Offer an Är Präisser","Votre offre et vos prix"],"A phone number or an email":["Eine Telefonnummer oder E-Mail","Eng Telefonsnummer oder E-Mail","Un téléphone ou un e-mail"],"The opening hours":["Die Öffnungszeiten","D’Ëffnungszäiten","Les horaires"],"Your own photo":["Ihr eigenes Foto","Är eege Foto","Votre propre photo"],
-"48 hours free after approval. Then from €9 a month if you want to stay. No automatic renewal.":["48 Stunden gratis nach der Freigabe. Danach ab 9 € im Monat, wenn Sie bleiben möchten. Keine automatische Verlängerung.","48 Stonne gratis nom Accord. Duerno ab 9 € de Mount, wann Dir wëllt bleiwen. Keng automatesch Verlängerung.","48 h offertes après validation. Ensuite dès 9 € par mois si vous voulez rester. Aucun renouvellement automatique."],
+"48 hours free after approval. Then Plus for €15 a month if you want to stay. No automatic renewal.":["48 Stunden gratis nach der Freigabe. Danach Plus für 15 € im Monat, wenn Sie bleiben möchten. Keine automatische Verlängerung.", "48 Stonne gratis nom Accord. Duerno Plus fir 15 € de Mount, wann Dir wëllt bleiwen. Keng automatesch Verlängerung.", "48 h offertes après validation. Ensuite Plus à 15 € par mois si vous voulez rester. Pas de renouvellement automatique."],
 "Checking your account…":["Ihr Konto wird geprüft…","Äre Kont gëtt gepréift…","Vérification de votre compte…"],
 "First sign in. It opens in a new tab, then you come back here. Your website is saved.":["Melden Sie sich zuerst an. Das öffnet sich in einem neuen Tab, danach kommen Sie hierher zurück. Ihre Website ist gespeichert.","Loggt Iech fir d’éischt an. Dat geet an engem neien Tab op, duerno kommt Dir heihin zréck. Är Websäit ass gespäichert.","Connectez-vous d’abord. Cela s’ouvre dans un nouvel onglet, puis vous revenez ici. Votre site est enregistré."],
 "Sign in":["Anmelden","Aloggen","Se connecter"],
@@ -89,7 +93,7 @@ const words={
 "See my websites":["Meine Websites ansehen","Meng Websäite kucken","Voir mes sites"],
 "Save to my account":["In meinem Konto speichern","A mengem Kont späicheren","Enregistrer dans mon compte"],
 "Download as ZIP":["Als ZIP herunterladen","Als ZIP eroflueden","Télécharger en ZIP"],
-"The ZIP is yours and works with any host.":["Das ZIP gehört Ihnen und läuft bei jedem Hoster.","Den ZIP gehéiert Iech a leeft bei all Hoster.","Le ZIP est à vous et fonctionne chez tout hébergeur."],
+"The ZIP comes with Plus and works with any host.":["Das ZIP gehört zu Plus und funktioniert bei jedem Anbieter.", "Den ZIP gehéiert zu Plus a leeft bei all Ubidder.", "Le ZIP est inclus dans Plus et marche chez tous les hébergeurs."],
 "Start again with example text":["Mit Beispieltext neu anfangen","Mat Beispilltext nei ufänken","Recommencer avec le texte d’exemple"],
 "Throw away your changes to this website?":["Ihre Änderungen an dieser Website verwerfen?","Är Ännerungen un dëser Websäit verwerfen?","Abandonner vos modifications sur ce site ?"],
 // Problems
@@ -106,15 +110,15 @@ const words={
 "Take a JPEG, PNG or WebP photo under 15 MB.":["Nehmen Sie ein Foto als JPEG, PNG oder WebP unter 15 MB.","Huelt eng Foto als JPEG, PNG oder WebP ënner 15 MB.","Prenez une photo JPEG, PNG ou WebP de moins de 15 Mo."],
 "Your website needs a name.":["Ihre Website braucht einen Namen.","Är Websäit brauch en Numm.","Votre site a besoin d’un nom."],
 // Templates page
-"Free website templates in four languages | Seek":["Kostenlose Website-Vorlagen in vier Sprachen | Seek","Gratis Websäite-Virlagen a véier Sproochen | Seek","Modèles de site gratuits en quatre langues | Seek"],
-"Twelve websites. Take one.":["Zwölf Websites. Nehmen Sie eine.","Zwielef Websäiten. Huelt eng.","Douze sites. Prenez-en un."],
-"Each one looks completely different. Change the words, colours and photos in your browser, for free. The businesses in them are invented.":["Jede sieht komplett anders aus. Texte, Farben und Fotos ändern Sie im Browser, kostenlos. Die Betriebe darin sind erfunden.","All eenzel gesäit komplett anescht aus. Texter, Faarwen a Fotoen ännert Dir am Browser, gratis. D’Betriber dran sinn erfonnt.","Chacun est complètement différent. Changez les textes, les couleurs et les photos dans votre navigateur, gratuitement. Les entreprises sont inventées."],
-"See mine in all twelve":["Meinen Namen in allen zwölf sehen","Mäin Numm an allen zwielef gesinn","Voir mon nom dans les douze"],
+"30 website templates in four languages | Seek":["30 Website-Vorlagen in vier Sprachen | Seek", "30 Websäite-Virlagen a véier Sproochen | Seek", "30 modèles de site en quatre langues | Seek"],
+"Thirty websites. Take one.":["Dreißig Websites. Nehmen Sie eine.", "Drësseg Websäiten. Huelt eng.", "Trente sites. Prenez-en un."],
+"Each one looks completely different. Try it for free and change the words, colours and photos in your browser. The businesses in them are invented.":["Jede sieht komplett anders aus. Probieren Sie es gratis aus und ändern Sie Texte, Farben und Fotos im Browser. Die Betriebe darin sind erfunden.", "All eenzel gesäit komplett anescht aus. Probéiert et gratis aus an ännert Texter, Faarwen a Fotoen am Browser. D’Betriber dran sinn erfonnt.", "Chacun est complètement différent. Essayez gratuitement et changez les textes, les couleurs et les photos dans votre navigateur. Les entreprises sont inventées."],
+"See my name in all of them":["Meinen Namen in allen sehen", "Mäin Numm an allen gesinn", "Voir mon nom dans tous"],
 "Free ZIP":["Gratis-ZIP","Gratis ZIP","ZIP gratuit"],
 "What you can do with it.":["Was Sie damit machen können.","Wat Dir domat maache kënnt.","Ce que vous pouvez en faire."],
 "Edit it here":["Hier bearbeiten","Hei änneren","Le modifier ici"],"Click a text, type your own. No code.":["Auf einen Text klicken und Ihren eigenen tippen. Ohne Code.","Op en Text klicken an Ären eegenen tippen. Ouni Code.","Cliquez sur un texte et tapez le vôtre. Sans code."],
-"Take it with you":["Mitnehmen","Mathuelen","L’emporter"],"One HTML file in a ZIP. It works with any host and without internet.":["Eine HTML-Datei im ZIP. Sie läuft bei jedem Hoster und auch ohne Internet.","Eng HTML-Datei am ZIP. Si leeft bei all Hoster an och ouni Internet.","Un fichier HTML dans un ZIP. Il fonctionne chez tout hébergeur et même sans internet."],
-"Leave it with me":["Bei mir lassen","Bei mir loossen","Me le confier"],"48 hours free, then from €9 a month if you want to stay.":["48 Stunden gratis, danach ab 9 € im Monat, wenn Sie bleiben möchten.","48 Stonne gratis, duerno ab 9 € de Mount, wann Dir wëllt bleiwen.","48 h offertes, puis dès 9 € par mois si vous voulez rester."]
+"Take it with you":["Mitnehmen","Mathuelen","L’emporter"],"With Plus you can download one HTML file in a ZIP. It works with any host.":["Mit Plus laden Sie eine HTML-Datei als ZIP herunter. Sie funktioniert bei jedem Anbieter.", "Mat Plus luet Dir eng HTML-Datei als ZIP erof. Si leeft bei all Ubidder.", "Avec Plus, vous téléchargez un fichier HTML dans un ZIP. Il marche chez tous les hébergeurs."],
+"Leave it with me":["Bei mir lassen","Bei mir loossen","Me le confier"],"48 hours free, then Plus for €15 a month if you want to stay.":["48 Stunden gratis, danach Plus für 15 € im Monat, wenn Sie bleiben möchten.", "48 Stonne gratis, duerno Plus fir 15 € de Mount, wann Dir wëllt bleiwen.", "48 h offertes, puis Plus à 15 € par mois si vous voulez rester."]
 }
 const LANGS=['en','de','fr','lb'],at={de:0,lb:1,fr:2},root=document.documentElement,title=document.title,later=[],texts=new WeakMap()
 let lang='en'
