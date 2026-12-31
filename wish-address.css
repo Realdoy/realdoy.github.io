@@ -1,0 +1,32 @@
+/* Colours, corners and fonts of the "is my web address free?" box. Set the
+   --wish-* values on <wish-address> or any parent to restyle it. */
+wish-address {
+  --_ink: var(--wish-ink, #142d26); --_paper: var(--wish-paper, #fff); --_line: var(--wish-line, #142d2633);
+  --_button: var(--wish-button, #142d26); --_on-button: var(--wish-on-button, #fff);
+  --_free: var(--wish-free, #0b6b3f); --_taken: var(--wish-taken, #a12a1c); --_unsure: var(--wish-unsure, #5d5a50);
+  --_round: var(--wish-round, 12px);
+  display: block; container-type: inline-size; max-width: 640px; color: var(--_ink); font-family: inherit; font-size: 17px; line-height: 1.45; text-align: left;
+}
+wish-address * { box-sizing: border-box; }
+wish-address label { display: block; margin-bottom: 10px; font-weight: 600; font-size: 1.3em; line-height: 1.2; letter-spacing: -.02em; }
+wish-address .wish-row { display: flex; gap: 8px; }
+wish-address input, wish-address button { min-height: 54px; border-radius: var(--_round); font: inherit; }
+wish-address input { flex: 1; min-width: 0; padding: 0 16px; border: 1px solid var(--_ink); background: var(--_paper); color: var(--_ink); }
+wish-address input::placeholder { color: var(--_unsure); opacity: 1; }
+wish-address button { padding: 0 24px; border: 0; background: var(--_button); color: var(--_on-button); font-weight: 600; cursor: pointer; }
+wish-address button[aria-disabled=true] { opacity: .65; cursor: progress; }
+wish-address :focus-visible { outline: 3px solid var(--_ink); outline-offset: 2px; }
+wish-address .wish-say { margin: 12px 0 0; }
+wish-address .wish-say:empty { display: none; }
+wish-address ul { list-style: none; margin: 14px 0 0; padding: 0; }
+wish-address li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; align-items: baseline; margin: 0; padding: 11px 0; border-top: 1px solid var(--_line); }
+wish-address li b { font-weight: 600; overflow-wrap: anywhere; }
+wish-address li:first-child b { font-size: 1.25em; }
+wish-address li span { font-weight: 600; text-align: right; }
+wish-address .free span { color: var(--_free); }
+wish-address .taken span { color: var(--_taken); }
+wish-address .blocked span, wish-address .unknown span { color: var(--_unsure); }
+wish-address li a { grid-column: 1 / -1; justify-self: start; padding: 4px 0; color: inherit; font-size: .9em; text-decoration: underline; text-underline-offset: 3px; }
+wish-address small { display: block; margin-top: 12px; font-size: .85em; line-height: 1.45; }
+wish-address [hidden] { display: none; }
+@container (max-width: 420px) { wish-address .wish-row { flex-direction: column; } wish-address input { flex: none; } }
