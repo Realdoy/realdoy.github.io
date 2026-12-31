@@ -108,7 +108,7 @@ function sum(){
  const m=input.valueAsNumber,ok=input.validity.valid&&Number.isSafeInteger(m*8900),r=rate()
  $('#say').textContent=t(plan==='hosting'?'n1':plan==='plus'?'n2':plan==='extra'?'n5':r?'n3':'n4')
  const go=$('#go');go.textContent=t(plan==='hosting'?'go1':plan==='plus'?'go2':plan==='extra'?'go4':'go3')
- go.href=plan==='hosting'?'https://host.seek.lu/?lang='+lang:plan==='plus'?'/builder/':plan==='extra'?'/designs/':'/?project='+kind+(ok?'&months='+m:'')+'#ask'
+ go.href=plan==='hosting'?'https://host.seek.lu/?lang='+lang:plan==='plus'?'/builder/':plan==='extra'?'/examples/#extra':'/?project='+kind+(ok?'&months='+m:'')+'#ask'
  const bill=$('#bill'),off=Math.min(4,Math.floor(m/12))*5,d=Math.round((bill.valueAsNumber*m-r*m*(100-off)/100)*100)/100,note=$('#difference')
  note.textContent=!ok||!r||!bill.validity.valid||!Number.isFinite(d)?'':d>0?t('less',euro(d)):d<0?t('more',euro(-d)):t('same')
  note.className=note.textContent?'lede':''
