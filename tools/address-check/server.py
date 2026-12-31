@@ -61,6 +61,9 @@ def ask_lu(domain):
         return "taken"
     if kind.startswith("RESERVED"):
         return "blocked"
+    if (re.search(rf"^% WHOIS {re.escape(domain)}\s*$", text, re.I | re.M)
+            and re.search(r"^% No such domain\s*$", text, re.I | re.M)):
+        return "free"
     # Too many questions doubles the waiting time, so stay away for a while.
     raise Unsure("no status in the answer", 900)
 
