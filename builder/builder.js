@@ -1,349 +1,410 @@
 (()=>{
-const $=q=>document.querySelector(q);
-const templates={"restaurants": {"category": "Restaurant", "name": "Sole e Sale", "location": "Luxembourg · Restaurant", "heading": "A table in the sun.", "intro": "Handmade pasta, market vegetables and long afternoons in the city.", "action": "Explore the menu", "font": "serif", "reverse": false, "phone": "", "hours": "", "email": "", "alt": "", "language": "en", "paper": "#ffdf95", "ink": "#762818", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgMzkwIiBjb2xvcj0iIzc2MjgxOCI+PGNpcmNsZSBjeD0iMjUwIiBjeT0iMTk1IiByPSIxNjkiIGZpbGw9IiNmZmY0ZDkiLz48Y2lyY2xlIGN4PSIyNTAiIGN5PSIxOTUiIHI9IjEzNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjI2NDRiIiBzdHJva2Utd2lkdGg9IjQiLz48ZyB0cmFuc2Zvcm09InJvdGF0ZSgtMTggMjUwIDE5NSkiPjxwYXRoIGQ9Ik0xNTUgMTM1IHEzOCAtNDggOTUgMCB0OTUgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZGY4NTIyIiBzdHJva2Utd2lkdGg9IjE1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMTU1IDE2NCBxMzggLTQ4IDk1IDAgdDk1IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2RmODUyMiIgc3Ryb2tlLXdpZHRoPSIxNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTE1NSAxOTMgcTM4IC00OCA5NSAwIHQ5NSAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNkZjg1MjIiIHN0cm9rZS13aWR0aD0iMTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xNTUgMjIyIHEzOCAtNDggOTUgMCB0OTUgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZGY4NTIyIiBzdHJva2Utd2lkdGg9IjE1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMTU1IDI1MSBxMzggLTQ4IDk1IDAgdDk1IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2RmODUyMiIgc3Ryb2tlLXdpZHRoPSIxNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTE1NSAyODAgcTM4IC00OCA5NSAwIHQ5NSAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNkZjg1MjIiIHN0cm9rZS13aWR0aD0iMTUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxnIGZpbGw9IiNjNjM3MWIiPjxjaXJjbGUgY3g9IjIwNSIgY3k9IjE0MCIgcj0iMjQiLz48Y2lyY2xlIGN4PSIzMDAiIGN5PSIyNTAiIHI9IjI1Ii8+PGNpcmNsZSBjeD0iMTc1IiBjeT0iMjIxIiByPSIxNyIvPjwvZz48cGF0aCBmaWxsPSIjMjg3NzQ2IiBkPSJNMjUwIDE4OXEtNzUtNzIgMC05MHEzNiA0MiAwIDkwcTMyLTc2IDg2LTQ3cS01IDYwLTg2IDQ3Ii8+PC9nPjwvc3ZnPg==", "items": [{"name": "To start", "detail": "Burrata, grilled peach and basil oil · €12"}, {"name": "Pasta", "detail": "Lemon tagliatelle with summer courgettes · €19"}, {"name": "Dessert", "detail": "Espresso granita and whipped cream · €8"}]}, "barbers": {"category": "Barber", "name": "Line No. 8", "location": "Luxembourg · Barber", "heading": "Clean lines. Sharp cuts.", "intro": "Precision fades, scissor cuts and beard work. Take a seat in the chair.", "action": "Find your cut", "font": "bold", "reverse": true, "phone": "", "hours": "", "email": "", "alt": "", "language": "en", "paper": "#1c302c", "ink": "#e3ff88", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgMzkwIiBjb2xvcj0iI2UzZmY4OCI+PGcgdHJhbnNmb3JtPSJyb3RhdGUoMjIgMjUwIDIwMCkiPjxyZWN0IHg9IjE3NiIgeT0iNTIiIHdpZHRoPSIxNDgiIGhlaWdodD0iMjg2IiByeD0iNzAiIGZpbGw9IiNmYWY3ZGYiLz48Y2xpcFBhdGggaWQ9InBvbGUiPjxyZWN0IHg9IjE4NiIgeT0iOTIiIHdpZHRoPSIxMjgiIGhlaWdodD0iMjEwIi8+PC9jbGlwUGF0aD48ZyBjbGlwLXBhdGg9InVybCgjcG9sZSkiPjxwYXRoIGQ9Ik0xNzAgOTdsMTY2IC04NSIgc3Ryb2tlPSIjZDg0NzMyIiBzdHJva2Utd2lkdGg9IjI4Ii8+PHBhdGggZD0iTTE3MCAxNDNsMTY2IC04NSIgc3Ryb2tlPSIjMWMzMDJjIiBzdHJva2Utd2lkdGg9IjI4Ii8+PHBhdGggZD0iTTE3MCAxODlsMTY2IC04NSIgc3Ryb2tlPSIjZDg0NzMyIiBzdHJva2Utd2lkdGg9IjI4Ii8+PHBhdGggZD0iTTE3MCAyMzVsMTY2IC04NSIgc3Ryb2tlPSIjMWMzMDJjIiBzdHJva2Utd2lkdGg9IjI4Ii8+PHBhdGggZD0iTTE3MCAyODFsMTY2IC04NSIgc3Ryb2tlPSIjZDg0NzMyIiBzdHJva2Utd2lkdGg9IjI4Ii8+PHBhdGggZD0iTTE3MCAzMjdsMTY2IC04NSIgc3Ryb2tlPSIjMWMzMDJjIiBzdHJva2Utd2lkdGg9IjI4Ii8+PHBhdGggZD0iTTE3MCAzNzNsMTY2IC04NSIgc3Ryb2tlPSIjZDg0NzMyIiBzdHJva2Utd2lkdGg9IjI4Ii8+PC9nPjxwYXRoIGQ9Ik0xNjQgODJoMTcyTTE2NCAzMDloMTcyIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9nPjwvc3ZnPg==", "items": [{"name": "Classic cut", "detail": "Wash, scissor cut and finish · 35 min · €32"}, {"name": "Skin fade", "detail": "Consultation, fade and texture · 45 min · €38"}, {"name": "Beard shape", "detail": "Trim and hot towel finish · 20 min · €18"}]}, "garages": {"category": "Garage", "name": "Apex Motorhaus", "location": "Luxembourg · Garage", "heading": "Back on the road.", "intro": "Straightforward servicing for daily drivers. See what to bring before you visit.", "action": "Plan a visit", "font": "bold", "reverse": false, "phone": "", "hours": "", "email": "", "alt": "", "language": "en", "paper": "#c9ddff", "ink": "#132e64", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgMzkwIiBjb2xvcj0iIzEzMmU2NCI+PGNpcmNsZSBjeD0iMjUyIiBjeT0iMTc3IiByPSIxNTMiIGZpbGw9IiNmZjY5NDQiLz48cGF0aCBkPSJNMjIgMjg0aDQ1NiIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iOCIvPjxwYXRoIGQ9Ik0zOCAyNDNsMTQtNTEgODgtMTYgNjgtNjJoMTI1bDUzIDY2IDY2IDIxIDE1IDQ5SDM4WiIgZmlsbD0iI2ZmZmJlYyIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iOCIvPjxwYXRoIGZpbGw9ImN1cnJlbnRDb2xvciIgZD0iTTE2NiAxNzRsNDktNDhoMzl2NDh6bTEwMCAwdi00OGg2MWwzOSA0OHoiLz48cGF0aCBzdHJva2U9IiNmZjY5NDQiIHN0cm9rZS13aWR0aD0iMTAiIGQ9Ik00NyAyMTVoNDA2Ii8+PGcgZmlsbD0iY3VycmVudENvbG9yIj48Y2lyY2xlIGN4PSIxMzIiIGN5PSIyNDYiIHI9IjQ2Ii8+PGNpcmNsZSBjeD0iMzc2IiBjeT0iMjQ2IiByPSI0NiIvPjwvZz48cGF0aCBkPSJNMTMyIDI0NmgxbTI0MyAwaDEiIHN0cm9rZT0iI2ZmZjlkZiIgc3Ryb2tlLXdpZHRoPSIzNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+", "items": [{"name": "Annual service", "detail": "Bring the service record and current mileage. Allow a morning for the visit."}, {"name": "Tyre change", "detail": "Tell us the tyre size and whether you need storage for the old set."}, {"name": "Inspection preparation", "detail": "Bring the vehicle papers and any previous inspection notes."}]}, "construction": {"category": "Construction", "name": "Form + Field", "location": "Luxembourg · Construction", "heading": "Room to live.", "intro": "Renovations and timber extensions that bring daylight into older houses.", "action": "Explore projects", "font": "clean", "reverse": true, "phone": "", "hours": "", "email": "", "alt": "", "language": "en", "paper": "#e7e2d5", "ink": "#393b2e", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgMzkwIiBjb2xvcj0iIzM5M2IyZSI+PGNpcmNsZSBjeD0iMzUwIiBjeT0iMTExIiByPSI4OSIgZmlsbD0iI2RmNzg1MCIvPjxwYXRoIGZpbGw9IiNmZGZjZjMiIGQ9Ik01MiAzMTFWMTQzTDE3NyA0M2wxMjAgMTAwdjE2OFoiLz48cGF0aCBmaWxsPSIjYmJhMTdiIiBkPSJNMTc3IDQzaDEyOGwxMjMgMTAwSDI5N1oiLz48cGF0aCBmaWxsPSIjN2U4ZDc3IiBkPSJNMjk3IDE0M2gxMzF2MTY4SDI5N1oiLz48cGF0aCBmaWxsPSJjdXJyZW50Q29sb3IiIGQ9Ik05MyAzMTF2LTg5YTQyIDQyIDAgMCAxIDg0IDB2ODl6bTExOC0xMjBoNDh2NjJoLTQ4em0xMTItMTJoODF2OTBoLTgxeiIvPjxwYXRoIGQ9Ik0yOCAzMTJoNDQ0IiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSI3Ii8+PC9zdmc+", "items": [{"name": "Courtyard kitchen", "detail": "A new opening connects a narrow townhouse kitchen to a shared courtyard. Oak joinery frames the garden."}, {"name": "Attic studio", "detail": "Two roof windows and built-in storage turn an unused attic into a quiet workspace."}, {"name": "Garden room", "detail": "A timber extension adds a dining space without blocking the kitchen windows."}]}, "florists": {"category": "Florist", "name": "Petal Post", "location": "Luxembourg · Florist", "heading": "Flowers for the good days.", "intro": "Small batches of seasonal stems, tied by hand every morning.", "action": "Pick a bouquet", "font": "serif", "reverse": false, "phone": "", "hours": "", "email": "", "alt": "", "language": "en", "paper": "#f9d1e4", "ink": "#70204b", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgMzkwIiBjb2xvcj0iIzcwMjA0YiI+PHBhdGggZD0iTTI1MCAzMzBMMTQ1IDEzNW0xMDUgMTk1bDk3LTE5Nm0tOTcgMTk2Vjg4IiBzdHJva2U9IiMxODYzNGMiIHN0cm9rZS13aWR0aD0iMTAiLz48cGF0aCBmaWxsPSIjMTg2MzRjIiBkPSJNMjQ1IDMwM1ExMDQgMzAwIDk0IDIyMnExMjUtOCAxNTEgODFtMCAwcTMxLTkyIDE2Ni05MS0yMSA5OS0xNjYgOTEiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMzggMTQ2KSI+PGVsbGlwc2UgY3k9Ii0zOSIgcng9IjIzIiByeT0iMzYiIHRyYW5zZm9ybT0icm90YXRlKDApIiBmaWxsPSIjYzczMDU0Ii8+PGVsbGlwc2UgY3k9Ii0zOSIgcng9IjIzIiByeT0iMzYiIHRyYW5zZm9ybT0icm90YXRlKDQ1KSIgZmlsbD0iI2M3MzA1NCIvPjxlbGxpcHNlIGN5PSItMzkiIHJ4PSIyMyIgcnk9IjM2IiB0cmFuc2Zvcm09InJvdGF0ZSg5MCkiIGZpbGw9IiNjNzMwNTQiLz48ZWxsaXBzZSBjeT0iLTM5IiByeD0iMjMiIHJ5PSIzNiIgdHJhbnNmb3JtPSJyb3RhdGUoMTM1KSIgZmlsbD0iI2M3MzA1NCIvPjxlbGxpcHNlIGN5PSItMzkiIHJ4PSIyMyIgcnk9IjM2IiB0cmFuc2Zvcm09InJvdGF0ZSgxODApIiBmaWxsPSIjYzczMDU0Ii8+PGVsbGlwc2UgY3k9Ii0zOSIgcng9IjIzIiByeT0iMzYiIHRyYW5zZm9ybT0icm90YXRlKDIyNSkiIGZpbGw9IiNjNzMwNTQiLz48ZWxsaXBzZSBjeT0iLTM5IiByeD0iMjMiIHJ5PSIzNiIgdHJhbnNmb3JtPSJyb3RhdGUoMjcwKSIgZmlsbD0iI2M3MzA1NCIvPjxlbGxpcHNlIGN5PSItMzkiIHJ4PSIyMyIgcnk9IjM2IiB0cmFuc2Zvcm09InJvdGF0ZSgzMTUpIiBmaWxsPSIjYzczMDU0Ii8+PGNpcmNsZSByPSIyMyIgZmlsbD0iI2ZmY2Q1NiIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNTcgMTQ2KSI+PGVsbGlwc2UgY3k9Ii0zOSIgcng9IjIzIiByeT0iMzYiIHRyYW5zZm9ybT0icm90YXRlKDApIiBmaWxsPSIjZWY3MjQ2Ii8+PGVsbGlwc2UgY3k9Ii0zOSIgcng9IjIzIiByeT0iMzYiIHRyYW5zZm9ybT0icm90YXRlKDQ1KSIgZmlsbD0iI2VmNzI0NiIvPjxlbGxpcHNlIGN5PSItMzkiIHJ4PSIyMyIgcnk9IjM2IiB0cmFuc2Zvcm09InJvdGF0ZSg5MCkiIGZpbGw9IiNlZjcyNDYiLz48ZWxsaXBzZSBjeT0iLTM5IiByeD0iMjMiIHJ5PSIzNiIgdHJhbnNmb3JtPSJyb3RhdGUoMTM1KSIgZmlsbD0iI2VmNzI0NiIvPjxlbGxpcHNlIGN5PSItMzkiIHJ4PSIyMyIgcnk9IjM2IiB0cmFuc2Zvcm09InJvdGF0ZSgxODApIiBmaWxsPSIjZWY3MjQ2Ii8+PGVsbGlwc2UgY3k9Ii0zOSIgcng9IjIzIiByeT0iMzYiIHRyYW5zZm9ybT0icm90YXRlKDIyNSkiIGZpbGw9IiNlZjcyNDYiLz48ZWxsaXBzZSBjeT0iLTM5IiByeD0iMjMiIHJ5PSIzNiIgdHJhbnNmb3JtPSJyb3RhdGUoMjcwKSIgZmlsbD0iI2VmNzI0NiIvPjxlbGxpcHNlIGN5PSItMzkiIHJ4PSIyMyIgcnk9IjM2IiB0cmFuc2Zvcm09InJvdGF0ZSgzMTUpIiBmaWxsPSIjZWY3MjQ2Ii8+PGNpcmNsZSByPSIyMyIgZmlsbD0iI2ZmY2Q1NiIvPjwvZz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNDcgOTIpIj48ZWxsaXBzZSBjeT0iLTM5IiByeD0iMjMiIHJ5PSIzNiIgdHJhbnNmb3JtPSJyb3RhdGUoMCkiIGZpbGw9IiNmZmZhZWQiLz48ZWxsaXBzZSBjeT0iLTM5IiByeD0iMjMiIHJ5PSIzNiIgdHJhbnNmb3JtPSJyb3RhdGUoNDUpIiBmaWxsPSIjZmZmYWVkIi8+PGVsbGlwc2UgY3k9Ii0zOSIgcng9IjIzIiByeT0iMzYiIHRyYW5zZm9ybT0icm90YXRlKDkwKSIgZmlsbD0iI2ZmZmFlZCIvPjxlbGxpcHNlIGN5PSItMzkiIHJ4PSIyMyIgcnk9IjM2IiB0cmFuc2Zvcm09InJvdGF0ZSgxMzUpIiBmaWxsPSIjZmZmYWVkIi8+PGVsbGlwc2UgY3k9Ii0zOSIgcng9IjIzIiByeT0iMzYiIHRyYW5zZm9ybT0icm90YXRlKDE4MCkiIGZpbGw9IiNmZmZhZWQiLz48ZWxsaXBzZSBjeT0iLTM5IiByeD0iMjMiIHJ5PSIzNiIgdHJhbnNmb3JtPSJyb3RhdGUoMjI1KSIgZmlsbD0iI2ZmZmFlZCIvPjxlbGxpcHNlIGN5PSItMzkiIHJ4PSIyMyIgcnk9IjM2IiB0cmFuc2Zvcm09InJvdGF0ZSgyNzApIiBmaWxsPSIjZmZmYWVkIi8+PGVsbGlwc2UgY3k9Ii0zOSIgcng9IjIzIiByeT0iMzYiIHRyYW5zZm9ybT0icm90YXRlKDMxNSkiIGZpbGw9IiNmZmZhZWQiLz48Y2lyY2xlIHI9IjIzIiBmaWxsPSIjZmZjZDU2Ii8+PC9nPjxwYXRoIGZpbGw9IiM3MDMwNTUiIGQ9Ik0xODIgMjc0aDEzNmwtMjQgOTBoLTg4eiIvPjwvc3ZnPg==", "items": [{"name": "Thank you", "detail": "A loose bunch of garden flowers in warm tones · €28"}, {"name": "Birthday", "detail": "A bright arrangement of seasonal favourites · €45"}, {"name": "Wedding", "detail": "Bring a date, colour palette and guest count for a personal estimate."}]}, "fitness": {"category": "Fitness studio", "name": "Orbit Club", "location": "Luxembourg · Fitness studio", "heading": "Move at your pace.", "intro": "Small classes, patient coaching and a place to start at every level.", "action": "Find a class", "font": "bold", "reverse": true, "phone": "", "hours": "", "email": "", "alt": "", "language": "en", "paper": "#352464", "ink": "#ffd85b", "image": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgMzkwIiBjb2xvcj0iI2ZmZDg1YiI+PGNpcmNsZSBjeD0iMjUwIiBjeT0iMTg1IiByPSIxNTQiIGZpbGw9IiNhNzk0ZmYiLz48ZyB0cmFuc2Zvcm09InJvdGF0ZSgtMjkgMjUwIDE4NSkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHBhdGggZD0iTTQzIDE4NWg0MTQiIHN0cm9rZT0iI2ZmZjhkNSIgc3Ryb2tlLXdpZHRoPSIyOCIvPjxwYXRoIGQ9Ik0xMzAgOTJ2MTg2TTM3MCA5MnYxODZNNzggMTMydjEwNk00MjIgMTMydjEwNiIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iNDUiLz48L2c+PHBhdGggZmlsbD0iI2ZmZjhkNSIgZD0iTTQwMSAyOWw4IDM0IDMyIDktMzIgOC04IDM0LTEwLTM0LTMxLTggMzEtOVoiLz48L3N2Zz4=", "items": [{"name": "Start gently", "detail": "Foundations · Monday 18:00 · 40 min. Bring water and comfortable shoes."}, {"name": "Build strength", "detail": "Strength circuit · Wednesday 19:00 · 50 min. Equipment provided."}, {"name": "Improve mobility", "detail": "Sunday stretch · Sunday 10:00 · 45 min. Bring a mat."}]}};
-// Generates an independent one-file website. All values from the editor are text.
-const safe = value => String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function renderSite(d,base) {
- const color=(key)=>/^#[0-9a-f]{6}$/i.test(d[key])?d[key]:base[key];
- const image=/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(d.photo)?d.photo:base.image;
- const font=d.font==='serif'?'normal 400 1em Georgia,serif':d.font==='bold'?'italic 850 1em system-ui':'normal 550 1em system-ui';
- const curve=({arch:'50% 50% 0 0',oval:'50%',square:'0'})[d.curve]||'20px'
- const css=`
- *{box-sizing:border-box}
- body{margin:0}
- .site{background:${color("paper")};color:${color("ink")};font:17px/1.5 system-ui,sans-serif;letter-spacing:normal;overflow-wrap:anywhere;container-type:inline-size}
- .wrap{max-width:1180px;padding:0 6%;margin:auto}
- .brand,.bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:24px 0}
- .brand{border-bottom:1px solid}
- .brand b{font-size:clamp(23px,3cqw,38px);letter-spacing:-.05em;line-height:1.2}
- .hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%;padding:6% 0}
- .hero>div{min-width:0}
- h1,h2{font:${font};letter-spacing:-.052em;line-height:1.02;margin:0;text-wrap:balance}
- h1{font-size:clamp(38px,7cqw,89px);text-transform:${d.font==='bold'?'uppercase':'none'}}
- h2{font-size:clamp(30px,4cqw,55px);margin-bottom:26px}
- p{margin:18px 0 25px;white-space:pre-line}
- .hero p{font-size:clamp(18px,2cqw,24px)}
- img{display:block;width:100%;max-height:490px;object-fit:${image===base.image?'contain':'cover'};border-radius:20px;order:${(d.layout==='swapped'?!base.reverse:base.reverse)?'-1':'0'}}
- .offer{padding:42px 0;border-top:1px solid}
- details{border-top:1px solid;padding:16px 0}
- summary{font-size:clamp(19px,2cqw,25px);font-weight:600;cursor:pointer}
- details p{max-width:55ch;margin:12px 0}
- a{color:inherit;text-underline-offset:4px}
- .action{display:inline-block;background:${color('ink')};color:${color('paper')};border-radius:42px;padding:14px 24px;text-decoration:none;font-weight:650}
- .action:hover{text-decoration:underline}
- .bottom{border-top:1px solid}
- .bottom p{margin:0}
- ${d.layout==='poster'?'.hero{display:flex;flex-direction:column;text-align:center;gap:32px}.hero img{order:0;max-height:420px}.hero p{max-width:54ch;margin:22px auto}':''}
- .hero img{border-radius:${curve}}
- .hero h1{font-size:${d.scale==='large'?'clamp(43px,8.6cqw,110px)':d.scale==='small'?'clamp(30px,5cqw,64px)':'clamp(36px,6.6cqw,84px)'}}
- .action{border:1.5px solid ${color('ink')};margin:4px 8px 4px 0;border-radius:${d.shape==='sharp'?'0':'48px'}}
- .secondary${d.shape==='line'?',.action':''}{background:transparent;color:inherit}
- .story,.testimonial{padding:42px 0;border-top:1px solid}
- .story p{font-size:clamp(18px,2.4cqw,29px);max-width:56ch}
- blockquote{margin:0 auto 15px;max-width:34ch;font-size:clamp(23px,3.8cqw,42px);letter-spacing:-.03em;white-space:pre-line}
- .testimonial{text-align:center}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:16px}
- .cards article{border:1px solid;border-radius:16px;padding:20px}.cards h3{margin:0;font-size:22px}
- ${d.layout==='center'?'.hero{display:flex;flex-direction:column;gap:26px;text-align:center}.hero p{margin-inline:auto;max-width:52ch}.hero img{order:-1;max-height:300px}':''}
- ${d.layout==='text'?'.hero{display:block}.hero img{display:none}.hero p{max-width:54ch}':''}
- @container (max-width:680px){.hero{grid-template-columns:minmax(0,1fr);gap:24px;padding:32px 0}img{order:0;max-height:280px}.brand{padding:18px 0}.offer{padding:28px 0}}
- `;
- const rows=d.services==="hide"?"":d.items.map((row,i)=>row.name.trim()?d.services==='cards'?`<article><h3>${safe(row.name)}</h3><p>${safe(row.detail)}</p></article>`:`<details${i===0?' open':''}><summary>${safe(row.name)}</summary><p>${safe(row.detail)}</p></details>`:'').join('');
- const email=d.email.trim();
- const phone=d.phone.replace(/[^+0-9]/g,'');
- const about=d.story?`<section class="story">${d.aboutTitle?'<h2>'+safe(d.aboutTitle)+'</h2>':''}<p>${safe(d.story)}</p></section>`:''
- const quote=d.quote?`<section class="testimonial"><blockquote>“${safe(d.quote)}”</blockquote>${safe(d.author)}</section>`:''
- let destination=''
- try{const u=new URL(d.destination);if(u.protocol==='https:')destination=u.href}catch{}
- const markup=`<div class="site"><div class="wrap">
- <header class="brand"><b>${safe(d.name)}</b><span>${safe(d.location)}</span></header>
- <main><section class="hero"><div><h1>${safe(d.heading)}</h1><p>${safe(d.intro)}</p>
- ${rows?`<a class="action" href="#services">${safe(d.action||'Learn more')} ↓</a>`:''}${destination&&d.cta?`<a class="action secondary" href="${safe(destination)}">${safe(d.cta)}</a>`:''}</div>
- <img src="${image}" alt="${safe(d.alt)}"></section>
- ${d.sequence!=='last'?about:''}
- ${rows?`<section class="offer"  id="services"><h2>${safe(d.action||'Services')}</h2><div class="${d.services==='cards'?'cards':'rows'}">${rows}</div></section>`:''}${d.sequence==='last'?about:''}${quote}</main>
- <footer class="bottom"><p>${safe(d.hours||d.name)}</p>
- ${phone?`<a href="tel:${phone}">${safe(d.phone)}</a>`:''}
- ${email?`<a href="mailto:${safe(encodeURIComponent(email).replace('%40','@'))}">${safe(email)}</a>`:''}</footer>
- </div></div>`;
- const html=`<!doctype html>
-<html lang="${['en','fr','de','lb'].includes(d.language)?d.language:'en'}"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${safe(d.name)} · ${safe(d.location)}</title><meta name="description" content="${safe(d.intro)}">
-<style>${css}</style></head><body>${markup}</body></html>`;
- return {css,markup,html};
-}
-// One stored ZIP entry, with a central directory and CRC-32. No remote library.
-function packageSite(html) {
- const enc=new TextEncoder(),name=enc.encode("index.html"),data=enc.encode(html);
- let crc=0xffffffff;
- for(const byte of data){crc^=byte;for(let i=0;i<8;i++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}
- crc^=0xffffffff;
- const header=new Uint8Array(30),directory=new Uint8Array(46),end=new Uint8Array(22);
- function fields(buf,offset,...pairs){const v=new DataView(buf.buffer);for(const n of pairs){if(Array.isArray(n)){v.setUint32(offset,n[0],true);offset+=4}else{v.setUint16(offset,n,true);offset+=2}}}
- const common=[20,0,0,0,33,[crc],[data.length],[data.length],name.length,0];
- fields(header,0,[0x04034b50],...common);
- fields(directory,0,[0x02014b50],20,...common);
- fields(end,0,[0x06054b50],0,0,1,1,[46+name.length],[30+name.length+data.length],0);
- return new Blob([header,name,data,directory,name,end],{type:"application/zip"});
-}
+const $=q=>document.querySelector(q),S=seekDesigns,C=seekClassic,{T,put,say}=seekWords,{mini,fonts}=seekMini
+// The account server knows six kinds of draft. A device keeps one draft for each.
+const SLOTS=['restaurants','barbers','garages','construction','florists','fitness']
+const FIRST={restaurants:'table',barbers:'hair',garages:'car-care',construction:'roofer',florists:'flowers',fitness:'track'}
+const TEXT=['name','location','heading','intro','action','aboutTitle','story','hours']
+const KEYS=[...TEXT,'quote','author','language','phone','email','address','cta','destination','alt','paper','ink','accent']
+const OLD={scale:'normal',curve:'round',shape:'pill',services:'list',sequence:'first'}
+const form=$('#side'),field=k=>form.elements.namedItem(k),work=$('#work'),stage=$('#stage')
+const local=k=>'seek-project:'+k,tabbed=k=>'seek-draft-v1:'+k
+let slot='',draft=null,cloud=null,stack=[],at=-1,step=0,timer=0,dirty=false,saving=null,blocked=false,busy=false,projects=null,signed=null,run=0
 
- const dialog=$("#builder"),fields=$("#edfields"),pick=$("#templatePick"),status=$("#edstatus");
- const preview=$("#edpreview").attachShadow({mode:'open'});
- const sheet=new CSSStyleSheet();preview.adoptedStyleSheets=[sheet];
- const options={scale:'normal',curve:'round',shape:'pill',services:'list',cta:'',destination:'',aboutTitle:'',story:'',sequence:'first',quote:'',author:''}
- const keys=[...Object.keys(options),"name" ,"heading","intro","action","location","paper","ink","font","phone","email","hours","alt","language","layout"];
- const drafts=new Map();
- let id="",draft,latest,photoBusy=false;
- const selected=new URLSearchParams(location.search).get("template");
- for(const [key,item] of Object.entries(templates))pick.add(new Option(item.category+" · "+item.name,key));
- function save(){
-  for(const key of keys)draft[key]=fields.elements.namedItem(key).value;
-  draft.items=Array.from($("#editems").children,row=>({name:row.querySelector("input").value,detail:row.querySelector("textarea").value}));
-  drafts.set(id,draft);
-  if(cloud.has(id)){status.textContent='Unsaved changes';paint();snapshot();return}
-  try{sessionStorage.setItem("seek-draft-v1:"+id,JSON.stringify(draft));status.textContent="Changes in this tab · Save to keep"}
-  catch{status.textContent="Storage full or unavailable. Download your ZIP before leaving."}
-  paint();snapshot();
+/* ---- Drafts ---- */
+const clone=d=>({...d,items:d.items.map(x=>({...x})),gallery:[...(d.gallery||[])]})
+const read=(box,key)=>{try{return JSON.parse(box.getItem(key))}catch{return null}}
+// Makes a stored draft complete. Drafts without a design were made with the earlier editor and keep their look.
+function repair(d,kind){
+ if(!d||typeof d!=='object'||!Array.isArray(d.items)||!d.items.every(x=>x&&typeof x.name==='string'&&typeof x.detail==='string'))return null
+ const fresh=Object.hasOwn(S.all,d.design||'')
+ if(!fresh&&!['name','heading','paper','ink'].every(k=>typeof d[k]==='string'))return null
+ d={...d,items:d.items.map(x=>({...x})),gallery:Array.isArray(d.gallery)?d.gallery.filter(x=>typeof x==='string'):[]}
+ for(const k of KEYS)if(typeof d[k]!=='string')d[k]=''
+ for(const k of ['font','layout'])if(typeof d[k]!=='string')d[k]=''
+ if(!S.LANGS.includes(d.language))d.language='en'
+ if(!fresh){
+  d.design='';d.classic=kind;d.layout||='original';d.font||=C.templates[kind].font
+  for(const [k,v] of Object.entries(OLD))if(typeof d[k]!=='string')d[k]=v
  }
- function paint(){
-  latest=renderSite(draft,templates[id]);
-  sheet.replaceSync(latest.css+' h1,.hero p,.hero img,.brand b,.brand span,.bottom p,.offer h2{cursor:pointer} :is(h1,.hero p,.hero img,.brand b,.brand span,.bottom p,.offer h2):hover{outline:2px dashed currentColor;outline-offset:4px}');
-  preview.innerHTML=latest.markup;enhance();
-  preview.querySelectorAll("a").forEach(a=>a.onclick=e=>{
-   e.preventDefault();if(a.classList.contains("secondary"))return tab(4,fields.elements.namedItem("cta"));if(a.hash==="#services")preview.querySelector("#services").scrollIntoView({block:"nearest"});
-  });
- }
- function addRow(row){
-  const box=document.createElement("fieldset");
-  box.innerHTML='<label>Item<input maxlength="95"></label><label>Description or price<textarea maxlength="480" rows="2"></textarea></label><button type="button">Remove item</button>';
-  box.querySelector("input").value=row.name;box.querySelector("textarea").value=row.detail;
-  box.querySelector("button").onclick=()=>{box.remove();save()};
-  for(const dir of [-1,1]){
-    const move=document.createElement('button');move.type="button";move.textContent=dir<0?"↑":"↓";move.setAttribute("aria-label",dir<0?"Move up":"Move down")
-    move.onclick=()=>{const other=dir<0?box.previousElementSibling:box.nextElementSibling;if(!other)return;if(dir<0)other.before(box);else other.after(box);save()};box.append(move)
-  }
-  $("#editems").append(box);return box;
- }
- function loadTemplate(key,reset=false){
-  id=pick.value=key;
-  const {image,...defaults}=templates[key];defaults.layout='original';
-  draft=reset?null:drafts.get(key);
-  if(!draft&&!reset)try{
-   const stored=JSON.parse((!new URLSearchParams(location.search).has("saved")&&sessionStorage.getItem("seek-draft-v1:"+key))||localStorage.getItem("seek-project:"+key));
-   if(stored){stored.layout ||= "original";for(const [k,v] of Object.entries(options))stored[k]??=v;}if(stored&&Array.isArray(stored.items)&&stored.items.every(x=>typeof x.name==='string'&&typeof x.detail==='string')&&keys.every(k=>typeof stored[k]==='string'))draft=stored;
-  }catch{}
-  status.textContent=draft?"Draft restored · Save to keep changes":"Sample content · edit to get started";
-  draft={...options,...(draft||structuredClone(defaults))};
-  for(const name of keys)fields.elements.namedItem(name).value=draft[name];
-  $("#edphoto").value="";
-  $("#editems").replaceChildren();draft.items.forEach(addRow);paint();stack=[];cursor=-1;snapshot();linkProject();
- }
- fields.oninput=e=>{if(e.target!==pick&&e.target!==$("#edphoto"))save()};
- fields.onsubmit=e=>e.preventDefault();
- fields.addEventListener("invalid",e=>{const box=e.target.closest("details");if(box)box.open=true},true);
- pick.onchange=()=>loadTemplate(pick.value);
- $("#edadd").onclick=()=>{addRow({name:"",detail:""}).querySelector('input').focus();save()};
- $("#edreset").onclick=()=>{if(confirm("Discard edits to this template and restore its sample content?")){loadTemplate(id,true);save()}};
- $("#edremove").onclick=()=>{delete draft.photo;$("#edphoto").value="";fields.elements.namedItem("alt").value="";save()};
- $("#edphoto").onchange=async e=>{
-  const file=e.target.files[0];if(!file)return;
-  photoBusy=true;pick.disabled=$("#edreset").disabled=$("#edremove").disabled=e.target.disabled=true;
-  try{
-   if(file.size>10000000||!["image/png","image/jpeg","image/webp"].includes(file.type))throw Error();
-   const bitmap=await createImageBitmap(file),scale=Math.min(1,1400/Math.max(bitmap.width,bitmap.height));
-   const canvas=document.createElement("canvas");
-   canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
-   const ctx=canvas.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();
-   draft.photo=canvas.toDataURL("image/jpeg",.84);save();
-  }catch{e.target.value="";alert("Choose a JPEG, PNG or WebP under 10 MB.")}
-  finally{photoBusy=false;pick.disabled=$("#edreset").disabled=$("#edremove").disabled=e.target.disabled=false}
- };
- function size(narrow){
-  $("#edpreview").classList.toggle("narrow",narrow);
-  $("#edwide").setAttribute("aria-pressed",!narrow);$("#ednarrow").setAttribute("aria-pressed",narrow);
- }
- $("#edwide").onclick=()=>size(false);$("#ednarrow").onclick=()=>size(true);
- function file(){
-  if(photoBusy){alert("Wait for the photo to finish loading.");return}
-  if(!fields.checkValidity()){
-    const item=fields.querySelector(':invalid:not(fieldset)')
-    const index=sections.indexOf(item?.closest('details'));if(index>=0)tab(index,item)
-    fields.reportValidity();return
-  }
-  save();
-  if(draft.ink===draft.paper){alert("Choose different text and background colors.");return}
-  return new File([packageSite(latest.html)],id+"-website.zip",{type:"application/zip"});
- }
-const sections=[...fields.querySelectorAll('details')]
-const tabs=[...document.querySelectorAll('#ednav button')]
-const viewport=$('#edpreview'), work=$('#workspace')
-let restoring=false,stack=[],cursor=-1
-function tab(i,focus){
- tabs.forEach((b,j)=>b.setAttribute('aria-pressed',j===i?'true':'false'))
- sections.forEach((d,j)=>{d.hidden=j!==i;d.open=j===i})
- fields.scrollTop=0;work.classList.remove('view');$("#mobileView").textContent="Preview"
- if(focus){focus.focus();focus.scrollIntoView({block:'nearest'});if(typeof focus.select==='function')focus.select()}
+ if(!/^#[0-9a-f]{6}$/i.test(d.accent))d.accent=fresh?S.all[d.design].colors[2]:d.ink
+ return d
 }
-tabs.forEach((b,i)=>b.onclick=()=>tab(i))
-fields.addEventListener('invalid',e=>{const i=sections.indexOf(e.target.closest('details'));if(i>=0)tab(i)},true)
-function snapshot(){
- if(restoring)return
- const prev=stack[cursor]
- if(prev&&JSON.stringify({...prev,photo:null})===JSON.stringify({...draft,photo:null})&&prev.photo===draft.photo)return
- stack.splice(cursor+1)
- stack.push(structuredClone(draft));if(stack.length>40)stack.shift()
- cursor=stack.length-1
- buttons()
+const stored=k=>repair(read(sessionStorage,tabbed(k)),k)||repair(read(localStorage,local(k)),k)
+const taken=k=>{try{return !!(localStorage.getItem(local(k))||sessionStorage.getItem(tabbed(k)))}catch{return false}}
+function forget(k){try{localStorage.removeItem(local(k));sessionStorage.removeItem(tabbed(k))}catch{}}
+
+function storeLocal(){
+ try{localStorage.setItem(local(slot),JSON.stringify(draft));sessionStorage.removeItem(tabbed(slot));dirty=false;address();put($('#status'),'Saved on this device');return true}
+ catch{put($('#status'),'The storage of this device is full. Download your website before you leave.');return false}
 }
-function buttons(){
- $('#undo').disabled=cursor<1
- $('#redo').disabled=cursor>=stack.length-1
+const trouble={signin:'Sign in first.',offline:'Your account can’t be reached right now. Your website stays saved here.',conflict:'There is a newer version of this website. Open it again from your account.',size:'This website is too big. Take fewer or smaller photos.',full:'Your account is full. Delete a draft you don’t need.',gone:'This website is no longer there. Look in your account.',slow:'That was too often. Try again later.',fields:'Check the name of your business and your contact details.','name-bad':'Use 3 to 32 letters or numbers, with single hyphens.','name-taken':'This address is taken. Try another one.',stopped:'This website was switched off. Look in your account.',card:'One last thing: confirm your card. Nothing is charged for that.'}
+const why=e=>trouble[e.message]||trouble.offline
+// One request at a time. Whatever changed in the meantime goes with the next one.
+function storeCloud(){
+ if(saving)return saving.then(()=>dirty||!cloud?storeCloud():cloud)
+ const sent=JSON.stringify(draft);dirty=false
+ put($('#status'),'Saving…')
+ const mine=run
+ saving=seekProjects('/save',{template:slot,draft:JSON.parse(sent),id:cloud?.id,rev:cloud?.rev}).then(data=>{
+  // Another website was opened in the meantime
+  if(mine!==run)return data
+  const first=!cloud;cloud={id:data.id,rev:data.rev}
+  if(first)forget(slot)
+  address();if(!dirty)put($('#status'),'Saved to your account');return cloud
+ }).catch(e=>{if(mine!==run)throw e;dirty=true;if(['conflict','gone'].includes(e.message))blocked=true;put($('#status'),why(e));throw e}).finally(()=>{saving=null})
+ return saving
 }
-function jump(delta){
- if(photoBusy||!stack[cursor+delta])return
- cursor+=delta
- draft=structuredClone(stack[cursor])
- for(const key of keys)fields.elements.namedItem(key).value=draft[key]
- $('#editems').replaceChildren();draft.items.forEach(addRow)
- restoring=true;save();restoring=false;buttons()
+function later(){
+ clearTimeout(timer);dirty=true
+ if(!cloud){timer=setTimeout(storeLocal,350);return}
+ if(blocked)return
+ put($('#status'),'Saving…');timer=setTimeout(()=>storeCloud().then(()=>{if(dirty)later()},()=>{}),1800)
+}
+function address(){
+ const u=new URL(location.href);for(const k of ['template','saved','project','design'])u.searchParams.delete(k)
+ if(cloud)u.searchParams.set('project',cloud.id);else if(taken(slot))u.searchParams.set('template',slot);else if(draft?.design)u.searchParams.set('design',draft.design)
+ history.replaceState(history.state,'',u)
+}
+addEventListener('pagehide',()=>{if(dirty&&!cloud&&draft){clearTimeout(timer);storeLocal()}})
+addEventListener('beforeunload',e=>{if(dirty&&cloud)e.preventDefault()})
+
+/* ---- Changing the draft ---- */
+function remember(){
+ stack.splice(at+1);stack.push(clone(draft));if(stack.length>60)stack.shift();at=stack.length-1;arrows()
+}
+function arrows(){$('#undo').disabled=at<1;$('#redo').disabled=at>=stack.length-1}
+let pause=0
+// quiet: the person is typing on the page itself, so it must not be drawn again under the cursor
+function changed({quiet=false,now=false}={}){
+ if(!quiet)paint()
+ clearTimeout(pause);if(now)remember();else pause=setTimeout(remember,500)
+ for(const m of form.querySelectorAll('.mini'))m.stale=true
+ left();later()
+}
+function flush(){if(pause){clearTimeout(pause);pause=0;if(JSON.stringify(stack[at])!==JSON.stringify(draft))remember()}}
+function jump(by){
+ flush();if(!stack[at+by])return
+ at+=by;draft=clone(stack[at]);fill();paint();arrows();left();later()
 }
 $('#undo').onclick=()=>jump(-1);$('#redo').onclick=()=>jump(1)
-function enhance(){
- preview.querySelectorAll('.story,.testimonial,.secondary').forEach(el=>{el.onclick=()=>tab(4,fields.elements.namedItem(el.matches('.story')?'story':el.matches('.testimonial')?'quote':'cta'))})
- preview.querySelectorAll('.cards article').forEach((el,i)=>el.onclick=()=>tab(2,$('#editems').children[i]?.querySelector('input')))
+addEventListener('keydown',e=>{
+ if(work.hidden||!(e.ctrlKey||e.metaKey)||e.altKey||e.composedPath()[0].matches?.('input,textarea,[contenteditable]'))return
+ const k=e.key.toLowerCase();if(k==='z'){e.preventDefault();jump(e.shiftKey?1:-1)}else if(k==='y'){e.preventDefault();jump(1)}
+})
 
- preview.querySelectorAll('h1,.brand b,.brand span,.hero p,.hero img,.bottom p,.offer h2').forEach(el=>{
-  const k=el.matches('h1')?'heading':el.matches('b')?'name':el.matches('span')?'location':el.matches('img')?'alt':el.matches('h2')?'action':el.closest('.bottom')?'hours':'intro'
-  el.title='Edit '+k
-  el.onclick=()=>tab(k==='alt'?1:k==='action'?2:k==='hours'?3:0,fields.elements.namedItem(k))
- })
- preview.querySelectorAll('.offer details').forEach((el,i)=>{
-  el.querySelector('summary').addEventListener('dblclick',()=>tab(2,$('#editems').children[i]?.querySelector('input')))
- })
- const luminance=c=>{const [r,g,b]=c.match(/../g).map(x=>parseInt(x,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return .2126*r+.7152*g+.0722*b}
- const [lo,hi]=[draft.paper,draft.ink].map(c=>luminance(c.slice(1))).sort((a,b)=>a-b)
- const ratio=(hi+.05)/(lo+.05)
- $('#contrast').textContent=ratio.toFixed(1)+' : 1 · '+(ratio>=4.5?'Good text contrast':'Try stronger contrast')
- $('#contrast').classList.toggle('warn',ratio<4.5)
- $('#draftname').textContent=draft.name||'Untitled website'
+const isSample=(d,k)=>{if(!d.design)return d[k]===C.templates[d.classic][k];return S.LANGS.some(l=>S.sample(d.design,l)[k]===d[k])}
+const same=(a,b)=>a.length===b.length&&a.every((x,i)=>x.name===b[i].name&&x.detail===b[i].detail&&(x.price||'')===(b[i].price||''))
+const sampleItems=d=>d.design?S.LANGS.some(l=>same(d.items,S.sample(d.design,l).items)):same(d.items,C.templates[d.classic].items)
+// Example text follows the design and the language. Whatever the person wrote stays.
+function follow(from,design,language){
+ const next=S.sample(design,language),d=clone(from)
+ for(const k of TEXT)if(from[k]&&isSample(from,k))d[k]=next[k]
+ if(sampleItems(from))d.items=next.items
+ return d
 }
-for(const [paper,ink] of [['#fff1d2','#662719'],['#182d29','#d6f39c'],['#d9e8ff','#192952'],['#f5ddee','#752153'],['#ece6fe','#351a5d'],['#fafaf5','#202020']]){
- const b=document.createElement('button');b.type='button';b.textContent='Aa';b.style.backgroundColor=paper;b.style.color=ink;b.title=paper+' / '+ink
- b.onclick=()=>{fields.elements.paper.value=paper;fields.elements.ink.value=ink;save()}
- $('#palettes').append(b)
+function wear(id){
+ if(id===draft.design)return
+ if(id){
+  const d=follow(draft,id,draft.language);if(!draft.design)d.before={paper:draft.paper,ink:draft.ink}
+  const [paper,ink,accent]=S.all[id].colors;draft={...d,design:id,paper,ink,accent}
+ }else draft={...clone(draft),design:'',...(draft.before||{})}
+ fill();changed({now:true});stage.scrollTop=0
 }
-$('#mobileView').onclick=()=>{work.classList.toggle('view');$('#mobileView').textContent=work.classList.contains('view')?'Edit':'Preview'}
-$('#edwide').onclick=()=>size(false);$('#ednarrow').onclick=()=>size(true)
-const cloud=new Map()
-const queryProject=new URLSearchParams(location.search).get('project')
-const errors={signin:'Sign in to your hosting account first.',offline:'Account services are unavailable.',conflict:'A newer version exists. Reopen it from Account before making changes.',card:'Verify your card in Account first.',size:'This project is too large. Try a smaller photo.',full:'Storage limit reached. Remove an unused draft or contact support.',gone:'This project is unavailable. Check your account.',slow:'Too many submissions. Try again later.',fields:'Check your business name and contact details.','name-bad':'Choose 3–32 letters or numbers with single hyphens.','name-taken':'That address is taken. Try another.',stopped:'This site is offline. Check its status in Account.'}
-const message=e=>errors[e.message]||'Could not reach your account. Please try again.'
-const note=$('#publishNote'),submit=$('#submitSite'),address=$('#siteName'),link=$('#manageAccount')
-let busy=false
-function linkProject(){
- const project=cloud.get(id)
- history.replaceState(null,'','/builder/?template='+id+(project?'&project='+project.id:''))
+
+/* ---- The page on the right ---- */
+const shadow=$('#page').attachShadow({mode:'open'}),sheet=new CSSStyleSheet();shadow.adoptedStyleSheets=[sheet]
+const HANDS=`:host{display:block}
+[data-e],[data-photo]{cursor:text}[data-photo]{cursor:pointer}
+[data-e]:hover,[data-photo]:hover{outline:2px dashed currentColor;outline-offset:5px}[data-photo]:hover{outline-offset:-12px;outline-width:4px;outline-color:#fff}
+[data-e][contenteditable]{outline:3px solid #2743e3!important;outline-offset:5px;min-width:1ch;text-decoration:none}`
+const CLASSIC={h1:'heading','.brand b':'name','.brand span':'location','.hero p':'intro','.offer h2':'action','.bottom p':'hours','.story h2':'aboutTitle','.story p':'story','.secondary':'cta'}
+let wait=false
+function paint(){
+ if(!draft.design){
+  const out=C.render(draft,C.templates[draft.classic]);sheet.replaceSync(out.css+HANDS);shadow.innerHTML=out.markup
+  for(const [q,k] of Object.entries(CLASSIC)){const e=shadow.querySelector(q);if(e&&draft[k])e.dataset.e=k}
+  const named=draft.items.map((x,i)=>x.name.trim()?i:-1).filter(i=>i>=0)
+  shadow.querySelectorAll('.offer details p,.offer article p').forEach((e,i)=>{if(e.textContent)e.dataset.e='items.'+named[i]+'.detail'})
+  shadow.querySelectorAll('.offer article h3').forEach((e,i)=>e.dataset.e='items.'+named[i]+'.name')
+  shadow.querySelector('.hero img')?.setAttribute('data-photo','')
+ }else{
+  fonts(draft.design);const out=S.render(draft,{edit:true});sheet.replaceSync(out.css+HANDS);shadow.innerHTML=out.markup
+ }
+ for(const e of shadow.querySelectorAll('[data-photo]'))e.title=T('Change photo')
 }
-function localSave(){
- try{localStorage.setItem('seek-project:'+id,JSON.stringify(draft));return true}catch{return false}
+const place=k=>k.startsWith('items.')||k==='action'?2:['phone','email','address','hours','cta'].includes(k)?3:1
+const input=k=>{const m=k.split('.');return m.length>1?$('#items').children[+m[1]]?.querySelector('[data-k='+m[2]+']'):field(k)}
+const get=k=>{const m=k.split('.');return m.length>1?draft.items[+m[1]][m[2]]:draft[k]}
+const set=(k,v)=>{const m=k.split('.');if(m.length>1)draft.items[+m[1]][m[2]]=v;else draft[k]=v}
+shadow.addEventListener('click',e=>{
+ const a=e.target.closest('a');if(a)e.preventDefault()
+ const go=e.target.closest('[data-go]');if(go){open(3);show(field(go.dataset.go));return}
+ const t=e.target.closest('[data-e]');if(t)return type(t,e)
+ if(a?.hash)return shadow.querySelector(a.hash==='#top'?'.site':a.hash)?.scrollIntoView({behavior:'smooth',block:'nearest'})
+ if(e.target.closest('[data-photo]')&&!wait)$('#photo').click()
+})
+function show(e){work.classList.remove('view');looking();e?.focus();e?.scrollIntoView({block:'center'})}
+function type(t){
+ if(t.isContentEditable)return
+ const k=t.dataset.e,long=['intro','story','hours','address','quote','heading'].includes(k)||k.endsWith('.detail'),was=get(k)
+ open(place(k));t.setAttribute('contenteditable','plaintext-only');if(!t.isContentEditable)t.setAttribute('contenteditable','true')
+ t.setAttribute('role','textbox');t.focus()
+ if(k==='name'||k==='heading'?isSample(draft,k):false){const r=document.createRange();r.selectNodeContents(t);const s=shadow.getSelection?.()||getSelection();s.removeAllRanges();s.addRange(r)}
+ const max=input(k)?.maxLength||2000
+ t.oninput=()=>{const v=(long?t.innerText.replace(/\n$/,''):t.textContent.replace(/\s*\n\s*/g,' ')).slice(0,max);set(k,v);const f=input(k);if(f)f.value=v;changed({quiet:true})}
+ t.onkeydown=e=>{if(e.key==='Escape'||e.key==='Enter'&&!(long&&e.shiftKey||['hours','address','story'].includes(k))){e.preventDefault();t.blur()}}
+ t.onblur=()=>{t.onblur=null;if(!get(k).trim()&&['name','heading'].includes(k)){set(k,was);const f=input(k);if(f)f.value=was;later()}const y=stage.scrollTop;setTimeout(()=>{if(shadow.activeElement)return;paint();stage.scrollTop=y})}
 }
-async function storeProject(){
- const project=cloud.get(id)
- const data=await seekProjects('/save',{template:id,draft,id:project?.id,rev:project?.rev})
- cloud.set(id,data);linkProject()
- return data
+function size(phone){stage.classList.toggle('phone',phone);$('#wide').setAttribute('aria-pressed',!phone);$('#narrow').setAttribute('aria-pressed',phone)}
+$('#wide').onclick=()=>size(false);$('#narrow').onclick=()=>size(true)
+function looking(){put($('#look'),work.classList.contains('view')?'Edit':'Look')}
+$('#look').onclick=()=>{work.classList.toggle('view');looking()}
+
+/* ---- The steps on the left ---- */
+const steps=[...document.querySelectorAll('.step')],tabs=[...$('#steps').children],NAMES=['Design','Text','Services','Contact','Go online']
+const LOOKS=[['#f1d9c3','#22120a','#eec9ad','#2b170d'],['#f7bd48','#2b1705','#e9a52c','#2b1705'],['#ecd2ca','#2a1214','#e6bdb4','#2a1214'],['#dcc8f2','#29103d','#c9aee6','#29103d'],['#2743e3','#ffffff','#1a2fa3','#eef1ff']]
+function open(i){
+ const [bg,fg,frame,on]=LOOKS[i],r=document.documentElement.style
+ r.setProperty('--frame',frame);r.setProperty('--on',on);form.style.setProperty('--bg',bg);form.style.setProperty('--fg',fg)
+ if(step!==i||steps[i].hidden){step=i;steps.forEach((s,j)=>s.hidden=j!==i);tabs.forEach((b,j)=>j===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));$('#scroll').scrollTop=0}
+ $('#next').parentNode.hidden=i===4;if(i<4)put($('#next'),'Next: {step}',{step:()=>T(NAMES[i+1])})
+ if(i===0)minis();if(i===4)ready()
 }
-function lock(on){
- busy=on
- work.inert=on
- submit.disabled=on
- $('#done').disabled=on
+tabs.forEach((b,i)=>b.onclick=()=>open(i));$('#next').onclick=()=>open(step+1)
+let all=false
+$('#moreDesigns').onclick=()=>{all=true;minis()}
+function minis(){
+ const box=$('#minis')
+ const ids=[...(draft.classic?['']:[]),...S.order]
+ if(box.children.length!==ids.length){
+  box.replaceChildren(...ids.map(id=>{
+   const b=document.createElement('button'),m=document.createElement('div'),s=document.createElement('span');b.type='button';b.dataset.id=id;m.className='mini';b.append(m,s)
+   mini(m,()=>{const d=id===draft.design?draft:id?{...follow(draft,id,draft.language),design:id,paper:'',ink:'',accent:''}:{...draft,design:'',...(draft.before||{})};return d})
+   b.onclick=()=>wear(id);return b
+  }))
+ }
+ // In the narrow column first only the designs for the same trade
+ const near=Object.values(S.groups).find(g=>g.includes(draft.design))||S.order.slice(0,6)
+ for(const b of box.children)b.hidden=!all&&!!b.dataset.id&&!near.includes(b.dataset.id)
+ $('#moreDesigns').hidden=all
+ for(const b of box.children){b.setAttribute('aria-pressed',b.dataset.id===draft.design);b.lastChild.textContent=b.dataset.id?S.all[b.dataset.id].label[S.LANGS.indexOf(seekWords.lang)]:T('Your earlier design');if(b.firstChild.stale){b.firstChild.stale=false;b.firstChild.redraw()}}
+ const D=S.all[draft.design],sets=D?[D.colors,...D.more]:[['#fff1d2','#662719'],['#182d29','#d6f39c'],['#d9e8ff','#192952'],['#fafaf5','#202020']]
+ $('#palettes').replaceChildren(...sets.map(c=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',c.join(' '));b.setAttribute('aria-pressed',c.every((x,i)=>draft[['paper','ink','accent'][i]].toLowerCase()===x));b.append(...c.map(x=>{const i=document.createElement('i');i.style.background=x;return i}))
+  b.onclick=()=>{[draft.paper,draft.ink]=c;if(c[2])draft.accent=c[2];fill();changed({now:true});minis()};return b}))
+ $('#contrast').hidden=S.contrast(draft.paper,draft.ink)>=4.5
 }
-$('#publish').oncancel=e=>{if(busy)e.preventDefault()}
-$('#persist').onclick=async()=>{
- if(busy||photoBusy)return
- save()
- lock(true)
- status.textContent='Saving…'
+const OLDER=[['layout','Layout',{original:'Original split',swapped:'Flip sides',poster:'Big headline',center:'Centered cover',text:'Type only'}],['scale','Headline size',{normal:'Balanced',small:'Compact',large:'Oversized'}],['font','Heading style',{serif:'Classic',clean:'Simple',bold:'Bold'}],['curve','Image corners',{round:'Soft',square:'Square',arch:'Arch',oval:'Oval'}],['shape','Button style',{pill:'Pill',sharp:'Square',line:'Outline'}],['services','Show services as',{list:'List that opens',cards:'Open cards',hide:'Hidden'}],['sequence','Section order',{first:'Second headline first',last:'Services first'}]]
+$('#old').append(...OLDER.map(([k,label,list])=>{const l=document.createElement('label');l.className='field';l.innerHTML='<span data-w></span><select></select>';l.firstChild.textContent=label
+ const s=l.lastChild;s.dataset.old=k;for(const [v,t] of Object.entries(list)){const o=new Option(t,v);o.dataset.w=t;s.add(o)}return l}))
+say($('#old'))
+$('#old').oninput=e=>{e.stopPropagation();draft[e.target.dataset.old]=e.target.value;changed()}
+
+function row(x,i){
+ const f=document.createElement('fieldset');f.className='item'+(draft.design?'':' flat')
+ f.innerHTML='<label class="field"><span data-w>Name</span><input data-k="name" maxlength="95"></label><label class="field money"><span data-w>Price</span><input data-k="price" maxlength="30"></label><label class="field"><span data-w>Short description</span><textarea data-k="detail" rows="2" maxlength="480"></textarea></label><div><button type="button" aria-label="Move up" data-wa="aria-label">↑</button><button type="button" aria-label="Move down" data-wa="aria-label">↓</button><button type="button" data-w>Remove</button></div>'
+ for(const e of f.querySelectorAll('[data-k]')){e.value=x[e.dataset.k]||'';e.oninput=()=>{draft.items[i][e.dataset.k]=e.value;changed()}}
+ const [up,down,gone]=f.querySelectorAll('button');up.disabled=!i;down.disabled=i===draft.items.length-1
+ const move=n=>{const [a]=draft.items.splice(i,1);draft.items.splice(i+n,0,a);list();changed({now:true});$('#items').children[i+n].querySelector('input').focus()}
+ up.onclick=()=>move(-1);down.onclick=()=>move(1);gone.onclick=()=>{draft.items.splice(i,1);list();changed({now:true})}
+ say(f);return f
+}
+function list(){$('#items').replaceChildren(...draft.items.map(row));$('#add').disabled=draft.items.length>=40}
+$('#add').onclick=()=>{draft.items.push({name:'',detail:'',price:''});list();changed({now:true});$('#items').lastChild.querySelector('input').focus()}
+function fill(){
+ for(const k of KEYS)field(k).value=draft[k]
+ for(const s of $('#old').querySelectorAll('select'))s.value=draft[s.dataset.old]||''
+ const old=!draft.design;$('#old').hidden=!old;$('#accentBox').hidden=$('#moreBox').hidden=$('#addressBox').hidden=old
+ $('#photoNow').hidden=$('#noPhoto').hidden=$('#altBox').hidden=!draft.photo;if(draft.photo)$('#photoNow').src=draft.photo;else $('#photoNow').removeAttribute('src')
+ $('#gallery').replaceChildren(...draft.gallery.map((src,i)=>{const b=document.createElement('button'),m=new Image();b.type='button';m.src=src;m.alt='';b.append(m);b.setAttribute('aria-label',T('Remove photo {n}',{n:i+1}));b.onclick=()=>{draft.gallery.splice(i,1);fill();changed({now:true})};return b}))
+ list();if(step===0)minis()
+}
+form.addEventListener('input',e=>{
+ const k=e.target.name;if(!KEYS.includes(k))return
+ if(k==='language'&&draft.design){draft={...follow(draft,draft.design,e.target.value),language:e.target.value};fill()}else draft[k]=e.target.value
+ changed();if(step===0&&e.target.type==='color')minis()
+})
+form.onsubmit=e=>e.preventDefault()
+
+async function shrink(file,edge,quality){
+ if(file.size>15e6||!['image/png','image/jpeg','image/webp'].includes(file.type))throw Error()
+ const b=await createImageBitmap(file),s=Math.min(1,edge/Math.max(b.width,b.height)),c=document.createElement('canvas')
+ c.width=Math.max(1,Math.round(b.width*s));c.height=Math.max(1,Math.round(b.height*s))
+ const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(b,0,0,c.width,c.height);b.close()
+ return c.toDataURL('image/jpeg',quality)
+}
+async function take(input,work){
+ const files=[...input.files];if(!files.length||wait)return
+ wait=true;const mine=slot
+ try{const made=await Promise.all(files.map(work));if(mine===slot&&draft){made.length&&(input.id==='photo'?draft.photo=made[0]:draft.gallery=[...draft.gallery,...made].slice(0,6));fill();changed({now:true})}}
+ catch{alert(T('Take a JPEG, PNG or WebP photo under 15 MB.'))}
+ finally{wait=false;input.value=''}
+}
+$('#photo').onchange=e=>take(e.target,f=>shrink(f,1600,.8))
+$('#more').onchange=e=>take(e.target,f=>shrink(f,1000,.76))
+$('#noPhoto').onclick=()=>{delete draft.photo;draft.alt='';fill();changed({now:true})}
+
+/* ---- Going online ---- */
+function left(){
+ const D=S.all[draft.design],todo=[]
+ const add=(on,text,i,k)=>{if(on)todo.push([text,i,k])}
+ add(isSample(draft,'name')||!draft.name.trim(),'The name of your business',1,'name')
+ add(isSample(draft,'heading')||isSample(draft,'intro'),'The headline and introduction',1,'heading')
+ add(!!draft.story&&isSample(draft,'story')||!!draft.aboutTitle&&isSample(draft,'aboutTitle'),'The second text',1,'story')
+ add(draft.items.length>0&&sampleItems(draft),'Your services and prices',2)
+ add(!draft.phone.trim()&&!draft.email.trim(),'A phone number or an email',3,'phone')
+ add(!!draft.hours&&isSample(draft,'hours'),'The opening hours',3,'hours')
+ add(!!D?.photo&&!draft.photo,'Your own photo',0,'photo')
+ const h=document.createElement('h3'),ul=document.createElement('ul');put(h,todo.length?'Still example text':'Everything is yours. Ready to go.')
+ ul.append(...todo.map(([text,i,k])=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';put(b,text);b.onclick=()=>{open(i);show(k==='photo'?$('#photo'):k?field(k):$('#items input'))};li.append(b);return li}))
+ $('#left').replaceChildren(h,ul)
+}
+const pack=async()=>new File([await seekMini.file(draft)],(slug(draft.name)||'website')+'.zip',{type:'application/zip'})
+const slug=s=>s.toLowerCase().replace(/ß/g,'ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,32).replace(/-$/,'')
+$('#download').onclick=async()=>{
+ const say=(...a)=>{const n=$('#zipNote');n.hidden=false;put(n,...a)}
+ $('#zipNote').hidden=true
  try{
-  await storeProject()
-  status.textContent='Saved to Account'
- }catch(e){
-  const saved=!cloud.has(id)&&localSave()
-  status.textContent=cloud.has(id)?message(e):(saved?'Saved on this device. ':'Device storage full. ')+(e.message==='signin'?'Sign in to sync.':message(e))
- }finally{lock(false)}
+  // Only an account without Plus says plus:false. Without that field the download stays open
+  if((await account()).plus===false)return say('The ZIP comes with Plus. Put your website online here and pay for Plus in your account. Then you can download it.')
+ }catch(e){return say(e.message==='signin'?'Sign in first. The ZIP comes with Plus.':why(e))}
+ try{const f=await pack();seekMini.save(f,f.name)}
+ catch(e){say(why(e))}
 }
+$('#reset').onclick=()=>{
+ if(!confirm(T('Throw away your changes to this website?')))return
+ const id=draft.design||FIRST[slot],keep=draft.classic;draft={...S.sample(id,draft.language),...(keep?{classic:keep}:{})}
+ fill();changed({now:true})
+}
+const note=$('#publishNote'),send=$('#send'),link=$('#hostLink'),nameBox=$('#siteName')
+let sent=''
+function state({text,values,button,href,go,fields=false,retry=false}){
+ put(note,text,values);link.hidden=!href;if(href){link.href=href;put(link,button)}send.hidden=!go;if(go)put(send,button)
+ $('#publishFields').hidden=!fields;$('#retry').hidden=!retry
+}
+const host=()=>'https://host.seek.lu/?view=card&back=editor&lang='+seekWords.lang
+async function account(){
+ try{const u=await seekProjects();signed=true;projects=u.projects||[];return u}catch(e){if(e.message==='signin')signed=false;throw e.message==='signin'?e:Error('offline')}
+}
+let asking=0
 async function ready(){
- let lang='en';try{lang=localStorage.lang||lang}catch{}
- link.href='https://host.seek.lu/?view=card&lang='+encodeURIComponent(lang)+'#account'
- submit.hidden=true
- link.hidden=true
- $('#publishFields').hidden=true
- note.textContent='Checking your account…'
+ if(busy)return
+ left();const my=++asking,mine=draft
+ $('#keep').hidden=!!cloud
+ if(sent&&sent===cloud?.id&&!dirty)return
+ if(!link.href||link.hidden)state({text:'Checking your account…'})
  try{
-  const user=await seekProjects()
-  const existing=user.projects.find(p=>p.id===cloud.get(id)?.id)
-  if(!user.card){
-   note.textContent='Verify your card before publishing. Your trial is free and does not renew automatically.'
-   link.hidden=false;link.textContent='Verify card ↗';return
-  }
-  address.value=existing?.name||draft.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,32).replace(/^-|-$/g,'')
-  address.readOnly=!!existing?.name
-  $('#mine').checked=false
-  $('#publishFields').hidden=submit.hidden=false
-  submit.textContent=existing?.name?'Submit update':'Submit for review'
-  note.textContent=existing?.name?'Your current version stays online during review.':'Your 48 free hours start after approval. No automatic charge.'
+  const u=await account();if(my!==asking||!draft)return
+  if(!u.card)return state({text:'One last thing: confirm your card. Nothing is charged for that.',button:'Confirm card',href:host()})
+  const p=projects.find(p=>p.id===cloud?.id)
+  if(p?.name){nameBox.value=p.name;nameBox.readOnly=true}else{nameBox.readOnly=false;if(!nameBox.value)nameBox.value=slug(draft.name)}
+  state({text:p?.name?'Your current version stays online until the new one is approved.':'Everyone can see this on your website. Leave out what you don’t want to show.',fields:true,go:true,button:p?.name?'Send the new version':'Put my website online'})
+  note.hidden=!p?.name
  }catch(e){
-  note.textContent=e.message==='signin'?'Sign in to publish, then come back to this tab.':'Publishing is waiting for Seek Hosting setup. You can still save this draft on your device.'
-  if(e.message==='signin'){link.hidden=false;link.textContent='Sign in ↗'}
+  if(my!==asking||!draft)return
+  note.hidden=false
+  if(e.message==='signin')state({text:'First sign in. It opens in a new tab, then you come back here. Your website is saved.',button:'Sign in',href:host()})
+  else state({text:'Your account can’t be reached right now. Your website stays saved here.',retry:true})
  }
 }
-$('#edpublish').onclick=()=>{
- if(busy||photoBusy)return
- $('#publish').showModal();ready()
-}
-$('#done').onclick=()=>$('#publish').close()
-window.addEventListener('focus',()=>{if($('#publish').open&&!busy&&!link.hidden&&link.hostname==='host.seek.lu')ready()})
-$('#publishForm').onsubmit=async e=>{
- e.preventDefault()
- if(busy||submit.hidden)return
- const zip=file();if(!zip)return
- lock(true)
- note.textContent='Saving your project…'
- try{
-  const project=await storeProject()
-  note.textContent='Sending your site for review…'
-  const result=await seekProjects('/'+project.id+'/publish?mine=1&rev='+project.rev+'&name='+encodeURIComponent(address.value),zip)
-  note.textContent=result.name+'.seek.lu is in review. Once approved, open Account to buy hosting.'
-  link.href='/account/';link.textContent='View websites →';link.hidden=false
-  status.textContent='Saved to Account · In review'
-  $('#publishFields').hidden=submit.hidden=true
- }catch(err){note.textContent=message(err)}
+$('#retry').onclick=ready
+addEventListener('focus',()=>{if(!work.hidden&&step===4&&!link.hidden&&link.hostname==='host.seek.lu')ready()})
+const lock=on=>{busy=on;form.inert=stage.inert=on;$('#back').disabled=on}
+$('#keep').onclick=async()=>{
+ if(busy)return
+ clearTimeout(timer);lock(true)
+ try{await storeCloud();$('#keep').hidden=true}catch(e){if(!cloud)try{localStorage.setItem(local(slot),JSON.stringify(draft))}catch{}if(e.message==='signin'){lock(false);ready()}}
  finally{lock(false)}
 }
-seekDuration($('#hostMonths'),()=>9,()=>document.documentElement.lang)
-async function openSaved(){
- if(!queryProject)return
- lock(true)
+send.onclick=async()=>{
+ if(busy)return
+ const bad=text=>{note.hidden=false;put(note,text)}
+ if(!draft.name.trim()){bad('Your website needs a name.');return}
+ if(!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(nameBox.value)||nameBox.value.length<3){bad(trouble['name-bad']);nameBox.focus();return}
+ if(!$('#mine').checked){$('#mine').focus();$('#mine').parentNode.animate([{transform:'translateX(-5px)'},{transform:'translateX(5px)'},{transform:'none'}],{duration:180,iterations:2});return}
+ lock(true);clearTimeout(timer);note.hidden=false;put(note,'Your website is being sent…');send.disabled=true
  try{
-  if(!/^[a-f0-9]{32}$/.test(queryProject))throw Error('gone')
-  const data=await seekProjects('/'+queryProject)
-  if(!Object.hasOwn(templates,data.template))throw Error('gone')
-  drafts.set(data.template,data.draft)
-  cloud.set(data.template,{id:data.id,rev:data.rev})
-  loadTemplate(data.template)
-  status.textContent='Opened from Account'
- }catch(e){status.textContent=message(e)}
- finally{lock(false)}
+  const zip=await pack(),p=await storeCloud()
+  const r=await seekProjects('/'+p.id+'/publish?mine=1&rev='+p.rev+'&name='+encodeURIComponent(nameBox.value),zip)
+  sent=p.id;state({text:'{site} is being checked. You can see how far it is in your account.',values:{site:r.name+'.seek.lu'},button:'See my websites',href:'/account/'})
+ }catch(e){put(note,why(e))}
+ finally{lock(false);send.disabled=false}
 }
 
-$('#eddownload').onclick=()=>{
- const zip=file();if(!zip)return
- const a=document.createElement('a');a.href=URL.createObjectURL(zip);a.download=zip.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
- status.textContent='ZIP ready. Keep a copy of your website.'
+/* ---- Choosing a design ---- */
+const tryName=$('#tryName')
+$('#designs').append(...S.order.map(id=>{
+ const li=document.createElement('li'),a=document.createElement('a'),m=document.createElement('div'),b=document.createElement('b')
+ li.dataset.design=id;a.href='/builder/?design='+id;m.className='mini';a.append(m,b);li.append(a)
+ mini(m,()=>{const d=S.sample(id,seekWords.lang);if(tryName.value.trim())d.name=tryName.value.trim();return d})
+ a.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();if(begin(id,true))scrollTo(0,0)}
+ li.relabel=()=>{b.textContent=S.all[id].label[S.LANGS.indexOf(seekWords.lang)];m.redraw()}
+ return li
+}))
+seekMini.filter($('#designs'))
+let typing=0
+tryName.oninput=()=>{clearTimeout(typing);typing=setTimeout(()=>document.querySelectorAll('#designs .mini').forEach(m=>m.redraw()),120)}
+function drafts(){
+ const rows=[]
+ const add=(name,where,href,remove)=>{const li=document.createElement('li'),a=document.createElement('a'),b=document.createElement('b'),s=document.createElement('span');a.href=href;b.textContent=name||T('Your business');put(s,where);a.append(b,s);li.append(a)
+  if(remove){const x=document.createElement('button');x.type='button';x.className='txt';put(x,'Delete');x.setAttribute('aria-label',T('Delete')+': '+b.textContent);x.onclick=()=>{if(confirm(T('Delete this draft from this device?'))){remove();$('#chooseNote').hidden=true;drafts()}};li.append(x)}
+  rows.push(li)}
+ for(const k of SLOTS)if(taken(k)){const d=stored(k);if(d)add(d.name,'On this device','/builder/?template='+k,()=>forget(k))}
+ for(const p of projects||[])add(p.title,'In your account','/builder/?project='+p.id)
+ $('#drafts').hidden=!rows.length;$('#drafts ul').replaceChildren(...rows)
 }
-loadTemplate(Object.hasOwn(templates,selected)?selected:'restaurants')
-tab(0)
-openSaved()
+function begin(id,push){
+ const want=S.all[id].kind,free=[want,...SLOTS].find(k=>!taken(k))
+ if(!free){const n=$('#chooseNote');n.hidden=false;put(n,'You already have six drafts on this device. Delete one or save one to your account.');choose();n.scrollIntoView({block:'center'});return false}
+ const d=S.sample(id,seekWords.lang),name=tryName.value.trim().slice(0,80);if(name)d.name=name
+ if(push)history.pushState(null,'','/builder/?design='+id+(new URLSearchParams(location.search).get('lang')?'&lang='+seekWords.lang:''))
+ start(free,d,null);if(name)later();else put($('#status'),innerWidth>820?'Example text. Click any text on the page to change it.':'Example text')
+ return true
+}
+function choose(){
+ run++;draft=null;cloud=null;dirty=false;asking++
+ document.body.classList.remove('editing');work.hidden=true;$('#choose').hidden=false
+ const r=document.documentElement.style;r.setProperty('--frame','#eec9ad');r.setProperty('--on','#2b170d')
+ drafts();if(projects===null)account().then(()=>{if(!draft)drafts()},()=>{projects=[]})
+}
+function start(k,d,from){
+ run++;slot=k;draft=d;cloud=from;stack=[];at=-1;dirty=blocked=false;sent='';nameBox.value='';$('#mine').checked=false;link.hidden=true
+ $('#choose').hidden=true;work.hidden=false;document.body.classList.add('editing');work.classList.remove('view');looking();$('#minis').replaceChildren()
+ step=-1;all=false;fill();paint();open(0);stage.scrollTop=0;left();remember()
+}
+$('#back').onclick=async()=>{
+ flush();clearTimeout(timer)
+ if(dirty){if(cloud){lock(true);try{if(!blocked)await storeCloud()}catch{}lock(false);if(dirty&&!confirm(T('Throw away your changes to this website?')))return}else if(!storeLocal())return}
+ dirty=false;history.pushState(null,'','/builder/'+(new URLSearchParams(location.search).get('lang')?'?lang='+seekWords.lang:''));choose();scrollTo(0,0)
+}
+async function route(){
+ const q=new URLSearchParams(location.search),project=q.get('project'),kind=q.get('template'),design=q.get('design')
+ if(dirty&&draft&&!cloud)storeLocal()
+ if(project){
+  put($('#status'),'Checking your account…')
+  try{
+   if(!/^[a-f0-9]{32}$/.test(project))throw Error('gone')
+   const p=await seekProjects('/'+project),d=SLOTS.includes(p.template)&&repair(p.draft,p.template);if(!d)throw Error('gone')
+   start(p.template,d,{id:p.id,rev:p.rev});address();put($('#status'),'Saved to your account')
+  }catch(e){choose();const n=$('#chooseNote');n.hidden=false;put(n,why(e))}
+  return
+ }
+ if(SLOTS.includes(kind)){
+  // saved=1 asks for the saved copy, not for what this tab still had
+  const d=q.has('saved')&&repair(read(localStorage,local(kind)),kind)||stored(kind)
+  if(d){start(kind,d,null);put($('#status'),'Saved on this device');address();return}
+  begin(FIRST[kind]);return
+ }
+ if(design&&Object.hasOwn(S.all,design)){begin(design);return}
+ choose()
+}
+addEventListener('popstate',route)
+seekWords.later.push(()=>{
+ document.querySelectorAll('#designs li').forEach(l=>l.relabel())
+ if(!draft)return drafts()
+ // Nobody has written anything yet: the example text follows the language of the page
+ if(at===0&&!dirty&&!cloud&&draft.design&&!taken(slot)){draft={...follow(draft,draft.design,seekWords.lang),language:seekWords.lang};stack=[];at=-1;remember()}
+ fill();paint();left();if(step===4)ready()
+})
+document.querySelectorAll('#designs li').forEach(l=>l.relabel())
+route()
 })()
-
