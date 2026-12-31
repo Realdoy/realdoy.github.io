@@ -1,7 +1,7 @@
 // Writes the six example pages in examples/ and their ZIP files from the designs in builder/.
 // Run it after a change to builder/designs.js or builder/samples.js: node tools/make-examples.js
 const fs=require('fs'),path=require('path'),root=path.join(__dirname,'..')
-for(const f of ['samples','samples-more','designs','designs-more'])require('../builder/'+f+'.js')
+for(const f of ['samples','samples-more','samples-extra','designs','designs-more','designs-extra'])require('../builder/'+f+'.js')
 const S=globalThis.seekDesigns
 const PAGES={restaurants:['table','Restaurant','restaurant'],barbers:['hair','Hair Salon and Barber','hair salon and barber'],garages:['car-care','Garage','garage and car care'],construction:['roofer','Construction','roofer and construction'],florists:['flowers','Florist','florist'],fitness:['track','Fitness Studio','gym and fitness studio']}
 const inline=(kind,name)=>`data:${name.endsWith('.woff2')?'font/woff2':'image/webp'};base64,${fs.readFileSync(path.join(root,'builder',kind,name)).toString('base64')}`
