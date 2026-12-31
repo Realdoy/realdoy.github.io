@@ -2,16 +2,28 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Website price calculator for Luxembourg | Seek</title><meta name="description" content="Compare a .lu website, a multi-page design or hosting alone. See the minimum cost and compare it with your current bill.">
 <link rel="canonical" href="https://seek.lu/calculator/"><link rel="icon" href="/favicon.png">
-<link rel="stylesheet" href="/studio.css?v=7"><link rel="stylesheet" href="/duration.css?v=2"><script defer src="/duration.js?v=2"></script><script defer src="/studio.js?v=8"></script>
-<script defer src="/seek-nav.js?v=7"></script></head><body data-view="calculator" >
-<header><a class="logo" href="/">↗ Seek</a><nav><a href="/examples/">Demos</a><a href="/calculator/">Prices</a><a href="https://check.seek.lu/">Free site check ↗</a></nav></header><main>
-<span class="tag">Seek / Price calculator</span><h1>Your website budget.</h1>
-<p class="intro">Choose a service and a term. You’ll get a final quote before work begins.</p>
-<div class="pair"><div><label for="plan">What do you need?</label>
-<select id="plan"><option value="one" data-rate="49">One page</option><option value="many" data-rate="89">A few pages</option><option value="hosting" data-rate="9">Static hosting only</option><option value="shop" data-rate="0">Shop or booking system</option></select>
-<div id="period"><input id="months" type="number" value="1" min="1" step="1" required></div><details id="compare"><summary>Compare with your current bill</summary><label for="bill">Current monthly cost in € (optional)</label><input id="bill" type="number" min="0" max="100000" step=".01" placeholder="e.g. 65">
-<small>Compare the same services. Setup costs and extras may change the result. Your bill stays in your browser.</small><p id="difference" aria-live="polite"></p></details></div>
-<div class="panel"><span class="tag">Your estimate</span><div aria-live="polite"><h2 id="price">From €49/mo</h2><p id="terms">Choose your term from one month.</p></div>
-<div class="actions"><a class="btn" id="quote" href="/?project=one#ask">Get an exact quote →</a><a id="trial" hidden href="https://host.seek.lu/">Try hosting free ↗</a></div></div></div>
-<p class="return"><a href="/examples/">See six example websites →</a></p></main><footer><a href="/free-website-hosting/">Free website hosting for 48 hours →</a><a href="/#ask">Contact Seek →</a><a href="https://host.seek.lu/">Try hosting for 48 hours ↗</a><small>Seek counts anonymous page views and actions to see which services people use.</small></footer>
-</body></html>
+<meta name="theme-color" content="#eec9ad"><link rel="stylesheet" href="/seek-style.css?v=1"><link rel="stylesheet" href="/duration.css?v=2"><style>.duration .receipt>div:nth-child(2):not(:last-child){color:#8a3b12}</style><script defer src="/duration.js?v=2"></script>
+<script defer src="/studio.js?v=8"></script><script defer src="/seek-nav.js?v=8"></script><style>.sum{display:grid;gap:8px;border-top:1px dashed #26123c60;padding-top:18px}.sum h2{font-size:clamp(30px,4cqw,52px)}#difference:empty{display:none}.note.light{background:#fff3e6}#price{display:none}main:has([value=shop]:checked) #price{display:block}main:has([value=shop]:checked) #period{display:none}main:has([value=shop]:checked) .sum{border:0;padding:0}main:has([value=shop]:checked) #compare,main:has([value=shop]:checked) .bill{display:none}</style></head>
+<body data-view="calculator">
+<main>
+<section class="panel lilac" data-frame="#c9aee6 #29103d"><div class="in">
+<div class="head"><h1>Your website budget.</h1><p class="lede">Choose a service and a term. You’ll get a final quote before work begins.</p></div>
+<div class="two"><div class="field"><label for="plan">What do you need?</label>
+<select id="plan" data-rows><option value="one" data-rate="49">One page · from €49 a month</option><option value="many" data-rate="89">A few pages · from €89 a month</option><option value="hosting" data-rate="9">Static hosting only · €9 a month</option><option value="shop" data-rate="0">Shop or booking system · after a chat</option></select></div>
+<div class="receipt-card"><div id="period"><input id="months" type="number" value="1" min="1" step="1" required aria-label="Months"></div>
+<div aria-live="polite" class="sum"><h2 id="price">From €49</h2><p id="terms">Choose your term from one month.</p></div>
+<div class="acts"><a class="btn" id="quote" href="/?project=one#ask">Get an exact quote</a><a class="txt" id="trial" hidden href="https://host.seek.lu/">Try hosting free ↗</a></div></div></div>
+</div></section>
+<section class="panel yellow" data-frame="#e9a52c #2b1705"><div class="in">
+<h2>Paying someone already?</h2>
+<div class="two" id="compare"><div class="field"><label for="bill">Your current monthly cost in €</label><input id="bill" type="number" min="0" max="100000" step=".01" placeholder="e.g. 65"><p class="note light" id="difference" aria-live="polite"></p></div>
+<p class="say">Compare the same services. Setup costs and extras may change the result. Your bill stays in your browser.</p></div>
+</div></section>
+<section class="panel white" data-frame="#e4e4e1 #111"><div class="in">
+<h2>Look around first.</h2><footer class="foot"><nav><a href="/examples/">See six example websites</a><a href="/free-website-hosting/">Free website hosting for 48 hours</a><a href="/#ask">Write to me</a></nav><p>Seek counts anonymous page views and actions to see which services people use.</p><p class="lux" lang="lb">Gemaach zu Lëtzebuerg</p></footer>
+</div></section>
+</main>
+<script>
+// The choices are the options of the select above, shown as rows
+for(const s of document.querySelectorAll("select[data-rows]")){const list=document.createElement("div");list.className="choices";for(const o of s.options){const b=document.createElement("button"),[name,price]=o.textContent.split(" · ");b.type="button";b.className="choice";b.innerHTML="<b></b><span></span>";b.firstChild.textContent=name;b.lastChild.textContent=price||"";b.onclick=()=>{s.selectedIndex=o.index;s.dispatchEvent(new Event("change"));paint()};list.append(b)}const paint=()=>[...list.children].forEach((b,i)=>b.setAttribute("aria-pressed",i===s.selectedIndex));s.hidden=true;s.after(list);addEventListener("load",paint);s.addEventListener("change",paint);paint()}
+</script></body></html>

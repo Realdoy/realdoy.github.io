@@ -2,10 +2,28 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fitness studio website design in Luxembourg | Seek</title><meta name="description" content="Show beginners what a class feels like, when it starts and how to join. See a working example and starting prices.">
 <link rel="canonical" href="https://seek.lu/websites/fitness/"><link rel="icon" href="/favicon.png">
-<link rel="stylesheet" href="/studio.css?v=7"><link rel="stylesheet" href="/duration.css?v=2"><script defer src="/duration.js?v=2"></script><script defer src="/studio.js?v=8"></script>
-<script defer src="/seek-nav.js?v=7"></script></head><body data-view="industry" class="guide theme-fitness" >
-<header><a class="logo" href="/">↗ Seek</a><nav><a href="/examples/">Demos</a><a href="/calculator/">Prices</a><a href="https://check.seek.lu/">Free site check ↗</a></nav></header><main><div class="pair"><div><span class="tag">Fitness studio websites in Luxembourg</span><h1>Help new members choose their first class.</h1><p class="intro">Show beginners what a class feels like, when it starts and how to join.</p><a class="btn" href="/?project=fitness#ask">Request a quote →</a></div>
-<a class="tile theme-fitness" href="/examples/fitness/"><img src="/art/demo-fitness.svg" width="500" height="390" alt="">Try the Orbit Club demo ↗</a></div>
-<div class="facts"><div><h3>What to prepare</h3><p>Send your weekly timetable, class descriptions, trainer bios and a link to your existing membership system.</p></div><div><h3>Choosing a format</h3><p>A weekly schedule and a trial enquiry can share one page. Member accounts, class capacity and online payments need a custom estimate.</p></div></div>
-<div class="panel"><div><span class="tag">Estimate your project</span><h2>From €49 a month</h2><p>A multi-page site starts at €89 a month. Choose a prepaid term from one month with no automatic renewal. Both options include a .lu address, hosting and up to 30 minutes of small changes per month.</p></div><div class="guidePlan"><label>Website size<select id="size"><option value="49">One page · €49/month</option><option value="89">Multiple pages · €89/month</option></select></label><input id="length" type="number" min="1" value="1" required></div><div class="actions"><a class="btn" href="/?project=fitness#ask">Ask about your project →</a><a href="/calculator/">Compare prices</a></div></div></main><footer><a href="/#ask">Contact Seek →</a><a href="https://host.seek.lu/">Try hosting for 48 hours ↗</a><small>Seek counts anonymous page views and actions to see which services people use.</small></footer>
-</body></html>
+<meta name="theme-color" content="#eec9ad"><link rel="stylesheet" href="/seek-style.css?v=1"><link rel="stylesheet" href="/duration.css?v=2"><style>.duration .receipt>div:nth-child(2):not(:last-child){color:#8a3b12}</style><script defer src="/duration.js?v=2"></script><style>.demo{display:grid;gap:14px;font-weight:600}.demo img{width:100%;height:auto;aspect-ratio:5/3.9;object-fit:cover;border-radius:16px;background:#fff3e6}.demo:hover span{text-decoration:underline;text-underline-offset:5px}</style>
+<script defer src="/studio.js?v=8"></script><script defer src="/seek-nav.js?v=8"></script><style>.actionsWrap{overflow:visible;border-radius:0}</style></head>
+<body data-view="industry">
+<main>
+<section class="panel blue tall" data-frame="#1a2fa3 #eef1ff"><div class="in">
+<div class="two end"><div class="head"><h1>Help new members choose their first class.</h1><p class="lede">Show beginners what a class feels like, when it starts and how to join.</p><a class="main-btn" href="/?project=fitness#ask">Request a quote</a></div>
+<a class="demo" href="/examples/fitness/"><img src="/art/demo-fitness.svg" width="500" height="390" alt=""><span>Try the Orbit Club demo</span></a></div>
+</div></section>
+<section class="panel sand" data-frame="#eec9ad #2b170d"><div class="in">
+<h2>Before we start.</h2>
+<div class="cards c2"><div class="card"><h3>What to prepare</h3><p>Send your weekly timetable, class descriptions, trainer bios and a link to your existing membership system.</p></div><div class="card"><h3>Choosing a format</h3><p>A weekly schedule and a trial enquiry can share one page. Member accounts, class capacity and online payments need a custom estimate.</p></div></div>
+</div></section>
+<section class="panel lilac" data-frame="#c9aee6 #29103d"><div class="in">
+<div class="head"><h2>From €49 a month.</h2><p class="say">A multi-page site starts at €89 a month. Choose a prepaid term from one month with no automatic renewal. Both options include a .lu address, hosting and up to 30 minutes of small changes per month.</p></div>
+<div class="two"><div class="field"><label for="size">Website size</label><select id="size" data-rows><option value="49">One page · €49 a month</option><option value="89">Multiple pages · €89 a month</option></select></div>
+<div class="receipt-card panel-plan"><input id="length" type="number" min="1" value="1" required aria-label="Months"><div class="panel actionsWrap"><div class="actions acts"><a class="btn" href="/?project=fitness#ask">Ask about your project</a><a class="txt" href="/calculator/">Compare prices</a></div></div></div></div>
+</div></section>
+<section class="panel white" data-frame="#e4e4e1 #111"><div class="in">
+<h2>Other trades.</h2><footer class="foot"><nav><a href="/websites/restaurants/">Restaurants</a><a href="/websites/barbers/">Barbers</a><a href="/websites/garages/">Garages</a><a href="/websites/construction/">Construction</a><a href="/websites/florists/">Florists</a><a href="/#ask">Write to me</a><a href="https://host.seek.lu/">Try hosting for 48 hours</a></nav><p>Seek counts anonymous page views and actions to see which services people use.</p><p class="lux" lang="lb">Gemaach zu Lëtzebuerg</p></footer>
+</div></section>
+</main>
+<script>
+// The choices are the options of the select above, shown as rows
+for(const s of document.querySelectorAll("select[data-rows]")){const list=document.createElement("div");list.className="choices";for(const o of s.options){const b=document.createElement("button"),[name,price]=o.textContent.split(" · ");b.type="button";b.className="choice";b.innerHTML="<b></b><span></span>";b.firstChild.textContent=name;b.lastChild.textContent=price||"";b.onclick=()=>{s.selectedIndex=o.index;s.dispatchEvent(new Event("change"));paint()};list.append(b)}const paint=()=>[...list.children].forEach((b,i)=>b.setAttribute("aria-pressed",i===s.selectedIndex));s.hidden=true;s.after(list);addEventListener("load",paint);s.addEventListener("change",paint);paint()}
+</script></body></html>
