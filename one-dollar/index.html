@@ -171,7 +171,7 @@ function draw() {
   tag.hidden = !loaded || !next || count >= goal / 100;
   if (loaded && next) {
     g.fillStyle = "#111"; g.beginPath(); g.arc(next[0] * k, next[1] * k, 8 * r, 0, 7); g.fill();
-    g.fillStyle = "#1fe0a0"; g.beginPath(); g.arc(next[0] * k, next[1] * k, 5 * r, 0, 7); g.fill();
+    g.fillStyle = "#f7bd48"; g.beginPath(); g.arc(next[0] * k, next[1] * k, 5 * r, 0, 7); g.fill();
     tag.style.left = next[0] / 234 * 100 + "%"; tag.style.top = next[1] / 221 * 100 + "%";
   }
 }
