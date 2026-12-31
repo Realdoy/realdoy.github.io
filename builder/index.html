@@ -1,57 +1,86 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free website builder · Seek</title><link rel="icon" href="/favicon.png">
-<link rel="canonical" href="https://seek.lu/builder/">
-<link rel="stylesheet" href="/duration.css?v=2"><link rel="stylesheet" href="/builder/builder.css?v=6">
-<script defer src="/duration.js?v=2"></script><script defer src="/builder/cloud.js"></script><script defer src="/builder/builder.js?v=6"></script><script defer src="/seek-nav.js?v=7"></script></head>
-<body><main id="workspace">
-<div class="commands"><h1>Site editor</h1><p id="edstatus" role="status"></p><button id="undo" aria-label="Undo" title="Undo">↶</button><button id="redo" aria-label="Redo" title="Redo">↷</button><button id="mobileView">Preview</button><button id="persist">Save</button><button id="eddownload">Export ZIP</button><button id="edpublish">Publish ↗</button></div>
-<div class="edbody"><form id="edfields">
-<label>Template<select id="templatePick"></select></label>
-<div id="ednav"><button type="button">Text</button><button type="button">Design</button><button type="button">Services</button><button type="button">Contact</button><button type="button">Extras</button></div>
-<details open><summary>Business & headline</summary>
-<h2>First impression</h2><label>Business name<input name="name" required maxlength="80"></label>
-<label>Location or tagline<input name="location" maxlength="100"></label>
-<label>Headline<input name="heading" required maxlength="110"></label>
-<label>Introduction<textarea name="intro" rows="3" maxlength="650"></textarea></label>
-<label>Website language<select name="language"><option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="lb">Lëtzebuergesch</option></select></label>
-</details>
-<details><summary>Colors, type & photo</summary>
-<h2>Look & feel</h2><label>Layout<select name="layout"><option value="original">Original split</option><option value="swapped">Flip sides</option><option value="poster">Big headline</option><option value="center">Centered cover</option><option value="text">Type only</option></select></label><label>Headline size<select name="scale"><option value="normal">Balanced</option><option value="small">Compact</option><option value="large">Oversized</option></select></label>
-<div class="edcolors"><label>Image corners<select name="curve"><option value="round">Soft</option><option value="square">Square</option><option value="arch">Arch</option><option value="oval">Oval</option></select></label><label>Button style<select name="shape"><option value="pill">Pill</option><option value="sharp">Square</option><option value="line">Outline</option></select></label></div><div id="palettes"></div><div class="edcolors"><label>Background<input type="color" name="paper"></label><label>Text<input type="color" name="ink"></label></div>
-<p id="contrast"></p><label>Heading style<select name="font"><option value="serif">Classic</option><option value="clean">Simple</option><option value="bold">Bold</option></select></label>
-<label>Replace illustration<input type="file" id="edphoto" accept="image/png,image/jpeg,image/webp"></label>
-<button type="button" id="edremove">Use original illustration</button>
-<label>Image description<input name="alt" maxlength="180"></label>
-</details>
-<details><summary>Services & prices</summary>
-<h2>Services & prices</h2><label>Display as<select name="services"><option value="list">Accordion</option><option value="cards">Open cards</option><option value="hide">Hidden</option></select></label><label>Section and button text<input name="action" maxlength="60"></label>
-<div id="editems"></div><button id="edadd" type="button">+ Add item</button>
-</details>
-<details><summary>Public contact details</summary>
-<h2>Contact</h2><p>These are visible to everyone on your website.</p>
-<label>Phone<input name="phone" type="tel" maxlength="35"></label>
-<label>Email<input name="email" type="email" maxlength="120"></label>
-<label>Hours or address<textarea name="hours" rows="2" maxlength="220"></textarea></label>
-</details>
-<details><summary>More sections</summary><h2>Extra sections</h2><p>Blank sections stay hidden.</p>
-<label>Second button label<input name="cta" maxlength="50" placeholder="Book an appointment"></label>
-<label>Button link<input name="destination" placeholder="https://…" type="url" pattern="https://.+" maxlength="600"></label>
-<label>About section title<input name="aboutTitle" maxlength="90"></label>
-<label>About your business<textarea name="story" maxlength="1400"></textarea></label>
-<label>Section order<select name="sequence"><option value="first">About first</option><option value="last">Services first</option></select></label>
-<label>Customer quote<textarea name="quote" maxlength="440"></textarea></label>
-<label>Quote by<input name="author" maxlength="90"></label>
-</details><button type="button" id="edreset">Reset this template</button>
-</form><div class="edright">
-<div class="edtabs"><strong id="draftname"></strong><button id="edwide" aria-pressed="true">Desktop</button><button id="ednarrow" aria-pressed="false">Phone</button></div>
-<div class="canvas"><div id="edpreview"></div></div>
-<div class="hint">Click a headline, introduction or image in the preview to edit it.</div>
-</div></div></main>
-<dialog id="publish" aria-labelledby="publishTitle">
-<button id="done" aria-label="Close">×</button><h2 id="publishTitle">Publish your website</h2>
-<p id="publishNote" role="status"></p><a id="manageAccount" class="primary" hidden href="https://host.seek.lu/?view=card#account" target="_blank" rel="noopener">Sign in ↗</a>
-<form id="publishForm"><div id="publishFields" hidden><label for="siteName">Website address</label>
-<div class="address"><input id="siteName" required pattern="[a-z0-9][a-z0-9\-]{1,30}[a-z0-9]" maxlength="32" autocomplete="off" spellcheck="false"><span>.seek.lu</span></div>
-<label class="consent"><input type="checkbox" id="mine" required> I have the right to publish this content.</label></div>
-<button type="submit" class="primary" id="submitSite" hidden>Submit for review</button></form>
-<details class="estimate"><summary>After the trial · calculate hosting from €9/month</summary><input type="number" id="hostMonths" value="1" min="1" required></details></dialog></body></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website editor and free templates | Seek</title>
+<meta name="description" content="Make your own website for free: pick one of twelve designs, click a text and type your own. Download it or try hosting free for 48 hours after approval.">
+<link rel="canonical" href="https://seek.lu/builder/"><link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/seek-style.css?v=1"><link rel="stylesheet" href="/builder/builder.css?v=7">
+<script defer src="/builder/words.js?v=1"></script><script defer src="/builder/samples.js?v=1"></script><script defer src="/builder/designs.js?v=1"></script><script defer src="/builder/classic.js?v=1"></script><script defer src="/builder/mini.js?v=1"></script><script defer src="/builder/cloud.js"></script><script defer src="/builder/builder.js?v=7"></script><script defer src="/seek-nav.js?v=8"></script></head>
+<body>
+<div hidden><button type="button" data-lang="en">EN</button><button type="button" data-lang="de">DE</button><button type="button" data-lang="fr">FR</button><button type="button" data-lang="lb">LB</button></div>
+
+<main id="choose" hidden>
+<section class="panel sand"><div class="in">
+ <div class="head"><h1 data-w>Pick a design.</h1><p class="lede" data-w>Type your name and see it in all twelve. You can change everything later, the design too.</p>
+ <label class="try"><span data-w>What is your business called?</span><input id="tryName" maxlength="80" autocomplete="organization" placeholder="Your business" data-wa="placeholder"></label></div>
+ <div id="drafts" hidden><h3 data-w>Carry on with</h3><ul></ul></div>
+ <p class="note bad" id="chooseNote" role="alert" hidden></p>
+ <ul id="designs"></ul>
+</div></section>
+</main>
+
+<main id="work" hidden>
+<h1 class="unseen" data-w>Website editor and free templates | Seek</h1>
+<div class="bar"><button type="button" id="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m6-6-6 6 6 6"/></svg><span data-w>All designs</span></button>
+ <p id="status" role="status"></p>
+ <button type="button" id="undo" class="ic" aria-label="Undo" title="Undo" data-wa="aria-label title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 4 9l4 4M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button><button type="button" id="redo" class="ic" aria-label="Redo" title="Redo" data-wa="aria-label title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 5 4 4-4 4M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+ <div class="seg"><button type="button" id="wide" aria-pressed="true" data-w>Computer</button><button type="button" id="narrow" aria-pressed="false" data-w>Phone</button></div>
+ <button type="button" id="look" data-w>Look</button></div>
+<form id="side" class="tool" novalidate>
+<nav id="steps"><button type="button" data-w>Design</button><button type="button" data-w>Text</button><button type="button" data-w>Services</button><button type="button" data-w>Contact</button><button type="button" data-w>Go online</button></nav>
+<div id="scroll">
+<section class="step">
+ <h2 data-w>Your design.</h2><p data-w>Your text stays when you change the design.</p>
+ <div id="minis"></div>
+ <h3 data-w>Colours</h3><div id="palettes"></div>
+ <div class="three"><label class="colour"><input type="color" name="paper"><span data-w>Background</span></label><label class="colour"><input type="color" name="ink"><span data-w>Writing</span></label><label class="colour" id="accentBox"><input type="color" name="accent"><span data-w>Accent</span></label></div>
+ <p class="note bad" id="contrast" hidden data-w>This text is hard to read on this background.</p>
+ <div id="old" hidden></div>
+ <h3 data-w>Big photo</h3><div class="photo"><img id="photoNow" alt="" hidden><label class="btn file"><span data-w>Choose a photo</span><input type="file" id="photo" accept="image/png,image/jpeg,image/webp"></label><button type="button" class="txt" id="noPhoto" data-w>Remove my photo</button></div>
+ <label class="field" id="altBox"><span data-w>What is in the photo?</span><input name="alt" maxlength="180"></label>
+ <div id="moreBox"><h3 data-w>More photos</h3><p data-w>Up to six. They get their own section.</p><div id="gallery"></div><label class="btn file"><span data-w>Add photos</span><input type="file" id="more" multiple accept="image/png,image/jpeg,image/webp"></label></div>
+</section>
+<section class="step">
+ <h2 data-w>Your words.</h2><p data-w>You can also click any text on the page.</p>
+ <label class="field"><span data-w>Name of your business</span><input name="name" maxlength="80"></label>
+ <label class="field"><span data-w>What you do and where</span><input name="location" maxlength="100"></label>
+ <label class="field"><span data-w>Headline</span><textarea name="heading" rows="2" maxlength="110"></textarea></label>
+ <label class="field"><span data-w>One or two sentences about you</span><textarea name="intro" rows="3" maxlength="650"></textarea></label>
+ <label class="field"><span data-w>Second headline</span><input name="aboutTitle" maxlength="90"></label>
+ <label class="field"><span data-w>Tell a bit more</span><textarea name="story" rows="5" maxlength="1400"></textarea></label>
+ <label class="field"><span data-w>What a customer said (optional)</span><textarea name="quote" rows="2" maxlength="440"></textarea></label>
+ <label class="field"><span data-w>Who said it</span><input name="author" maxlength="90"></label>
+ <label class="field"><span data-w>Language of your website</span><select name="language"><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="lb">Lëtzebuergesch</option></select></label>
+</section>
+<section class="step">
+ <h2 data-w>What you offer.</h2>
+ <label class="field"><span data-w>Title of the list</span><input name="action" maxlength="60"></label>
+ <div id="items"></div><button type="button" class="btn" id="add" data-w>Add another</button>
+</section>
+<section class="step">
+ <h2 data-w>How to reach you.</h2><p data-w>Everyone can see this on your website. Leave out what you don’t want to show.</p>
+ <label class="field"><span data-w>Phone number</span><input name="phone" type="tel" maxlength="35" autocomplete="tel"></label>
+ <label class="field"><span data-w>Email</span><input name="email" type="email" maxlength="120" autocomplete="email"></label>
+ <label class="field" id="addressBox"><span data-w>Address</span><textarea name="address" rows="2" maxlength="200" autocomplete="street-address"></textarea></label>
+ <label class="field"><span data-w>Opening hours</span><textarea name="hours" rows="3" maxlength="220"></textarea></label>
+ <h3 data-w>A button to another page (optional)</h3>
+ <label class="field"><span data-w>Text on the button</span><input name="cta" maxlength="50" placeholder="Book a table" data-wa="placeholder"></label>
+ <label class="field"><span data-w>Link, starting with https://</span><input name="destination" type="url" inputmode="url" maxlength="600" placeholder="https://"></label>
+</section>
+<section class="step">
+ <h2 data-w>Put it online.</h2>
+ <div id="left"></div>
+ <p id="price" data-w>48 hours free after approval. Then from €9 a month if you want to stay. No automatic renewal.</p>
+ <div class="card" id="publish"><p id="publishNote" role="status"></p>
+  <div id="publishFields" hidden><label class="field"><span data-w>Your address</span><span class="address"><input id="siteName" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="32"><b>.seek.lu</b></span></label>
+  <label class="ok"><input type="checkbox" id="mine"><span data-w>I may publish these texts and photos.</span></label></div>
+  <a class="main-btn" id="hostLink" target="_blank" rel="noopener" hidden></a><button type="button" class="main-btn" id="send" hidden></button><button type="button" class="btn" id="retry" hidden data-w>Try again</button></div>
+ <div class="also"><button type="button" class="txt" id="keep" data-w>Save to my account</button><button type="button" class="txt" id="download" data-w>Download as ZIP</button><button type="button" class="txt" id="reset" data-w>Start again with example text</button></div>
+ <p class="small" data-w>The ZIP is yours and works with any host.</p>
+</section>
+</div>
+<div class="next"><button type="button" class="btn" id="next"></button></div>
+</form>
+<div id="stage"><div id="page"></div></div>
+</main>
+<noscript><p style="padding:24px">The editor needs JavaScript.</p></noscript>
+</body></html>
