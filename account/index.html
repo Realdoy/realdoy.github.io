@@ -190,7 +190,7 @@ function draw(){
  $('#sites').replaceChildren(...(me.sites.length?me.sites.map(s=>{
   const card=make('article','','site '+({live:'on',waiting:'wait',new:'wait',late:'pay'}[s.state]||'')),info=make('div'),b=make('b'),link=HOST+'/my?lang='+lang+(s.pay?'&pay=1':'')+'#site-'+s.id
   b.append(make('a',s.name+'.seek.lu','',link.replace('&pay=1','')))
-  info.append(b,make('p',(s.level==='plus'?'Plus · ':'')+(s.state==='live'?t(s.plan==='paid'?'s_paid':'s_trial',{d:day(s.ends)}):t('s_'+s.state,{d:day(s.ends)}))))
+  info.append(b,make('p',({plus:'Plus · ',extra:'Extra · '}[s.level]||'')+(s.state==='live'?t(s.plan==='paid'?'s_paid':'s_trial',{d:day(s.ends)}):t('s_'+s.state,{d:day(s.ends)}))))
   card.append(info,make('a',t(s.state==='new'?'b_file':!s.pay?'b_manage':s.state==='stopped'?'b_backup':s.plan==='paid'?'b_more':'b_keep'),'btn',link));return card}):[make('p',t('none'),'empty')]))
  $('#who').textContent=me.email
  $('#cardText').textContent=me.card?t('c_has',{n:me.card}):t('c_no');$('#cardGo').textContent=t(me.card?'c_change':'c_add');$('#cardGo').href=HOST+'/?view=card&lang='+lang

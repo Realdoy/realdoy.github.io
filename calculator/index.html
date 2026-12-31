@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Three plans for your website | Seek</title><meta name="description" content="Website hosting in Luxembourg from €9 a month, website editor and hosting for €15, or a website built for you from €49. Hosting is free for the first 48 hours.">
+<title>Four plans for your website | Seek</title><meta name="description" content="Website hosting in Luxembourg from €9 a month, website editor and hosting for €15, special designs for €20, or a website built for you from €49. Hosting is free for the first 48 hours.">
 <link rel="canonical" href="https://seek.lu/calculator/"><link rel="icon" href="/favicon.png"><meta name="theme-color" content="#c9aee6">
 <link rel="stylesheet" href="/seek-style.css?v=1"><link rel="stylesheet" href="/duration.css?v=2">
 <style>html{--frame:#c9aee6;--on:#29103d}
@@ -9,6 +9,7 @@
 .kind{display:flex;flex-wrap:wrap;gap:6px}.kind button{min-height:44px;padding:0 16px;border-radius:12px;background:#ece4f4;font-weight:600}.kind button[aria-pressed=true]{background:var(--plum);color:#fff}
 .plan ul{display:grid;gap:12px;font-size:18px;line-height:1.35}.plan li{padding-left:28px;position:relative}.plan li:before{content:"";position:absolute;left:2px;top:.28em;width:11px;height:6px;border:solid;border-width:0 0 2px 2px;rotate:-45deg}
 .plan{gap:20px}.plan h3{font-size:clamp(34px,3.6cqw,54px)}.plan strong{font-weight:600;font-size:19px}.plan.mid{background:var(--plum);color:#fff}
+.c4{display:grid;gap:8px;grid-template-columns:1fr}@container(min-width:620px){.c4{grid-template-columns:1fr 1fr}}@container(min-width:1180px){.c4{grid-template-columns:repeat(4,1fr)}.c4 .plan ul,.c4 .plan li{font-size:17px}}.plan.top{background:#dcc8f2;color:#29103d}
 @container(max-width:560px){.choice>span{white-space:normal}}</style></head>
 <body data-view="calculator">
 <div hidden><button data-lang="en"></button><button data-lang="de"></button><button data-lang="fr"></button><button data-lang="lb"></button></div>
@@ -21,7 +22,7 @@
 <p class="small" id="say" aria-live="polite"></p><a class="btn" id="go" href="https://host.seek.lu/"></a></div></div>
 </div></section>
 <section class="panel sand" data-frame="#eec9ad #2b170d"><div class="in">
-<h2 data-t="in">What’s in it.</h2><div class="cards c3" id="cards"></div>
+<h2 data-t="in">What’s in it.</h2><div class="cards c4" id="cards"></div>
 </div></section>
 <section class="panel yellow" id="compare" data-frame="#e9a52c #2b1705"><div class="in">
 <h2 data-t="bill">Paying someone already?</h2>
@@ -34,13 +35,14 @@
 </main>
 <script src="/studio.js?v=8"></script><script src="/duration.js?v=3"></script>
 <script>{
-// The prices of the three plans. The hosting server charges its own numbers (PRICE and PRICE_PLUS), so change both.
-const NORMAL=9,PLUS=15,PRO={one:49,many:89,shop:0}
-const W={"title":["Three plans for your website | Seek","Drei Abos für Ihre Website | Seek","Trois formules pour votre site | Seek","Dräi Abo’e fir Är Websäit | Seek"],
+// The prices of the four plans. The hosting server charges its own numbers (PRICE, PRICE_PLUS and PRICE_EXTRA), so change both.
+const NORMAL=9,PLUS=15,EXTRA=20,PRO={one:49,many:89,shop:0}
+const W={"title":["Four plans for your website | Seek","Vier Abos für Ihre Website | Seek","Quatre formules pour votre site | Seek","Véier Abo’e fir Är Websäit | Seek"],
 "h1":["Pick your plan.","Wählen Sie Ihr Abo.","Choisissez votre formule.","Wielt Ären Abo."],
-"lead":["Normal and Plus are free for the first 48 hours online. Nothing renews by itself.","Normal und Plus sind die ersten 48 Stunden online gratis. Nichts verlängert sich von selbst.","Normal et Plus sont gratuits les 48 premières heures en ligne. Rien ne se renouvelle tout seul.","Normal a Plus sinn déi éischt 48 Stonnen online gratis. Näischt verlängert sech vum selwen."],
+"lead":["Normal, Plus and Extra are free for the first 48 hours online. Nothing renews by itself.","Normal, Plus und Extra sind die ersten 48 Stunden online gratis. Nichts verlängert sich von selbst.","Normal, Plus et Extra sont gratuits les 48 premières heures en ligne. Rien ne se renouvelle tout seul.","Normal, Plus an Extra sinn déi éischt 48 Stonnen online gratis. Näischt verlängert sech vum selwen."],
 "s1":["You already have a website","Sie haben schon eine Website","Vous avez déjà un site","Dir hutt schonn eng Websäit"],
 "s2":["You make it in the website editor","Sie bauen sie im Website-Editor","Vous le créez dans l’éditeur","Dir baut se am Websäiten-Editor"],
+"s4":["Your website gets a special design","Ihre Website bekommt ein besonderes Design","Votre site a un design vraiment à part","Är Websäit kritt e besonneschen Design"],
 "s3":["I build it for you","Ich baue sie für Sie","Je le crée pour vous","Ech bauen se fir Iech"],
 "pm":["{p} a month","{p} im Monat","{p} par mois","{p} de Mount"],
 "from":["from {p} a month","ab {p} im Monat","dès {p} par mois","ab {p} de Mount"],
@@ -51,9 +53,11 @@ const W={"title":["Three plans for your website | Seek","Drei Abos für Ihre Web
 "shop":["Shop or bookings","Shop oder Buchungen","Boutique ou réservations","Shop oder Reservatiounen"],
 "go1":["Upload my website","Website hochladen","Mettre mon site en ligne","Websäit eroplueden"],
 "go2":["Start in the editor","Im Editor anfangen","Commencer dans l’éditeur","Am Editor ufänken"],
+"go4":["See the special designs","Besondere Designs ansehen","Voir les designs spéciaux","Déi besonnesch Designs kucken"],
 "go3":["Write to me","Schreiben Sie mir","Écrivez-moi","Schreift mir"],
 "n1":["The first 48 hours after approval are free. You only pay if you stay.","Die ersten 48 Stunden nach der Freigabe sind gratis. Sie zahlen nur, wenn Sie bleiben.","Les 48 premières heures après validation sont gratuites. Vous ne payez que si vous restez.","Déi éischt 48 Stonnen nom Accord si gratis. Dir bezuelt nëmmen, wann Dir bleift."],
 "n2":["Trying the editor is free for as long as you like. After the 48 free hours online you need Plus.","Den Editor können Sie gratis ausprobieren, so lange Sie möchten. Nach den 48 Gratisstunden online brauchen Sie Plus.","Vous pouvez essayer l’éditeur gratuitement, aussi longtemps que vous voulez. Après les 48 heures gratuites en ligne, il faut Plus.","Den Editor kënnt Dir gratis ausprobéieren, soulaang Dir wëllt. No de 48 Gratisstonnen online braucht Dir Plus."],
+"n5":["You can try the special designs for free too. After the 48 free hours online you need Extra.","Auch die besonderen Designs können Sie gratis ausprobieren. Nach den 48 Gratisstunden online brauchen Sie Extra.","Les designs spéciaux s’essaient aussi gratuitement. Après les 48 heures gratuites en ligne, il faut Extra.","Och déi besonnesch Designs kënnt Dir gratis ausprobéieren. No de 48 Gratisstonnen online braucht Dir Extra."],
 "n3":["This is the starting price. You get a fixed quote before I begin.","Das ist der Startpreis. Bevor ich anfange, bekommen Sie ein festes Angebot.","C’est le prix de départ. Vous recevez un devis ferme avant que je commence.","Dat ass de Startpräis. Ier ech ufänken, kritt Dir eng fest Offer."],
 "n4":["More work, so we talk first. Then you get a price.","Das ist mehr Arbeit, darum reden wir zuerst. Dann bekommen Sie einen Preis.","C’est plus de travail, donc on en parle d’abord. Ensuite, vous recevez un prix.","Dat ass méi Aarbecht, dofir schwätze mir fir d’éischt. Da kritt Dir e Präis."],
 "in":["What’s in it.","Das ist drin.","Ce qui est inclus.","Wat dran ass."],
@@ -61,7 +65,10 @@ const W={"title":["Three plans for your website | Seek","Drei Abos für Ihre Web
 "f_own":["Connect a domain you already have","Eigene Domain verbinden, die Sie schon haben","Connecter un domaine que vous avez déjà","Eng Domain verbannen, déi Dir schonn hutt"],
 "f_file":["Upload a ZIP or use GitHub","ZIP hochladen oder GitHub benutzen","Envoyer un ZIP ou utiliser GitHub","ZIP eroplueden oder GitHub benotzen"],
 "f_all":["Everything in Normal","Alles aus Normal","Tout ce qu’il y a dans Normal","Alles aus Normal"],
-"f_edit":["Website editor with every template","Website-Editor mit allen Vorlagen","Éditeur avec tous les modèles","Websäiten-Editor mat alle Virlagen"],
+"f_edit":["Website editor with 30 templates","Website-Editor mit 30 Vorlagen","Éditeur avec 30 modèles","Websäiten-Editor mat 30 Virlagen"],
+"f_plus":["Everything in Plus","Alles aus Plus","Tout ce qu’il y a dans Plus","Alles aus Plus"],
+"f_twelve":["Twelve special designs, each one different","Zwölf besondere Designs, jedes ganz anders","Douze designs spéciaux, tous différents","Zwielef besonnesch Designen, all eenzel anescht"],
+"f_move":["They move and react when you touch them","Sie bewegen sich und reagieren auf Berührung","Ils bougent et réagissent quand on les touche","Si beweege sech a reagéieren, wann een se upéckt"],
 "f_zip":["Download your website as a ZIP","Ihre Website als ZIP herunterladen","Télécharger votre site en ZIP","Är Websäit als ZIP eroflueden"],
 "f_design":["Your own design, made by me","Ihr eigenes Design, von mir gemacht","Votre propre design, fait par moi","Ären eegenen Design, vu mir gemaach"],
 "f_lu":["Your .lu address and hosting","Ihre .lu-Adresse und Hosting","Votre adresse en .lu et l’hébergement","Är .lu-Adress an Hosting"],
@@ -79,19 +86,19 @@ const W={"title":["Three plans for your website | Seek","Drei Abos für Ihre Web
 const LANGS=['en','de','fr','lb'],$=q=>document.querySelector(q),params=new URLSearchParams(location.search),input=$('#months')
 let lang='en',plan='hosting',kind='one'
 try{lang=[params.get('lang'),localStorage.lang].find(l=>LANGS.includes(l))||'en'}catch{}
-const wish=params.get('plan');if(['hosting','plus'].includes(wish))plan=wish;else if(wish in PRO){plan='pro';kind=wish}else if(wish==='pro')plan='pro'
+const wish=params.get('plan');if(['hosting','plus','extra'].includes(wish))plan=wish;else if(wish in PRO){plan='pro';kind=wish}else if(wish==='pro')plan='pro'
 if(/^[1-9]\d{0,6}$/.test(params.get('months')))input.value=params.get('months')
 const t=(k,p='')=>W[k][LANGS.indexOf(lang)].replace('{p}',p)
 const euro=n=>n.toLocaleString({en:'en-IE',de:'de-DE',fr:'fr-FR',lb:'de-DE'}[lang],{style:'currency',currency:'EUR',minimumFractionDigits:Number.isInteger(n)?0:2})
-const rate=()=>plan==='hosting'?NORMAL:plan==='plus'?PLUS:PRO[kind]
-const PLANS=[['hosting','Normal','s1',()=>t('pm',euro(NORMAL)),['f_host','f_file','f_own']],['plus','Plus','s2',()=>t('pm',euro(PLUS)),['f_all','f_edit','f_zip']],['pro','Pro','s3',()=>t('from',euro(PRO.one)),['f_design','f_lu','f_small']]]
+const rate=()=>plan==='hosting'?NORMAL:plan==='plus'?PLUS:plan==='extra'?EXTRA:PRO[kind]
+const PLANS=[['hosting','Normal','s1',()=>t('pm',euro(NORMAL)),['f_host','f_file','f_own']],['plus','Plus','s2',()=>t('pm',euro(PLUS)),['f_all','f_edit','f_zip']],['extra','Extra','s4',()=>t('pm',euro(EXTRA)),['f_plus','f_twelve','f_move']],['pro','Pro','s3',()=>t('from',euro(PRO.one)),['f_design','f_lu','f_small']]]
 const make=(tag,text,name)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(name)n.className=name;return n}
 const paint=seekDuration(input,rate,()=>lang==='en'?'en-IE':lang)
 function draw(){
  document.documentElement.lang=lang;document.title=t('title')
  document.querySelectorAll('[data-t]').forEach(n=>n.textContent=t(n.dataset.t))
  $('#plans').replaceChildren(...PLANS.map(([id,name,sub,price])=>{const b=make('button','','choice'),w=make('div');b.type='button';b.setAttribute('aria-pressed',id===plan);w.append(make('b',name),make('i',t(sub)));b.append(w,make('span',price()));b.onclick=()=>{pick(id);$('#plans [aria-pressed=true]').focus()};return b}))
- $('#cards').replaceChildren(...PLANS.map(([id,name,sub,price,list])=>{const c=make('div','','card plan'+(id==='plus'?' mid':'')),h=make('div'),u=make('ul');h.append(make('h3',name),make('strong',price()));u.append(...list.map(k=>make('li',t(k))));c.append(h,u);return c}))
+ $('#cards').replaceChildren(...PLANS.map(([id,name,sub,price,list])=>{const c=make('div','','card plan'+(id==='plus'?' mid':id==='extra'?' top':'')),h=make('div'),u=make('ul');h.append(make('h3',name),make('strong',price()));u.append(...list.map(k=>make('li',t(k))));c.append(h,u);return c}))
  $('#kind').hidden=plan!=='pro';$('#kind').setAttribute('aria-label',t('what'))
  $('#kind').replaceChildren(...Object.keys(PRO).map(k=>{const b=make('button',t(k));b.type='button';b.setAttribute('aria-pressed',k===kind);b.onclick=()=>{kind=k;draw();paint();$('#kind [aria-pressed=true]').focus()};return b}))
  $('#off').hidden=!!rate();$('#period').hidden=!rate();$('#compare').hidden=!rate()
@@ -99,9 +106,9 @@ function draw(){
 }
 function sum(){
  const m=input.valueAsNumber,ok=input.validity.valid&&Number.isSafeInteger(m*8900),r=rate()
- $('#say').textContent=t(plan==='hosting'?'n1':plan==='plus'?'n2':r?'n3':'n4')
- const go=$('#go');go.textContent=t(plan==='hosting'?'go1':plan==='plus'?'go2':'go3')
- go.href=plan==='hosting'?'https://host.seek.lu/?lang='+lang:plan==='plus'?'/builder/':'/?project='+kind+(ok?'&months='+m:'')+'#ask'
+ $('#say').textContent=t(plan==='hosting'?'n1':plan==='plus'?'n2':plan==='extra'?'n5':r?'n3':'n4')
+ const go=$('#go');go.textContent=t(plan==='hosting'?'go1':plan==='plus'?'go2':plan==='extra'?'go4':'go3')
+ go.href=plan==='hosting'?'https://host.seek.lu/?lang='+lang:plan==='plus'?'/builder/':plan==='extra'?'/examples/#extra':'/?project='+kind+(ok?'&months='+m:'')+'#ask'
  const bill=$('#bill'),off=Math.min(4,Math.floor(m/12))*5,d=Math.round((bill.valueAsNumber*m-r*m*(100-off)/100)*100)/100,note=$('#difference')
  note.textContent=!ok||!r||!bill.validity.valid||!Number.isFinite(d)?'':d>0?t('less',euro(d)):d<0?t('more',euro(-d)):t('same')
  note.className=note.textContent?'lede':''
