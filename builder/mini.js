@@ -17,7 +17,7 @@ function draw(box){
  box.fresh=false
  const d=box.draft();fonts(d.design)
  const out=d.design?S.render(d):seekClassic.render(d,seekClassic.templates[d.classic])
- box.sheet.replaceSync(':host{display:block}'+out.css);box.page.innerHTML=out.markup
+ box.sheet.replaceSync(':host{display:block}'+out.css);box.stop?.();box.page.innerHTML=out.markup;box.stop=out.start?.(box.page)
 }
 // draft is a function, so that the picture can follow what somebody types
 function mini(box,draft){
@@ -50,12 +50,12 @@ async function file(d){
 }
 function save(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
 // Buttons above a list of designs: all, or only those for one trade
-const GROUPS={food:'Food and drink',trades:'Trades',care:'Beauty, health, sport',shops:'Shops',services:'Services and advice'}
+const GROUPS={extra:'They move (Extra)',food:'Food and drink',trades:'Trades',care:'Beauty, health, sport',shops:'Shops',services:'Services and advice'}
 function filter(list){
  const bar=document.createElement('div');bar.className='filter'
  const show=(g,b)=>{for(const x of bar.children)x.setAttribute('aria-pressed',x===b);for(const li of list.children)li.hidden=!!g&&!S.groups[g].includes(li.dataset.design)}
  bar.append(...[['','All'],...Object.entries(GROUPS)].map(([g,t])=>{const b=document.createElement('button');b.type='button';seekWords.put(b,t);b.onclick=()=>show(g,b);return b}))
- show('',bar.firstChild);list.before(bar)
+ const first=location.hash==='#extra'?['extra',bar.children[1]]:['',bar.firstChild];show(...first);list.before(bar)
 }
 globalThis.seekMini={mini,fonts,file,save,filter}
 })()
