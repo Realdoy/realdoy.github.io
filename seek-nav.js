@@ -43,20 +43,21 @@ b{display:block;color:#624e76;font-size:12px;letter-spacing:.08em;text-transform
 `)
 const skin=new CSSStyleSheet()
 skin.replaceSync(`
-:host{background:#142d26;color:#faf8ec;border:0;flex:none;box-shadow:none}
+:host{background:#f1d9c3;color:#2b170d;border:0;flex:none;box-shadow:none}
 nav{min-height:62px;padding:9px clamp(14px,4vw,60px);max-width:1640px}
 .logo svg{height:22px}
-.account,.account:hover{color:#142d26;background:#d5f99a;border-radius:30px}
-.account:hover{background:#ecffc9}
-.edit{color:#f4f4e8;background:none}
-.appAction{background:#ffffff18;color:white;border-radius:28px}
+.account,.account:hover{color:#fff3e6;background:#43190c;border-radius:30px}
+.account:hover{background:#5d2816}
+.edit{color:inherit;background:none}
+.appAction{background:#43190c18;color:inherit;border-radius:28px}
 @media(max-width:540px){.appAction{display:none}}
-a:hover,button:hover,button[aria-expanded=true]{background:#ffffff18;color:#edffcb}
-.panel{color:#142d26;background:#faf9ef;border:0;border-bottom:1px solid #142d2620}
-.panel a:hover{color:#142d26;background:#e4eedb}
-.panel b{color:#416651}
-select{border-color:#ffffff30;border-radius:26px}
-select option{background:#142d26;color:white}
+a:hover,button:hover,button[aria-expanded=true]{background:#43190c14;color:inherit}
+.panel{color:#2b170d;background:#fff3e6;border:0;grid-template-columns:repeat(3,1fr)}
+@media(max-width:1030px){.panel{grid-template-columns:1fr 1fr}#all .more{display:none}}@media(min-width:1031px){#all .menu{display:none}}
+.panel a:hover{color:inherit;background:#43190c14}
+.panel b{color:#8a3b12;font-size:14px;letter-spacing:0;text-transform:none}
+select{border-color:#43190c40;border-radius:26px}
+select option{background:#fff3e6;color:#2b170d}
 @media(max-width:520px){nav{min-height:54px;padding:7px 10px}.logo svg{height:18px}}
 `)
 sh.adoptedStyleSheets=[css,skin]
@@ -66,13 +67,12 @@ let l=document.documentElement.lang.split('-')[0]
 try{if(!mainHeader&&!hosted)l=localStorage.lang||l}catch{}
 if(!['en','fr','de','lb'].includes(l))l='en'
 const tr=(en,de,fr,lb)=>({de,fr,lb})[l]||en
-const editor=tr('Website editor','Website-Editor','Éditeur web','Websäiten-Editor'),price=tr('Pricing','Preise','Tarifs','Präisser'),explore=tr('Explore','Entdecken','Explorer','Entdecken'),account=tr('Account','Konto','Compte','Kont')
+const editor=tr('Website editor','Website-Editor','Éditeur web','Websäiten-Editor'),price=tr('Pricing','Preise','Tarifs','Präisser'),more=tr('More','Mehr','Plus','Méi'),templates=tr('Templates','Vorlagen','Modèles','Virlagen'),write=tr('Write to me','Schreiben Sie mir','Écrivez-moi','Schreift mir'),account=tr('Account','Konto','Compte','Kont')
 const links=industries.map(i=>[i[0].toUpperCase()+i.slice(1),'/websites/'+i+'/'])
-sh.innerHTML='<nav aria-label="Seek"><a class="logo" href="'+origin+'/" aria-label="Seek"><svg class="mark" viewBox="-5 -5 338 90" height="22" fill="currentColor" role="img" aria-label="Seek"><g transform="scale(.36)"><path d="M0 98 234 0 143 221 118 146 36 200 122 110 141 167 147 80Z"/></g><g transform="translate(102 8)" fill-rule="evenodd"><path d="M54 11 44 19C37 10 16 8 16 18C16 29 55 21 55 44C55 68 15 71 0 50L11 43C19 55 41 55 41 45C41 34 2 42 2 19C2 -3 39 -7 54 11Z"/><path transform="translate(60)" d="M52 43H14C17 54 32 57 41 48L50 55C45 61 38 64 27 64C11 64 0 54 0 39C0 25 11 15 26 15C43 15 53 26 52 43ZM14 34H38C36 22 17 22 14 34Z"/><path transform="translate(116)" d="M52 43H14C17 54 32 57 41 48L50 55C45 61 38 64 27 64C11 64 0 54 0 39C0 25 11 15 26 15C43 15 53 26 52 43ZM14 34H38C36 22 17 22 14 34Z"/><path d="M174 1H188V35L207 16H225L202 38 226 63H208L188 42V63H174Z"/></g></svg></a><button type="button" id="all" aria-expanded="false" aria-controls="panel">'+explore+'</button><div class="quick"><a href="'+origin+'/examples/">Demos</a><a href="'+hostURL+'">Hosting</a><a href="'+origin+'/calculator/">'+price+'</a></div><div class="side"><a class="edit" href="'+origin+'/builder/">'+editor+'</a><a class="account" href="'+acct+'"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="6" r="3.7"/><path d="M3 18v-1a7 5 0 0 1 14 0v1"/></svg>'+account+'</a></div></nav><div id="panel" class="panel" hidden>'+
-group(tr('Websites','Websites','Sites web','Websäiten'),[[editor,'/builder/'],['Hosting',hostURL],[tr('Free hosting','Gratis testen','Essai gratuit','Gratis testen'),'/free-website-hosting/'],['Minecraft',hostURL+'minecraft/'],[price,'/calculator/'],['Website check','https://check.seek.lu/'],['Contact','/#ask'],['.lu · EN','/lu-websites/'],['.lu · DE','/website-erstellen-luxemburg/'],['.lu · FR','/creation-site-internet-luxembourg/']])+
-group('Demos',[['All templates','/examples/'],...links.map(([k,u])=>[k,u.replace('websites','examples')])])+
-group(tr('Industries','Branchen','Secteurs','Branchen'),links)+
-group('Seek',[['Seek Browser','/seek/'],['Seek Phone','/seek-phone/'],['WinDotra','/windotra/'],['Claude Phone','/claude-phone/'],['One Dollar','/one-dollar/'],['Skins','/seek/skins.html'],['Privacy','/seek/privacy.html'],['Starter','/free-website-hosting/starter/']])+'</div>'
+sh.innerHTML='<nav aria-label="Seek"><a class="logo" href="'+origin+'/" aria-label="Seek"><svg class="mark" viewBox="-5 -5 338 90" height="22" fill="currentColor" role="img" aria-label="Seek"><g transform="scale(.36)"><path d="M0 98 234 0 143 221 118 146 36 200 122 110 141 167 147 80Z"/></g><g transform="translate(102 8)" fill-rule="evenodd"><path d="M54 11 44 19C37 10 16 8 16 18C16 29 55 21 55 44C55 68 15 71 0 50L11 43C19 55 41 55 41 45C41 34 2 42 2 19C2 -3 39 -7 54 11Z"/><path transform="translate(60)" d="M52 43H14C17 54 32 57 41 48L50 55C45 61 38 64 27 64C11 64 0 54 0 39C0 25 11 15 26 15C43 15 53 26 52 43ZM14 34H38C36 22 17 22 14 34Z"/><path transform="translate(116)" d="M52 43H14C17 54 32 57 41 48L50 55C45 61 38 64 27 64C11 64 0 54 0 39C0 25 11 15 26 15C43 15 53 26 52 43ZM14 34H38C36 22 17 22 14 34Z"/><path d="M174 1H188V35L207 16H225L202 38 226 63H208L188 42V63H174Z"/></g></svg></a><div class="quick"><a href="'+hostURL+'">Hosting</a><a class="price" href="'+origin+'/calculator/">'+price+'</a><a href="'+origin+'/examples/">'+templates+'</a><a href="'+origin+'/#ask">'+write+'</a></div><button type="button" id="all" aria-expanded="false" aria-controls="panel"><span class="more">'+more+'</span><span class="menu">Menu</span></button><div class="side"><a class="edit" href="'+origin+'/builder/">'+editor+'</a><a class="account" href="'+acct+'"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="6" r="3.7"/><path d="M3 18v-1a7 5 0 0 1 14 0v1"/></svg>'+account+'</a></div></nav><div id="panel" class="panel" hidden>'+
+group(tr('Websites','Websites','Sites web','Websäiten'),[[editor,'/builder/'],['Hosting',hostURL],[tr('Free hosting','Gratis testen','Essai gratuit','Gratis testen'),'/free-website-hosting/'],['Minecraft',hostURL+'minecraft/'],[price,'/calculator/'],['Website check','https://check.seek.lu/'],[write,'/#ask']])+
+group(templates,[[tr('All templates','Alle Vorlagen','Tous les modèles','All Virlagen'),'/examples/'],...links.map(([k,u])=>[k,u.replace('websites','examples')])])+
+group(tr('Apps and more','Apps und mehr','Applis et plus','Appen a méi'),[['Seek Browser','/seek/'],['Seek Phone','/seek-phone/'],['WinDotra','/windotra/'],['Claude Phone','/claude-phone/'],['One Dollar','/one-dollar/'],['Skins','/seek/skins.html'],['Privacy','/seek/privacy.html'],['Starter','/free-website-hosting/starter/']])+'</div>'
 sh.querySelectorAll('a[href^="https://host.seek.lu/"]').forEach(a=>{const u=new URL(a.href);u.searchParams.set('lang',l);a.href=u})
 if(productHeader&&location.hostname==='seek.lu'){
  const local=[...productHeader.querySelectorAll('a[href]:not(.brand):not(.seek)')]
@@ -115,13 +115,7 @@ if(mainHeader||hosted&&document.querySelector('header [data-lang]')){
  label.append(select)
  sh.querySelector('.account').before(label)
  if(!mainHeader)return
- const menu=sh.querySelector('.panel div')
- for(const a of mainHeader.querySelectorAll('nav a,.btn')){
-   const link=document.createElement('a')
-   link.href=a.href;link.textContent=a.textContent
-   menu.append(link)
- }
- sh.querySelector('.quick a:last-child').href='#price'
+ sh.querySelector('.quick .price').href='#price'
 }
 }
 function toggle(open){
