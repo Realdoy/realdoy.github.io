@@ -133,6 +133,7 @@ input::placeholder,textarea::placeholder{color:#6b6460}
 // The account: websites, drafts and settings. Paying and managing one website happen on host.seek.lu.
 const HOST='https://host.seek.lu',LANGS=['en','de','fr','lb'],NAMES=['English','Deutsch','Français','Lëtzebuergesch'],$=q=>document.querySelector(q)
 const W={
+title:['Your account | Seek','Ihr Konto | Seek','Votre compte | Seek','Äre Kont | Seek'],
 loading:['One moment.','Einen Moment.','Un instant.','Ee Moment.'],
 h_out:['Your account.','Ihr Konto.','Votre compte.','Äre Kont.'],l_out:['See your websites, pay, and go on with your drafts on any device.','Websites ansehen, bezahlen und Entwürfe auf jedem Gerät weiterbearbeiten.','Vos sites, vos paiements et vos brouillons, sur tous vos appareils.','Websäite kucken, bezuelen an Entwërf op all Apparat weidermaachen.'],
 signin:['Sign in','Anmelden','Se connecter','Umellen'],or:['or by email','oder per E-Mail','ou par e-mail','oder per E-Mail'],withp:['Continue with {p}','Weiter mit {p}','Continuer avec {p}','Weider mat {p}'],email:['Email','E-Mail','E-mail','E-Mail'],code:['Email me a code','Code per E-Mail schicken','Recevoir un code','Code per E-Mail schécken'],pin:['The 8 digits from the email','Die 8 Ziffern aus der E-Mail','Les 8 chiffres reçus par e-mail','Déi 8 Zifferen aus der E-Mail'],other:['Use another email','Andere E-Mail benutzen','Utiliser un autre e-mail','Aner E-Mail benotzen'],
@@ -172,7 +173,7 @@ function drafts(){
  return list
 }
 function draw(){
- document.documentElement.lang=lang
+ document.documentElement.lang=lang;document.title=t('title')
  document.querySelectorAll('[data-t]').forEach(n=>n.textContent=t(n.dataset.t))
  const inside=!!me?.email
  $('#wait').hidden=!!me||down;$('#out').hidden=!(me||down)||inside;$('#in').hidden=$('#settings').hidden=!inside
@@ -189,7 +190,7 @@ function draw(){
  $('#sites').replaceChildren(...(me.sites.length?me.sites.map(s=>{
   const card=make('article','','site '+({live:'on',waiting:'wait',new:'wait',late:'pay'}[s.state]||'')),info=make('div'),b=make('b'),link=HOST+'/my?lang='+lang+(s.pay?'&pay=1':'')+'#site-'+s.id
   b.append(make('a',s.name+'.seek.lu','',link.replace('&pay=1','')))
-  info.append(b,make('p',(s.level==='plus'?'Plus · ':'')+(s.state==='live'?t(s.plan==='paid'?'s_paid':'s_trial',{d:day(s.ends)}):t('s_'+s.state,{d:day(s.ends)}))))
+  info.append(b,make('p',({plus:'Plus · ',extra:'Extra · '}[s.level]||'')+(s.state==='live'?t(s.plan==='paid'?'s_paid':'s_trial',{d:day(s.ends)}):t('s_'+s.state,{d:day(s.ends)}))))
   card.append(info,make('a',t(s.state==='new'?'b_file':!s.pay?'b_manage':s.state==='stopped'?'b_backup':s.plan==='paid'?'b_more':'b_keep'),'btn',link));return card}):[make('p',t('none'),'empty')]))
  $('#who').textContent=me.email
  $('#cardText').textContent=me.card?t('c_has',{n:me.card}):t('c_no');$('#cardGo').textContent=t(me.card?'c_change':'c_add');$('#cardGo').href=HOST+'/?view=card&lang='+lang

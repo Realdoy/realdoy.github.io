@@ -4,7 +4,7 @@ window.seekProjects=async(path='',body)=>{
   body:body instanceof Blob?body:JSON.stringify(body)
  })
  const data=await response.json().catch(()=>({}))
- if(!response.ok)throw Error(data.error||'offline')
+ if(!response.ok)throw Object.assign(Error(data.error||'offline'),{data})
  return data
 }
 

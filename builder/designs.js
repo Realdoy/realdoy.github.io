@@ -46,7 +46,7 @@ const BASE=`
 `
 
 // Fonts that have only one weight
-const ONE=new Set(['Dela','Caprasimo','Young','Bagel','Krona','Tenor','VT','Gloock','Lilita','Flap','Neon','Sign','Caslon','Rozha','Marcellus','Bowlby','Titan','Pirata','Standard'])
+const ONE=new Set(['Dela','Caprasimo','Young','Bagel','Krona','Tenor','VT','Gloock','Lilita','Flap','Neon','Sign','Caslon','Rozha','Marcellus','Bowlby','Titan','Pirata','Standard','Instrument','Bebas'])
 const D={}
 
 /* 1. A magazine: the name is the masthead, the services are the table of contents */
@@ -406,7 +406,9 @@ function render(d,{files=(kind,name)=>'/builder/'+kind+'/'+name,edit=false}={}){
  const ghost=k=>edit?`<span class="ghost" data-go="${k}">${word('add'+k[0].toUpperCase()+k.slice(1))}</span>`:''
  const lines=()=>`<div class="lines">${phone?`<a href="tel:${phone}"${mark('phone')}>${safe(d.phone)}</a>`:ghost('phone')}${mail?`<a href="mailto:${safe(encodeURIComponent(mail).replace('%40','@'))}"${mark('email')}>${safe(mail)}</a>`:ghost('email')}${t('address','p')||ghost('address')}${t('hours','p','hours')}</div>${link&&has('cta')?`<a class="go" href="${safe(link)}"${mark('cta')}>${safe(d.cta)}</a>`:''}`
  const pics=(Array.isArray(d.gallery)?d.gallery:[]).filter(x=>IMAGE.test(x))
- const h={d:{...d,items:items.map(o=>o.x),gallery:pics},c,own,photo,asset,word,has,t,list,lines,
+ // Designs that move bring their own small texts and a script (see designs-extra.js)
+ const words=design.js?{lang:LANGS[L],...Object.fromEntries(Object.entries(design.words).map(([k,v])=>[k,v[L]]))}:null
+ const h={d:{...d,items:items.map(o=>o.x),gallery:pics},c,own,photo,asset,word,say:k=>words[k],has,t,list,lines,
   top:()=>`<a class="go top" href="#contact">${word('contact')}</a>`,
   pic:()=>photo?`<div class="pic"${edit?' data-photo':''}><img src="${photo}" alt="${safe(d.alt)}"></div>`:'',
   items:(row,cls,head='',extra='')=>list(row,x=>`<section class="${cls}" ${extra}>${head}${x}</section>`),
@@ -423,8 +425,10 @@ function render(d,{files=(kind,name)=>'/builder/'+kind+'/'+name,edit=false}={}){
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${safe(d.name)}${has('location')?' · '+safe(d.location):''}</title><meta name="description" content="${safe(d.intro)}">
 <style>html{scroll-behavior:smooth}body{margin:0;background:${c.paper}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-${faces}${css}</style></head><body>${markup}</body></html>`
- return {css,markup,html}
+${faces}${css}</style></head><body>${markup}${words?`<script>({${design.js}}).js(document.querySelector('.site'),${JSON.stringify(words)},${JSON.stringify(c)})</script>`:''}</body></html>`
+ // Starts the movement on a page that was put together from css and markup. Returns a function that stops it
+ const start=root=>words?design.js(root.querySelector('.site'),words,c):()=>{}
+ return {css,markup,html,start}
 }
 // One ZIP file with index.html in it. No remote library.
 function zip(html){

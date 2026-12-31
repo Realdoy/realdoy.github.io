@@ -37,7 +37,7 @@ function storeLocal(){
  try{localStorage.setItem(local(slot),JSON.stringify(draft));sessionStorage.removeItem(tabbed(slot));dirty=false;address();put($('#status'),'Saved on this device');return true}
  catch{put($('#status'),'The storage of this device is full. Download your website before you leave.');return false}
 }
-const trouble={signin:'Sign in first.',offline:'Your account can’t be reached right now. Your website stays saved here.',conflict:'There is a newer version of this website. Open it again from your account.',size:'This website is too big. Take fewer or smaller photos.',full:'Your account is full. Delete a draft you don’t need.',gone:'This website is no longer there. Look in your account.',slow:'That was too often. Try again later.',fields:'Check the name of your business and your contact details.','name-bad':'Use 3 to 32 letters or numbers, with single hyphens.','name-taken':'This address is taken. Try another one.',stopped:'This website was switched off. Look in your account.',card:'One last thing: confirm your card. Nothing is charged for that.'}
+const trouble={signin:'Sign in first.',offline:'Your account can’t be reached right now. Your website stays saved here.',conflict:'There is a newer version of this website. Open it again from your account.',size:'This website is too big. Take fewer or smaller photos.',full:'Your account is full. Delete a draft you don’t need.',gone:'This website is no longer there. Look in your account.',slow:'That was too often. Try again later.',fields:'Check the name of your business and your contact details.','name-bad':'Use 3 to 32 letters or numbers, with single hyphens.','name-taken':'This address is taken. Try another one.',stopped:'This website was switched off. Look in your account.',paying:'A monthly payment is running for this website. Stop it in your account first, then send the new version.',card:'One last thing: confirm your card. Nothing is charged for that.'}
 const why=e=>trouble[e.message]||trouble.offline
 // One request at a time. Whatever changed in the meantime goes with the next one.
 function storeCloud(){
@@ -118,8 +118,11 @@ const HANDS=`:host{display:block}
 [data-e]:hover,[data-photo]:hover{outline:2px dashed currentColor;outline-offset:5px}[data-photo]:hover{outline-offset:-12px;outline-width:4px;outline-color:#fff}
 [data-e][contenteditable]{outline:3px solid #2743e3!important;outline-offset:5px;min-width:1ch;text-decoration:none}`
 const CLASSIC={h1:'heading','.brand b':'name','.brand span':'location','.hero p':'intro','.offer h2':'action','.bottom p':'hours','.story h2':'aboutTitle','.story p':'story','.secondary':'cta'}
-let wait=false
+let wait=false,still=()=>{}
+// The designs in designs-extra.js move. still() ends that before the page is drawn again
+const extra=()=>draft.design.startsWith('x-')
 function paint(){
+ still();still=()=>{}
  if(!draft.design){
   const out=C.render(draft,C.templates[draft.classic]);sheet.replaceSync(out.css+HANDS);shadow.innerHTML=out.markup
   for(const [q,k] of Object.entries(CLASSIC)){const e=shadow.querySelector(q);if(e&&draft[k])e.dataset.e=k}
@@ -128,7 +131,7 @@ function paint(){
   shadow.querySelectorAll('.offer article h3').forEach((e,i)=>e.dataset.e='items.'+named[i]+'.name')
   shadow.querySelector('.hero img')?.setAttribute('data-photo','')
  }else{
-  fonts(draft.design);const out=S.render(draft,{edit:true});sheet.replaceSync(out.css+HANDS);shadow.innerHTML=out.markup
+  fonts(draft.design);const out=S.render(draft,{edit:true});sheet.replaceSync(out.css+HANDS);shadow.innerHTML=out.markup;still=out.start(shadow)
  }
  for(const e of shadow.querySelectorAll('[data-photo]'))e.title=T('Change photo')
 }
@@ -184,7 +187,7 @@ function minis(){
   }))
  }
  // In the narrow column first only the designs for the same trade
- const near=Object.values(S.groups).find(g=>g.includes(draft.design))||S.order.slice(0,6)
+ const near=extra()?S.extra:Object.values(S.groups).find(g=>g.includes(draft.design))||S.order.slice(0,6)
  for(const b of box.children)b.hidden=!all&&!!b.dataset.id&&!near.includes(b.dataset.id)
  $('#moreDesigns').hidden=all
  for(const b of box.children){b.setAttribute('aria-pressed',b.dataset.id===draft.design);b.lastChild.textContent=b.dataset.id?S.all[b.dataset.id].label[S.LANGS.indexOf(seekWords.lang)]:T('Your earlier design');if(b.firstChild.stale){b.firstChild.stale=false;b.firstChild.redraw()}}
@@ -244,7 +247,10 @@ $('#more').onchange=e=>take(e.target,f=>shrink(f,1000,.76))
 $('#noPhoto').onclick=()=>{delete draft.photo;draft.alt='';fill();changed({now:true})}
 
 /* ---- Going online ---- */
+const plan=()=>extra()?'Extra':'Plus'
 function left(){
+ put($('#price'),'48 hours free after approval. Then {plan} for {price} a month if you want to stay. No automatic renewal.',{plan:plan(),price:()=>{const n=extra()?20:15;return seekWords.lang==='en'?'€'+n:n+' €'}})
+ put($('#zipWith'),'The ZIP comes with {plan} and works with any host.',{plan:plan()})
  const D=S.all[draft.design],todo=[]
  const add=(on,text,i,k)=>{if(on)todo.push([text,i,k])}
  add(isSample(draft,'name')||!draft.name.trim(),'The name of your business',1,'name')
@@ -264,9 +270,9 @@ $('#download').onclick=async()=>{
  const say=(...a)=>{const n=$('#zipNote');n.hidden=false;put(n,...a)}
  $('#zipNote').hidden=true
  try{
-  // Only an account without Plus says plus:false. Without that field the download stays open
-  if((await account()).plus===false)return say('The ZIP comes with Plus. Put your website online here and pay for Plus in your account. Then you can download it.')
- }catch(e){return say(e.message==='signin'?'Sign in first. The ZIP comes with Plus.':why(e))}
+  // Only an account without the plan says false. Without that field the download stays open
+  if((await account())[extra()?'extra':'plus']===false)return say('The ZIP comes with {plan}. Put your website online here and pay for {plan} in your account. Then you can download it.',{plan:plan()})
+ }catch(e){return say(e.message==='signin'?'Sign in first. The ZIP comes with {plan}.':why(e),{plan:plan()})}
  try{const f=await pack();seekMini.save(f,f.name)}
  catch(e){say(why(e))}
 }
@@ -276,7 +282,8 @@ $('#reset').onclick=()=>{
  fill();changed({now:true})
 }
 const note=$('#publishNote'),send=$('#send'),link=$('#hostLink'),nameBox=$('#siteName')
-let sent=''
+let sent='',swap=false
+const day=n=>()=>new Date(n*1000).toLocaleDateString({en:'en-GB',fr:'fr-FR'}[seekWords.lang]||'de-DE')
 function state({text,values,button,href,go,fields=false,retry=false}){
  put(note,text,values);link.hidden=!href;if(href){link.href=href;put(link,button)}send.hidden=!go;if(go)put(send,button)
  $('#publishFields').hidden=!fields;$('#retry').hidden=!retry
@@ -288,7 +295,7 @@ async function account(){
 let asking=0
 async function ready(){
  if(busy)return
- left();const my=++asking,mine=draft
+ left();swap=false;const my=++asking,mine=draft
  $('#keep').hidden=!!cloud
  if(sent&&sent===cloud?.id&&!dirty)return
  if(!link.href||link.hidden)state({text:'Checking your account…'})
@@ -324,9 +331,13 @@ send.onclick=async()=>{
  lock(true);clearTimeout(timer);note.hidden=false;put(note,'Your website is being sent…');send.disabled=true
  try{
   const zip=await pack(),p=await storeCloud()
-  const r=await seekProjects('/'+p.id+'/publish?mine=1&rev='+p.rev+'&name='+encodeURIComponent(nameBox.value),zip)
+  const r=await seekProjects('/'+p.id+'/publish?mine=1&rev='+p.rev+'&name='+encodeURIComponent(nameBox.value)+(swap?'&switch=1':''),zip)
   sent=p.id;state({text:'{site} is being checked. You can see how far it is in your account.',values:{site:r.name+'.seek.lu'},button:'See my websites',href:'/account/'})
- }catch(e){put(note,why(e))}
+ }catch(e){
+  // A paid Plus website gets a design from Extra: say what happens to the paid time, and ask before anything changes
+  if(e.message==='extra'&&e.data?.extraEnds){swap=true;state({text:'This design needs Extra. {site} is paid until {ends}. With Extra the time you have paid for ends on {extraEnds}. You pay nothing now. Do you want that?',values:{site:nameBox.value+'.seek.lu',ends:day(e.data.ends),extraEnds:day(e.data.extraEnds)},go:true,button:'Yes, switch to Extra'})}
+  else put(note,why(e))
+ }
  finally{lock(false);send.disabled=false}
 }
 
@@ -361,14 +372,14 @@ function begin(id,push){
  return true
 }
 function choose(){
- run++;draft=null;cloud=null;dirty=false;asking++
+ run++;still();still=()=>{};draft=null;cloud=null;dirty=false;asking++
  document.body.classList.remove('editing');work.hidden=true;$('#choose').hidden=false
  const r=document.documentElement.style;r.setProperty('--frame','#eec9ad');r.setProperty('--on','#2b170d')
  drafts();if(projects===null)account().then(()=>{if(!draft)drafts()},()=>{projects=[]})
 }
 function start(k,d,from){
  run++;slot=k;draft=d;cloud=from;stack=[];at=-1;dirty=blocked=false;sent='';nameBox.value='';$('#mine').checked=false;link.hidden=true
- $('#choose').hidden=true;work.hidden=false;document.body.classList.add('editing');work.classList.remove('view');looking();$('#minis').replaceChildren()
+ $('#choose').hidden=true;work.hidden=false;document.body.classList.add('editing');work.classList.remove('view');looking();for(const m of $('#minis').querySelectorAll('.mini'))m.stop?.();$('#minis').replaceChildren()
  step=-1;all=false;fill();paint();open(0);stage.scrollTop=0;left();remember()
 }
 $('#back').onclick=async()=>{
