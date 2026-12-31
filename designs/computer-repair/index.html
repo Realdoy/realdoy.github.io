@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nei Start, computer repair | Example design by Seek</title>
+<meta name="claude:search" content="Example website for a computer repair shop that looks and works like an old computer, with windows you can move.">
+<meta name="description" content="Example website for a computer repair shop that looks and works like an old computer, with windows you can move.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="../example.css">
+<style>
+@font-face{font-family:Pix;src:url(../fonts/pixelify.woff2);font-weight:400 700;font-display:swap}
+@font-face{font-family:Vt;src:url(../fonts/vt323.woff2);font-display:swap}
+:root{--g:#C9C5BC;--hi:#fff;--lo:#6d6a63}
+body{background:#1F7F7A;color:#000;font:400 23px/1.15 Vt,monospace;font-variant-ligatures:none}
+:focus-visible{outline:2px dotted #000;outline-offset:-6px}
+.desk{position:relative;height:max(660px,calc(100svh - 46px));overflow:hidden;background:#1F7F7A;background-image:radial-gradient(#1a6f6b 1px,transparent 1.2px);background-size:4px 4px}
+.icons{position:absolute;left:18px;top:18px;display:grid;gap:12px}
+.icons button{width:112px;border:0;background:none;color:#fff;display:grid;justify-items:center;gap:4px;font:400 21px/1 Vt,monospace;padding:6px 2px}.icons button:hover span,.icons button:focus-visible span{background:#14207A}
+.icons span{padding:2px 5px}.icons svg{width:54px;height:54px;shape-rendering:crispEdges}
+.win{position:absolute;background:var(--g);border:2px solid;border-color:var(--hi) #000 #000 var(--hi);box-shadow:inset -2px -2px 0 var(--lo);padding:4px;width:min(460px,calc(100vw - 24px))}
+.win[hidden]{display:none}
+.bar{display:flex;align-items:center;justify-content:space-between;background:#8a877f;color:#e6e3db;font:600 20px/1 Pix,monospace;padding-left:9px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.win.top .bar{background:#14207A;color:#fff}
+.bar button{width:44px;height:38px;font:700 20px/1 Pix,monospace;padding:0}
+.b,.bar button,.task button{background:var(--g);color:#000;border:2px solid;border-color:var(--hi) #000 #000 var(--hi);box-shadow:inset -2px -2px 0 var(--lo)}
+.b:active,.bar button:active,.b[aria-pressed=true]{border-color:#000 var(--hi) var(--hi) #000;box-shadow:none}
+.b{min-height:46px;padding:4px 18px;font:400 23px/1.05 Vt,monospace}
+.in{padding:18px 16px 16px;display:grid;gap:16px}
+h1{font:700 clamp(40px,4.4vw,62px)/.95 Pix,monospace;letter-spacing:-.02em}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.pick{display:grid;gap:8px}.pick .b{text-align:left}
+.well{background:#fff;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);padding:12px}
+.well li{display:flex;justify-content:space-between;gap:16px;padding:4px 0}
+.prog{height:30px;background:#fff;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);padding:3px}.prog i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,#14207A 0 14px,transparent 14px 18px)}
+.pop{width:min(340px,calc(100vw - 30px))}
+.task{position:absolute;z-index:900;left:0;right:0;bottom:0;height:52px;background:var(--g);border-top:2px solid var(--hi);display:flex;align-items:center;gap:8px;padding:0 6px}
+.task button{min-height:42px;padding:0 14px;font:700 21px/1 Pix,monospace}.task output{margin-left:auto;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);padding:6px 12px}
+@media(max-width:760px){.icons{grid-auto-flow:column;left:4px;right:4px;top:8px;gap:0;justify-content:space-between}.icons button{width:auto;flex:1;font-size:19px}.icons svg{width:42px;height:42px}body{font-size:21px}.desk{height:max(760px,calc(100svh - 80px))}}
+</style>
+</head>
+<body>
+<main class="desk" id="desk">
+<div class="icons" id="icons"></div>
+<section class="win" id="hello" data-x=".17" data-y=".08" style="width:min(560px,calc(100vw - 24px))"><div class="bar"><span>Nei Start</span><button type="button" data-l="x">×</button></div><div class="in"><h1 data-t="h"></h1><p data-t="p"></p><div class="row"><button class="b" type="button" data-open="ask" data-t="go"></button><button class="b" type="button" id="no" data-t="no"></button></div></div></section>
+<section class="win" id="ask" data-x=".56" data-y=".3"><div class="bar"><span data-t="i1"></span><button type="button" data-l="x">×</button></div><div class="in"><div class="pick" id="pick"></div><div id="ans" hidden><div class="prog"><i id="pg"></i></div><p id="at" role="status" style="margin-top:12px;min-height:3.5em"></p></div></div></section>
+<section class="win" id="price" data-x=".22" data-y=".5" hidden><div class="bar"><span data-t="i2"></span><button type="button" data-l="x">×</button></div><div class="in"><ul class="well" id="pl"></ul><p data-t="pn"></p></div></section>
+<section class="win" id="where" data-x=".5" data-y=".14" hidden><div class="bar"><span data-t="i3"></span><button type="button" data-l="x">×</button></div><div class="in"><p data-t="w1"></p><p data-t="w2"></p></div></section>
+<div id="pops"></div>
+<div class="task"><button type="button" data-open="hello">Start</button><button type="button" id="clean" hidden data-t="cl"></button><output id="clock"></output></div>
+</main>
+<script>
+const T={
+x:['Close','Schließen','Fermer','Zoumaachen'],
+h:['Have you tried turning it off and on?','Haben Sie es mal aus- und eingeschaltet?','Vous avez essayé de l’éteindre et de le rallumer ?','Hutt Dir en schonn aus- an nees ugemaach?'],
+p:['If that didn’t help, bring it to us. We repair computers, phones and printers in Differdange. Even the printers.','Wenn das nicht geholfen hat, bringen Sie ihn zu uns. Wir reparieren Computer, Handys und Drucker in Differdingen. Sogar die Drucker.','Si ça n’a rien changé, apportez-le-nous. Nous réparons ordinateurs, téléphones et imprimantes à Differdange. Même les imprimantes.','Wann dat näischt bruecht huet, bréngt en eis. Mir reparéiere Computeren, Handyen an Drécker zu Déifferdeng. Souguer d’Drécker.'],
+go:['What’s broken?','Was ist kaputt?','Qu’est-ce qui est cassé ?','Wat ass futti?'],no:['Do not click','Nicht klicken','Ne pas cliquer','Net klicken'],
+i1:['What’s broken?','Was ist kaputt?','C’est cassé ?','Wat ass futti?'],i2:['Prices','Preise','Tarifs','Präisser'],i3:['Where we are','Wo wir sind','Où nous trouver','Wou mir sinn'],
+q1:['It is slow','Er ist langsam','Il est lent','En ass lues'],q2:['The screen is cracked','Der Bildschirm ist gesprungen','L’écran est fissuré','De Schierm ass gesprongen'],q3:['My photos are gone','Meine Fotos sind weg','Mes photos ont disparu','Meng Fotoe si fort'],q4:['Coffee','Kaffee','Du café','Kaffi'],
+a1:['Usually a new disk and a good clean. One day, from €60.','Meist eine neue Festplatte und einmal gründlich putzen. Ein Tag, ab 60 €.','Souvent un nouveau disque et un bon nettoyage. Un jour, dès 60 €.','Meeschtens eng nei Placke an eemol gutt botzen. Een Dag, ab 60 €.'],
+a2:['We have most screens here. Come in the morning, collect it in the evening.','Die meisten Bildschirme haben wir da. Morgens bringen, abends abholen.','Nous avons la plupart des écrans en stock. Déposez le matin, reprenez le soir.','Déi meescht Schiermer hu mir do. Moies bréngen, owes sichen.'],
+a3:['Switch it off now and leave it off. Then call us. Often we find them.','Jetzt ausschalten und auslassen. Dann anrufen. Oft finden wir sie.','Éteignez-le maintenant et n’y touchez plus. Puis appelez-nous. Souvent, nous les retrouvons.','Maacht en elo aus a loosst en aus. Da rufft un. Dacks fanne mir se erëm.'],
+a4:['Turn it upside down. Don’t use rice. Drive to us. With milk is worse.','Auf den Kopf stellen. Keinen Reis. Zu uns fahren. Mit Milch ist schlimmer.','Retournez-le. Pas de riz. Venez vite. Avec du lait, c’est pire.','Dréit en op de Kapp. Kee Räis. Kommt bei eis. Mat Mëllech ass et méi schlëmm.'],
+s:['Looking…','Wird gesucht …','Recherche…','Gëtt gesicht …'],
+l1:['Having a look','Nachschauen','Diagnostic','Nokucken'],l2:['Cleaning and speeding up','Putzen und schneller machen','Nettoyage et accélération','Botzen a méi séier maachen'],l3:['New phone screen','Neues Handydisplay','Écran de téléphone','Neien Handyschierm'],l4:['Printer','Drucker','Imprimante','Drécker'],lf:['free','gratis','gratuit','gratis'],lx:['courage','Mut','courage','Courage'],
+pn:['If we can’t fix it, you pay nothing.','Können wir es nicht reparieren, zahlen Sie nichts.','Si nous ne pouvons pas le réparer, vous ne payez rien.','Wa mir et net gefléckt kréien, bezuelt Dir näischt.'],
+w1:['Differdange, next to the station. Look for the window with the old monitors.','Differdingen, neben dem Bahnhof. Das Schaufenster mit den alten Monitoren.','Differdange, à côté de la gare. La vitrine avec les vieux écrans.','Déifferdeng, nieft der Gare. D’Vitrinn mat den ale Schiermer.'],w2:['Monday to Friday 9:00 to 18:00, Saturday until 13:00.','Montag bis Freitag 9:00 bis 18:00 Uhr, Samstag bis 13:00 Uhr.','Du lundi au vendredi de 9h00 à 18h00, le samedi jusqu’à 13h00.','Méindes bis freides 9:00 bis 18:00 Auer, samschdes bis 13:00 Auer.'],
+cl:['Remove virus','Virus entfernen','Enlever le virus','Virus ewechmaachen'],
+v:['You clicked. Everybody clicks.','Sie haben geklickt. Alle klicken.','Vous avez cliqué. Tout le monde clique.','Dir hutt geklickt. Jiddereen klickt.'],v2:['Your computer has a cold.','Ihr Computer hat Schnupfen.','Votre ordinateur est enrhumé.','Äre Computer huet de Schnapp.'],v3:['There is nothing to win here.','Hier gibt es nichts zu gewinnen.','Il n’y a rien à gagner ici.','Hei gëtt et näischt ze gewannen.'],vt:['Oh no','Oh nein','Oh non','O nee']}
+</script>
+<script src="../example.js"></script>
+<script>{
+const $=i=>document.getElementById(i),desk=$('desk');let z=10,asked=0,timer
+// icons on a 18 x 18 pixel grid: colour, x, y, width, height
+const I=[[['#000',1,2,16,12],['#C9C5BC',2,3,14,10],['#14207A',3,4,12,8],['#fff',5,6,2,2],['#fff',11,6,2,2],['#fff',6,10,6,1],['#000',6,14,6,1],['#C9C5BC',4,15,10,2]],[['#000',2,3,14,12],['#F4D35E',3,4,12,10],['#000',5,6,8,1],['#000',5,8,8,1],['#000',5,10,5,1]],[['#000',4,1,10,10],['#E4572E',5,2,8,8],['#fff',7,4,4,4],['#000',6,11,6,2],['#E4572E',7,11,4,1],['#000',8,13,2,4]]]
+const top=w=>{document.querySelectorAll('.win').forEach(e=>e.classList.remove('top'));w.classList.add('top');w.style.zIndex=++z}
+const put=(w,x,y)=>{const W=desk.clientWidth,H=desk.clientHeight-52;w.style.left=Math.max(4-w.offsetWidth*.5,Math.min(W-w.offsetWidth*.5,x))+'px';w.style.top=Math.max(0,Math.min(H-44,y))+'px'}
+function place(){const small=desk.clientWidth<=760;let y=100;for(const w of desk.querySelectorAll('.win[data-x]')){if(small){put(w,12,y);if(w.id==='hello')y+=w.offsetHeight-6;else y=130}else put(w,Math.min(+w.dataset.x*desk.clientWidth,desk.clientWidth-w.offsetWidth-14),Math.min(+w.dataset.y*desk.clientHeight,Math.max(8,desk.clientHeight-62-w.offsetHeight)))}}
+const open=id=>{const w=$(id);w.hidden=false;top(w);place()}
+let drag
+desk.addEventListener('pointerdown',e=>{const w=e.target.closest('.win');if(!w)return;top(w);const b=e.target.closest('.bar');if(b&&!e.target.closest('button')){drag=[w,e.clientX-w.offsetLeft,e.clientY-w.offsetTop];b.setPointerCapture(e.pointerId)}})
+desk.addEventListener('pointermove',e=>{if(drag)put(drag[0],e.clientX-drag[1],e.clientY-drag[2])})
+for(const n of ['pointerup','pointercancel'])desk.addEventListener(n,()=>drag=null)
+desk.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return
+ if(b.dataset.open)open(b.dataset.open)
+ else if(b.closest('.bar')){const w=b.closest('.win');if(w.classList.contains('pop')){w.remove();$('clean').hidden=!$('pops').children.length}else w.hidden=true}
+ else if(b.dataset.q)answer(+b.dataset.q)
+ else if(b.id==='no'){let i=0;const more=()=>{if(i++>11)return;pop(i);setTimeout(more,110)};more()}
+ else if(b.id==='clean'){$('pops').innerHTML='';b.hidden=true}})
+function pop(i){$('pops').insertAdjacentHTML('beforeend','<section class="win pop"><div class="bar"><span>'+t('vt')+'</span><button type="button" aria-label="'+t('x')+'">×</button></div><div class="in"><p>'+t(['v','v2','v3'][i%3])+'</p></div></section>');const w=$('pops').lastElementChild;top(w);put(w,20+(i*61)%Math.max(60,desk.clientWidth-340),20+(i*47)%Math.max(60,desk.clientHeight-260));$('clean').hidden=false}
+function answer(q){asked=q;$('ans').hidden=false;const p=$('pg');clearInterval(timer);let n=0;$('at').textContent=t('s');p.style.width='0';marks();place();if(desk.clientWidth<=760)put($('ask'),12,84);timer=setInterval(()=>{n+=9+Math.random()*14;p.style.width=Math.min(100,n)+'%';if(n>=100){clearInterval(timer);$('at').textContent=t('a'+q)}},110)}
+const marks=()=>document.querySelectorAll('[data-q]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.q===asked))
+const tell=()=>$('clock').textContent=new Date().toLocaleTimeString('de',{hour:'2-digit',minute:'2-digit'})
+setInterval(tell,5000);tell()
+addEventListener('lang',()=>{
+ $('icons').innerHTML=['ask','price','where'].map((w,i)=>'<button type="button" data-open="'+w+'"><svg viewBox="0 0 18 18" aria-hidden="true">'+I[i].map(([c,x,y,a,b])=>'<rect fill="'+c+'" x="'+x+'" y="'+y+'" width="'+a+'" height="'+b+'"/>').join('')+'</svg><span>'+t('i'+(i+1))+'</span></button>').join('')
+ $('pick').innerHTML=[1,2,3,4].map(i=>'<button class="b" type="button" data-q="'+i+'">'+t('q'+i)+'</button>').join('');marks()
+ $('pl').innerHTML=[['l1',t('lf')],['l2','€60'],['l3','€95'],['l4',t('lx')]].map(([a,b])=>'<li><span>'+t(a)+'</span><span>'+b+'</span></li>').join('')
+ if(asked){clearInterval(timer);$('pg').style.width='100%';$('at').textContent=t('a'+asked)}
+ $('pops').innerHTML='';$('clean').hidden=true;place()})
+showLang();top($('hello'));document.fonts?.ready.then(place);let ow=innerWidth;addEventListener('resize',()=>{if(ow!==innerWidth){ow=innerWidth;place()}})
+}</script>
+</body></html>

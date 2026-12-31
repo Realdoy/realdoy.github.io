@@ -1,0 +1,51 @@
+/* Follows the seek.lu homepage: Inter, rounded panels in a coloured frame, and the frame takes the colour of the panel you are looking at (page.js). Each panel's own colours come from its design. */
+@font-face{font-family:Inter;src:url(fonts/inter.woff2);font-weight:400 700;font-display:swap}
+*{box-sizing:border-box;min-width:0}
+html{--frame:#eec9ad;--on:#2b170d;background:var(--frame);transition:background-color .45s;scroll-behavior:smooth;scroll-padding-top:70px;-webkit-text-size-adjust:100%}
+body{margin:0;color:#22120a;font:400 17px/1.5 Inter,"Segoe UI",system-ui,sans-serif;letter-spacing:-.006em;-webkit-font-smoothing:antialiased}
+main{padding:0 8px 8px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+h1,h2,p,ul{margin:0;padding:0;list-style:none}img{display:block}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+main>*{--pad:clamp(28px,5vw,64px);padding:var(--pad);border-radius:12px;overflow:hidden;overflow:clip}
+h1,h2{font-weight:600;letter-spacing:-.05em;line-height:.98;text-wrap:balance}
+.intro{background:#f1d9c3;display:grid;gap:clamp(18px,2vw,30px)}
+.lg{display:flex;gap:4px;margin:-14px 0 0 -10px}
+.lg button{font:inherit;color:inherit;background:none;border:0;border-radius:9px;min-width:44px;min-height:44px;cursor:pointer}
+.lg button:hover{background:#ffffff59}.lg button[aria-pressed=true]{font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+h1{font-size:clamp(46px,8.6vw,140px);max-width:9.5em}
+.intro p{font-size:clamp(19px,1.7vw,27px);line-height:1.4;letter-spacing:-.015em;max-width:30em}
+/* twelve first screens side by side, each opens up when you point at it */
+.strip{display:flex;gap:4px;height:clamp(300px,46svh,520px);margin-top:clamp(8px,1.5vw,24px);border-radius:12px;overflow:hidden}
+.strip li{flex:1;transition:flex-grow .6s cubic-bezier(.16,1,.3,1)}
+.strip li:first-child{flex-grow:3.4}
+.strip:has(li:hover) li,.strip:has(:focus-visible) li{flex-grow:1}
+.strip li:hover,.strip li:has(:focus-visible){flex-grow:7!important}
+.strip a{position:relative;display:block;height:100%;overflow:hidden;outline-offset:-6px}
+.strip img{width:100%;height:100%;object-fit:cover;object-position:var(--p) 50%}
+.strip span{position:absolute;left:10px;bottom:10px;background:#fff;color:#111;font-weight:600;border-radius:8px;font-size:15px;line-height:1.2;padding:7px 10px;white-space:nowrap;opacity:0;transition:opacity .2s}
+.strip a:hover span,.strip a:focus-visible span{opacity:1}
+.band{position:relative;background:var(--bg);color:var(--fg);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:30px clamp(30px,5vw,84px);align-items:center;min-height:min(calc(100svh - 80px),860px)}
+.flip .say{order:2}.flip{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}
+h2{font-size:clamp(42px,5.8vw,96px)}
+.d{font-size:clamp(19px,1.6vw,25px);line-height:1.4;letter-spacing:-.015em;margin-top:22px;max-width:22em;text-wrap:pretty}
+.n{margin-top:14px;font-size:15px;max-width:44ch}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border-radius:12px;background:var(--fg);color:var(--bg);font-weight:600;text-decoration:none}
+.btn:hover{text-decoration:underline;text-underline-offset:4px}.say .btn{margin-top:28px}
+.shots{position:relative;display:block;padding-right:9%;margin-right:calc(-1*clamp(0px,1vw,16px))}
+.shots img{height:auto;border-radius:12px;box-shadow:0 14px 40px #0000003d}
+.pc{width:100%}
+.ph{position:absolute;right:0;bottom:-7%;width:21%;border-radius:14px;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.shots:hover .ph{transform:translateY(-14px)}
+.end{--bg:#2743e3;--fg:#fff;background:var(--bg);color:var(--fg);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:30px 6vw;align-items:end;min-height:min(70svh,640px)}
+.end h2{align-self:start}.end p{font-size:18px;line-height:1.45;max-width:36ch}
+.act{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-top:26px}.act .btn{background:#111;color:#fff}.act .btn:hover{background:#0a1240}
+.act a:not(.btn){padding:10px 0;color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+.seek-lang .lg{display:none}
+.lux{display:inline-flex;align-items:center;gap:10px;font-weight:500}.lux:before{content:"";flex:none;width:15px;height:21px;background:currentColor;-webkit-mask:var(--land) 50%/contain no-repeat;mask:var(--land) 50%/contain no-repeat;--land:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16.8 24'%3E%3Cpath d='M8.5 1.8L8.4 2.3L8.3 2.7L8.1 3.6L8.1 4.1L8.3 4.3L8.5 5.2L8.5 5.6L8.6 5.9L9 6.4L9.3 7.3L9.4 7.6L9.7 7.2L10 7.7L10.7 9.4L11 9.8L11.8 10.1L12.1 10.3L12.4 11L12.9 10.9L13.5 11.2L14.1 11.8L14.4 12L14.8 12.1L15.8 12.1L16.4 12.3L16.6 12.7L16.4 13.5L16.3 14.2L16.4 14.7L16.6 15.2L16.4 15.5L14.8 16.5L14.5 17L14.6 17.9L14.5 18.4L13.8 19.1L13.5 19.6L13.5 19.9L13.5 21L13.4 21.3L13.2 22.3L13.3 23.3L13.3 23.6L12.9 23.5L12.3 23.2L11.3 22.5L10.7 22.2L10.1 22.1L8.9 22.3L9.1 22.6L8.4 22.6L8.1 22.9L7.7 23.7L7.4 23.8L5.6 23.9L5.2 24L4.9 23.1L4.5 22.7L3.2 22.3L2.7 22.1L2.3 21.7L1.6 20.8L2.1 20.6L2.6 20.1L2.8 19.6L2.4 19.4L2.7 19.2L2.8 18.9L3.1 18.1L3.3 17.9L3.5 17.7L3.6 17.4L3.5 16.9L2.9 16.8L2.7 16.6L2.1 14.9L1.9 14.3L1.4 13.2L1.2 12.9L0.9 12.8L0.3 12.3L0.2 11.8L0.1 11.4L0.5 11L0.2 10.8L0.9 10.4L0.7 10.1L0.2 9.7L0.1 9.3L0.8 8L1.2 7.2L1.7 7.1L2.1 6.5L1.8 6.1L1.8 5.6L2.4 5.3L2.6 5.1L2.6 4.5L2.6 4.2L3 3.7L3.3 2.8L3.3 2.5L3.7 2.2L4.5 1.9L4.8 1.5L4.9 1.1L5 0.6L5.2 0.3L5.6 0.3L6 0L6.3 0.7L7.3 0.8L8.1 0.8L8.1 1.1L8.1 1.4L8.2 1.7L8.5 1.8z'/%3E%3C/svg%3E")}.end .lux{grid-column:1/-1;font-size:15px}
+@media(max-width:820px){
+.band,.flip,.end{grid-template-columns:minmax(0,1fr)}.flip .say{order:0}.band{min-height:0;padding-bottom:74px}.end h2{font-size:clamp(42px,12vw,80px)}
+.strip{height:300px}.strip li:first-child{flex-grow:2.6}
+}
+@media(hover:none){.strip li:hover{flex-grow:1!important}.strip li:first-child:hover{flex-grow:2.6!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
