@@ -270,7 +270,7 @@ header.subnav .btn{min-height:38px;font-size:14px}
 </style>
 <link rel="stylesheet" href="/duration.css?v=2"><link rel="stylesheet" href="/wish-address.css"><script defer src="/wish-address.js"></script><script src="/duration.js?v=2"></script><script defer src="/seek-nav.js?v=7"></script><style>body[data-view=home]:has(seek-nav)>header{display:none}html{scroll-padding-top:78px}</style><style>
 @font-face{font-family:Bebas;src:url(/designs/seek-village/bebas.woff2) format("woff2");font-display:swap}
-.wish{display:grid;gap:22px;justify-items:start}wish-address{width:100%;max-width:820px;--wish-ink:#2b1705;--wish-line:#2b170540;--wish-button:#111;--wish-round:13px;--wish-free:#2b1705;--wish-unsure:#54300a}
+wish-address[hidden]{display:none!important}.wish{display:grid;gap:22px;justify-items:start}wish-address{width:100%;max-width:820px;--wish-ink:#2b1705;--wish-line:#2b170540;--wish-button:#111;--wish-round:13px;--wish-free:#2b1705;--wish-unsure:#54300a}
 wish-address input{border-color:#fff!important}
 .two-parts i{font-style:normal}
 #browser .in,#work .in{gap:clamp(26px,4cqw,56px);align-content:start}#browser{min-height:0}#browser h2{font-size:clamp(42px,7.6cqw,104px)}#browser .list span{color:#5b3331}
@@ -312,7 +312,7 @@ wish-address input{border-color:#fff!important}
 <li><div class="row"><b>Hosting</b><span>Included. I keep your site online</span></div></li>
 <li><div class="row"><b>Changes</b><span>Small ones included, up to 30 minutes a month</span></div></li>
 </ul>
-<div class="wish"><wish-address></wish-address><a class="btn" href="#ask">Get this website</a></div>
+<div class="wish"><wish-address hidden></wish-address><a class="btn" href="#ask">Get this website</a></div>
 </div></section>
 
 <section id="work" data-at="ask"><div class="in">
@@ -457,6 +457,8 @@ const eye = new IntersectionObserver(es => es.forEach(e => {
 $$("main section").forEach(s => eye.observe(s));
 
 const form = $("#form");
+// The address check shows once its lookup service answers, so nobody sees a broken box.
+fetch("/api/address?name=").then(r => { if (/json/.test(r.headers.get("content-type") || "")) $("wish-address").hidden = false; }).catch(() => {});
 later.push(() => { $(".pcaddr").textContent = "your-business.lu"; $("#pcname").textContent = T("Your business"); });
 for (const a of document.querySelectorAll("[data-host]")) a.onclick = () => { a.href = "https://host.seek.lu/" + (a.dataset.host ? "minecraft/" : "") + "?lang=" + lang; };
 $("#tryhelp").onclick = () => { if (!form.what.value) form.what.value = T("I have a website and want to try your hosting for 48 hours. Its address is: "); chat(); };
