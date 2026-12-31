@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dräi Leeën, roofers | Example design by Seek</title>
+<meta name="claude:search" content="Example website for a roofer. The page is a slate roof with holes that you repair, and then it rains.">
+<meta name="description" content="Example website for a roofer. The page is a slate roof with holes that you repair, and then it rains.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="../example.css">
+<style>
+@font-face{font-family:Big;src:url(../fonts/bigshoulders.woff2);font-weight:700 900;font-display:swap}
+@font-face{font-family:Bar;src:url(../fonts/barlow.woff2);font-display:swap}
+:root{--l:#FFC21F;--d:#262A35}
+body{background:var(--d);color:#fff;font:500 18px/1.5 Bar,Arial,sans-serif}
+:focus-visible{outline:4px solid #fff;outline-offset:3px}
+.roof{position:relative;height:max(660px,calc(100svh - 46px));overflow:hidden;background:var(--l)}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:pointer}
+.txt{position:absolute;inset:0;padding:20px clamp(18px,3vw,44px) 34px;display:flex;flex-direction:column;pointer-events:none}
+.txt a,.txt button{pointer-events:auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:20px}.top b{font:900 34px/1 Big,Impact,sans-serif}.top a{color:#fff;padding:10px 0;text-underline-offset:5px}
+h1,h2{font-family:Big,Impact,sans-serif;font-weight:900;text-transform:uppercase;line-height:.84;letter-spacing:-.01em}
+h1{font-size:clamp(82px,min(16.6vw,34svh),262px);text-wrap:balance;margin-top:auto}
+.sub{display:flex;flex-wrap:wrap;gap:16px 36px;align-items:center;margin-top:22px;font-size:21px;line-height:1.4}.sub p{max-width:27em}
+.sub button{background:var(--l);color:#1b1e26;border:0;min-height:56px;padding:0 26px;font:900 27px/1 Big,Impact,sans-serif}.sub button:hover{background:#fff}
+.job{background:var(--l);color:#1b1e26;padding:clamp(50px,7vw,110px) clamp(18px,3vw,44px)}
+.job li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 30px;padding:14px 0 10px;border-bottom:4px solid #1b1e26}
+.job h2{font-size:clamp(50px,8.6vw,136px)}.job li span{font-size:20px;max-width:23em}
+.how{padding:clamp(56px,8vw,120px) clamp(18px,3vw,44px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px 6vw}
+.how h2{font-size:clamp(48px,6vw,96px)}.how p{font-size:clamp(20px,1.9vw,25px);line-height:1.45;max-width:29em}.how p+p{margin-top:20px}
+@media(max-width:760px){.how{grid-template-columns:minmax(0,1fr)}.sub{font-size:18px}h1{font-size:clamp(72px,24vw,120px)}.job li{padding:18px 0 14px}}
+</style>
+</head>
+<body>
+<main>
+<section class="roof" id="roof"><canvas id="c" aria-hidden="true"></canvas>
+<div class="txt"><div class="top"><b>Dräi Leeën</b><a href="#call" data-t="call"></a></div><h1 data-t="h"></h1><div class="sub"><p id="p" aria-live="polite"></p><button id="b" type="button"></button></div></div></section>
+<section class="job"><ul id="jobs"></ul></section>
+<section class="how" id="call"><h2 data-t="q"></h2><div><p data-t="q1"></p><p data-t="q2"></p></div></section>
+</main>
+<script>
+const T={
+call:['Ask for a visit','Besuch anfragen','Demander une visite','Visitt ufroen'],
+h:['Nothing gets in.','Hier kommt nichts rein.','Rien ne passe.','Do kënnt näischt eran.'],
+p0:['There are {n} slates missing. Tap the holes to close them.','Es fehlen {n} Schieferplatten. Tippen Sie auf die Löcher.','Il manque {n} ardoises. Touchez les trous pour les fermer.','Et feelen {n} Leeën. Tippt op d’Lächer fir se zouzemaachen.'],
+p1:['One slate missing. Tap the last hole.','Eine Platte fehlt noch. Tippen Sie auf das letzte Loch.','Encore une ardoise. Touchez le dernier trou.','Nach eng Lee feelt. Tippt op dat lescht Lach.'],
+p2:['Closed. Now it can rain as much as it likes.','Dicht. Jetzt darf es regnen, so viel es will.','C’est fermé. Il peut pleuvoir tant qu’il veut.','Zou. Elo däerf et reenen, sou vill et wëllt.'],
+b0:['Close them all','Alle schließen','Tout fermer','All zoumaachen'],b1:['Storm again','Nochmal Sturm','Encore une tempête','Nach e Stuerm'],
+j1:['New roofs','Neue Dächer','Toits neufs','Nei Diech'],j2:['Repairs','Reparaturen','Réparations','Reparaturen'],j3:['Gutters','Dachrinnen','Gouttières','Kallen'],j4:['Skylights','Dachfenster','Fenêtres de toit','Daachfënsteren'],
+k1:['Slate, tile or zinc, with the insulation underneath.','Schiefer, Ziegel oder Zink, mit der Dämmung darunter.','Ardoise, tuile ou zinc, avec l’isolation en dessous.','Lee, Zill oder Zink, mat der Isolatioun drënner.'],
+k2:['One slate or half a roof. We match the old colour.','Eine Platte oder das halbe Dach, passend zur alten Farbe.','Une ardoise ou la moitié du toit, dans la même teinte.','Eng Lee oder en hallwen Daach, passend zur aler Faarf.'],
+k3:['Cleaned in autumn, replaced when they are worn out.','Im Herbst gereinigt, ersetzt, wenn sie durch sind.','Nettoyées en automne, remplacées quand elles sont usées.','Am Hierscht gebotzt, ersat wa se duerch sinn.'],
+k4:['Cut in, sealed and finished inside, in one go.','Eingebaut, abgedichtet und innen fertig, in einem Zug.','Posées, étanches et finies à l’intérieur, en une fois.','Agebaut, ofgedicht a banne fäerdeg, an engem Zuch.'],
+q:['We go up first, then we talk price','Erst schauen wir oben nach, dann reden wir über den Preis','On monte d’abord, on parle prix ensuite','Fir d’éischt gi mir erop, da schwätze mir iwwer de Präis'],
+q1:['We climb up, take photos and show you what is broken. Then you get one price on paper.','Wir steigen hinauf, machen Fotos und zeigen Ihnen, was kaputt ist. Dann bekommen Sie einen Preis auf Papier.','Nous montons, prenons des photos et vous montrons ce qui est cassé. Ensuite, vous recevez un prix par écrit.','Mir klammen erop, maache Fotoen a weisen Iech, wat futti ass. Da kritt Dir ee Präis op Pabeier.'],
+q2:['Based in Wiltz, working all over the north. Monday to Friday, 7:00 to 16:30.','Aus Wiltz, unterwegs im ganzen Norden. Montag bis Freitag, 7:00 bis 16:30 Uhr.','Basés à Wiltz, actifs dans tout le nord. Du lundi au vendredi, de 7h00 à 16h30.','Vu Wolz, ënnerwee am ganzen Norden. Méindes bis freides, 7:00 bis 16:30 Auer.']}
+</script>
+<script src="../example.js"></script>
+<script>{
+const c=document.getElementById('c'),x=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches
+let W,H,s,cols,rows,holes=new Map(),rain=0,drops=[],img,run=false
+const rnd=(a,b)=>{const v=Math.sin(a*127.1+b*311.7)*43758.5453;return v-Math.floor(v)}
+function size(){
+ const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)
+ s=Math.max(74,Math.min(118,W/12));cols=Math.ceil(W/s)+2;rows=Math.ceil(H/(s*.62))+2
+}
+const at=(i,j)=>[(i-1)*s+(j%2?s/2:0)+(rnd(i,j)-.5)*3,(j-1)*s*.62+(rnd(j,i)-.5)*4]
+function slate(i,j,dy=0,q=0,hole=false){
+ const [px,py]=at(i,j),k=rnd(i+9,j+3),w=s-2,h=s*1.18
+ x.save();x.translate(px+w/2,py+dy);x.rotate(q+(rnd(i,j+50)-.5)*.018)
+ x.beginPath();x.moveTo(-w/2,0);x.lineTo(w/2,0);x.lineTo(w/2,h*.62);x.lineTo(w/2-w*.25+(k-.5)*4,h*.97);x.lineTo(-w/2+w*.25,h*(.97+k*.03));x.lineTo(-w/2,h*.62);x.closePath()
+ if(hole){x.fillStyle='#FFC21F';x.fill();x.clip();x.fillStyle='#E79A00';for(let n=-2;n<3;n++)x.fillRect(n*s*.3,0,s*.1,h);x.restore();return}
+ x.save();x.lineWidth=7;x.strokeStyle='#14161f';x.stroke();x.restore()
+ x.shadowColor='#0a0c14b0';x.shadowBlur=7;x.shadowOffsetY=4*(c.width/W)
+ x.fillStyle='hsl('+(222+k*34)+' '+(10+k*9)+'% '+(19+rnd(j,i+7)*13)+'%)';x.fill();x.shadowColor='transparent'
+ x.clip();x.lineWidth=1
+ for(let n=0;n<4;n++){const yy=h*(.35+.17*n+rnd(i*n,j)*.1);x.strokeStyle=n%2?'#ffffff10':'#00000026';x.beginPath();x.moveTo(-w/2,yy);x.lineTo(-w*.1,yy+(rnd(n,i)-.5)*9);x.lineTo(w/2,yy+(rnd(n,j)-.5)*10);x.stroke()}
+ x.restore()
+}
+function paint(){
+ x.clearRect(0,0,W,H)
+ x.fillStyle='#14161f';x.fillRect(0,0,W,H)
+ // a missing slate shows the lit attic behind the roof
+ for(let j=rows;j>=0;j--)for(let i=0;i<cols;i++){const k=i+','+j,v=holes.get(k);if(v!==undefined)slate(i,j,0,0,true);if(v===undefined)slate(i,j);else if(v>0)slate(i,j,-(v**2)*120,v*.5)}
+ x.strokeStyle='#cfd8ea';x.lineWidth=1.4;x.globalAlpha=.55*Math.min(1,rain);x.beginPath();for(const d of drops){x.moveTo(d.x,d.y);x.lineTo(d.x-3,d.y+d.l)}x.stroke()
+ x.globalAlpha=1
+}
+function tick(){
+ let busy=false
+ for(const [k,v] of holes)if(v>0){const n=v-.06;if(n<=0)holes.delete(k);else holes.set(k,n);busy=true}
+ if(rain>0){rain-=.012;busy=true;for(const d of drops){d.y+=d.v;d.x-=d.v*.1;if(d.y>H){d.y=-40;d.x=Math.random()*(W+80)}}}
+ paint();if(busy)requestAnimationFrame(tick);else run=false
+}
+const go=()=>{if(!run){run=true;requestAnimationFrame(tick)}}
+const open=()=>[...holes.values()].filter(v=>v===0).length
+function storm(){
+ holes.clear();rain=0
+ // holes stay clear of the words: upper part of the roof only
+ const top=1+Math.ceil(80/(s*.62)),h1=document.querySelector('h1').getBoundingClientRect().top-c.getBoundingClientRect().top,last=Math.max(top+1,Math.floor((h1-s*1.45)/(s*.62)))
+ const n=W<700?3:5;let g=0;while(holes.size<n&&g++<200){const i=1+Math.floor((holes.size+.15+Math.random()*.7)*(cols-2)/n),j=top+Math.floor(Math.random()*(last-top+1));const px=at(i,j)[0];if(px>4&&px+s<W-4)holes.set(i+','+j,0)}
+ say();paint()
+}
+function fix(k){holes.set(k,still?.01:1);say();if(!open()){rain=still?0:4;drops=Array.from({length:Math.min(260,W/5)},()=>({x:Math.random()*(W+80),y:Math.random()*H-H,l:14+Math.random()*20,v:13+Math.random()*9}))}go()}
+function say(){const n=open();document.getElementById('p').textContent=n>1?t('p0').replace('{n}',n):t(n?'p1':'p2');document.getElementById('b').textContent=t(n?'b0':'b1')}
+c.onclick=e=>{const r=c.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;for(const [k,v] of holes)if(v===0){const [px,py]=at(...k.split(',').map(Number));if(mx>px-8&&mx<px+s+8&&my>py-8&&my<py+s*1.25){fix(k);return}}}
+document.getElementById('b').onclick=()=>{const l=[...holes].filter(([,v])=>v===0).map(([k])=>k);if(!l.length)storm();else l.forEach((k,i)=>setTimeout(()=>fix(k),still?0:i*160))}
+let ow=0;addEventListener('resize',()=>{if(innerWidth!==ow){ow=innerWidth;size();storm()}})
+addEventListener('lang',()=>{document.getElementById('jobs').innerHTML=[1,2,3,4].map(i=>'<li><h2>'+t('j'+i)+'</h2><span>'+t('k'+i)+'</span></li>').join('');say()})
+showLang();ow=innerWidth;const boot=()=>{size();storm()};boot();document.fonts?.ready.then(boot)
+}</script>
+</body></html>

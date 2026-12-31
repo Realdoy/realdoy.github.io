@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schnëtt, hair salon | Example design by Seek</title>
+<meta name="claude:search" content="Example website for a hair salon, laid out like a fashion magazine with three covers.">
+<meta name="description" content="Example website for a hair salon, laid out like a fashion magazine with three covers.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="../example.css">
+<style>
+@font-face{font-family:Glo;src:url(../fonts/gloock.woff2);font-display:swap}
+@font-face{font-family:Alb;src:url(../fonts/albert.woff2);font-weight:300 600;font-display:swap}
+body{background:#fff;color:#111;font:400 18px/1.5 Alb,Arial,sans-serif}
+:focus-visible{outline:3px solid #111;outline-offset:3px}
+h1,h2{font-family:Glo,Georgia,serif;font-weight:400;letter-spacing:-.03em;line-height:.95;text-wrap:balance}
+.cover{position:relative;height:max(720px,calc(100svh - 46px));overflow:hidden;background:#b9b1a8;color:#fff}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;opacity:0;transition:opacity .5s}.cover .on img{opacity:1}.cover .front{z-index:3}
+.cover:after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#0006,#0000 38%)}
+.cover h1{position:absolute;z-index:2;left:0;right:0;top:-.02em;text-align:center;font-size:25.5vw;line-height:.98;letter-spacing:-.05em}
+.lines{position:absolute;z-index:4;left:clamp(18px,3vw,44px);bottom:40px;display:grid;gap:22px;max-width:330px}.lines h2{font-size:clamp(30px,3vw,46px)}.lines p{font-size:18px;margin-top:6px}
+.next{position:absolute;z-index:4;right:clamp(18px,3vw,44px);bottom:40px;min-height:54px;padding:0 26px;border:0;background:#fff;color:#111;font-weight:600}.next:hover{background:#111;color:#fff}
+.spread{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 24px;padding:clamp(60px,8vw,130px) clamp(18px,3vw,44px)}
+.spread figure{margin:0;grid-column:1/6}.spread figure img{display:block;width:100%;height:auto}
+.spread .q{grid-column:7/13;grid-row:1;align-self:start;font-size:clamp(44px,6.6vw,108px)}
+.spread .c{grid-column:7/13;grid-row:1;align-self:end;columns:2;column-gap:30px}.c p+p{text-indent:1.4em}.spread figure{grid-row:1}
+.list{background:#E4002B;color:#fff;padding:clamp(60px,8vw,120px) clamp(18px,3vw,44px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px 6vw;align-items:center}.list img{display:block;width:100%;height:auto}
+.list h2{font-size:clamp(46px,6.4vw,104px);margin-bottom:28px}.list li{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-top:1px solid #ffffff90;font-size:22px}.list div>p{margin-top:28px;max-width:28em}
+@media(max-width:820px){.cover h1{font-size:27vw}.lines{gap:14px;max-width:calc(100% - 210px)}.lines h2{font-size:27px}.lines p{font-size:16px}.lines li+li{display:none}.cover:after{z-index:3;background:linear-gradient(#0000 55%,#000a)}.next{padding:0 18px}.spread{display:block}.spread .q{margin:28px 0 20px}.spread .c{columns:1;margin:0}.list{grid-template-columns:minmax(0,1fr)}.list img{order:2}}
+</style>
+</head>
+<body>
+<main>
+<section class="cover" id="cover"><picture class=on data-k="0"><source media="(max-width:820px)" srcset="../photos/hair-cover.webp"><img src="../photos/hair-cover-wide.webp" alt=""></picture><picture data-k="1"><source media="(max-width:820px)" srcset="../photos/hair-man.webp"><img src="../photos/hair-man-wide.webp" alt=""></picture><picture data-k="2"><source media="(max-width:820px)" srcset="../photos/hair-back.webp"><img src="../photos/hair-back-wide.webp" alt=""></picture><h1>Schnëtt</h1><picture class=on data-k="0"><source media="(max-width:820px)" srcset="../photos/hair-cover-cut.webp"><img class=front src="../photos/hair-cover-wide-cut.webp" alt=""></picture><picture data-k="1"><source media="(max-width:820px)" srcset="../photos/hair-man-cut.webp"><img class=front src="../photos/hair-man-wide-cut.webp" alt=""></picture><picture data-k="2"><source media="(max-width:820px)" srcset="../photos/hair-back-cut.webp"><img class=front src="../photos/hair-back-wide-cut.webp" alt=""></picture><ul class="lines" id="l"></ul><button class="next" id="n" type="button" data-t="n"></button></section>
+<section class="spread"><figure><img src="../photos/hair-man.webp" alt="" loading="lazy"></figure><h2 class="q" data-t="q"></h2><div class="c"><p data-t="p1"></p><p data-t="p2"></p></div></section>
+<section class="list"><img src="../photos/hair-back.webp" alt="" loading="lazy"><div><h2 data-t="pr"></h2><ul id="p"></ul><p data-t="w"></p></div></section>
+</main>
+<script>
+const T={
+n:['Next cover','Nächstes Cover','Couverture suivante','Nächste Cover'],
+c0a:['The bob is back','Der Bob ist zurück','Le carré est de retour','De Bob ass zréck'],c0b:['It never left. You did.','Er war nie weg. Sie schon.','Il n’est jamais parti. Vous, si.','E war ni fort. Dir schonn.'],
+c1a:['Leave the grey','Das Grau bleibt','Gardez le gris','Looss dat Gro'],c1b:['A cut that makes it look planned','Ein Schnitt, mit dem es nach Absicht aussieht','Une coupe qui en fait un choix','E Schnëtt, mat deem et geplangt ausgesäit'],
+c2a:['Short, from behind','Kurz, von hinten','Court, de dos','Kuerz, vun hannen'],c2b:['The side you never see and we always do','Die Seite, die Sie nie sehen und wir immer','Le côté que vous ne voyez jamais, et nous toujours','D’Säit, déi Dir ni gesitt a mir ëmmer'],
+m:['No small talk unless you start it','Kein Small Talk, außer Sie fangen an','Pas de bavardage, sauf si vous commencez','Kee Small Talk, ausser Dir fänkt un'],mb:['Page 2','Seite 2','Page 2','Säit 2'],
+q:['Say nothing, if you like','Sagen Sie ruhig nichts','Ne dites rien, si vous voulez','Sot näischt, wann Dir wëllt'],
+p1:['Some people come for the talk. Others come for forty minutes in which nobody wants anything from them. Tell us which one you are when you sit down, and we’ll keep to it.','Manche kommen zum Reden. Andere kommen für vierzig Minuten, in denen niemand etwas von ihnen will. Sagen Sie uns beim Hinsetzen, was Sie möchten, und wir halten uns daran.','Certains viennent pour parler. D’autres viennent pour quarante minutes où personne ne leur demande rien. Dites-le-nous en vous asseyant, et nous nous y tiendrons.','Verschiddener komme fir ze schwätzen. Anerer komme fir véierzeg Minutten, an deene kee eppes vun hinne wëll. Sot eis dat, wann Dir Iech sëtzt, a mir halen eis drun.'],
+p2:['We cut dry, so you see the length while it happens. Then we wash, dry it the way you do at home, and cut what’s still wrong.','Wir schneiden trocken, damit Sie die Länge gleich sehen. Dann waschen wir, föhnen so, wie Sie es zu Hause tun, und schneiden nach, was noch nicht stimmt.','Nous coupons à sec, pour que vous voyiez la longueur tout de suite. Puis nous lavons, séchons comme vous le faites chez vous et corrigeons ce qui ne va pas.','Mir schneiden dréchen, fir datt Dir d’Längt direkt gesitt. Da wäsche mir, dréchnen esou, wéi Dir et doheem maacht, a schneiden no, wat nach net stëmmt.'],
+pr:['Prices','Preise','Tarifs','Präisser'],
+x1:['Cut, short hair','Schnitt, kurze Haare','Coupe, cheveux courts','Schnëtt, kuerz Hoer'],x2:['Cut, long hair','Schnitt, lange Haare','Coupe, cheveux longs','Schnëtt, laang Hoer'],x3:['Colour','Farbe','Couleur','Faarf'],x4:['Beard','Bart','Barbe','Baart'],x5:['Fringe, in between','Pony, zwischendurch','Frange, entre deux','Pony, tëschenduerch'],free:['free','gratis','offert','gratis'],
+w:['In Luxembourg-Gare, Tuesday to Saturday, 9:00 to 18:30. Thursdays until 20:00.','In Luxemburg-Bahnhof, Dienstag bis Samstag, 9:00 bis 18:30 Uhr. Donnerstags bis 20:00 Uhr.','À Luxembourg-Gare, du mardi au samedi, de 9h00 à 18h30. Le jeudi jusqu’à 20h00.','An der Stad op der Gare, dënschdes bis samschdes, 9:00 bis 18:30 Auer. Donneschdes bis 20:00 Auer.']}
+</script>
+<script src="../example.js"></script>
+<script>{
+let k=0;const $=i=>document.getElementById(i)
+function show(){document.querySelectorAll('.cover picture').forEach(e=>e.classList.toggle('on',+e.dataset.k===k));$('l').innerHTML=[['c'+k+'a','c'+k+'b'],['m','mb']].map(([a,b])=>'<li><h2>'+t(a)+'</h2><p>'+t(b)+'</p></li>').join('')}
+$('n').onclick=()=>{k=(k+1)%3;show()}
+addEventListener('lang',()=>{show();$('p').innerHTML=[['x1','€42'],['x2','€58'],['x3','€75'],['x4','€18'],['x5','']].map(([a,b])=>'<li><span>'+t(a)+'</span><span>'+(b||t('free'))+'</span></li>').join('')})
+showLang()
+}</script>
+</body></html>
