@@ -1,16 +1,16 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Website editor and free templates | Seek</title>
-<meta name="description" content="Make your own website for free: pick one of twelve designs, click a text and type your own. Download it or try hosting free for 48 hours after approval.">
+<title>Website editor with 30 templates | Seek</title>
+<meta name="description" content="Try it for free: pick one of 30 designs, click a text and type your own. Your website is online free for 48 hours after approval, then €15 a month with Plus.">
 <link rel="canonical" href="https://seek.lu/builder/"><link rel="icon" href="/favicon.png">
-<link rel="stylesheet" href="/seek-style.css?v=1"><link rel="stylesheet" href="/builder/builder.css?v=7">
-<script defer src="/builder/words.js?v=1"></script><script defer src="/builder/samples.js?v=1"></script><script defer src="/builder/designs.js?v=1"></script><script defer src="/builder/classic.js?v=1"></script><script defer src="/builder/mini.js?v=1"></script><script defer src="/builder/cloud.js"></script><script defer src="/builder/builder.js?v=7"></script><script defer src="/seek-nav.js?v=8"></script></head>
+<link rel="stylesheet" href="/seek-style.css?v=1"><link rel="stylesheet" href="/builder/builder.css?v=8">
+<script defer src="/builder/words.js?v=2"></script><script defer src="/builder/samples.js?v=2"></script><script defer src="/builder/samples-more.js?v=2"></script><script defer src="/builder/designs.js?v=2"></script><script defer src="/builder/designs-more.js?v=2"></script><script defer src="/builder/classic.js?v=2"></script><script defer src="/builder/mini.js?v=2"></script><script defer src="/builder/cloud.js"></script><script defer src="/builder/builder.js?v=8"></script><script defer src="/seek-nav.js?v=8"></script></head>
 <body>
 <div hidden><button type="button" data-lang="en">EN</button><button type="button" data-lang="de">DE</button><button type="button" data-lang="fr">FR</button><button type="button" data-lang="lb">LB</button></div>
 
 <main id="choose" hidden>
 <section class="panel sand"><div class="in">
- <div class="head"><h1 data-w>Pick a design.</h1><p class="lede" data-w>Type your name and see it in all twelve. You can change everything later, the design too.</p>
+ <div class="head"><h1 data-w>Pick a design.</h1><p class="lede" data-w>Type your name and see it in all of them. You can change everything later, the design too.</p>
  <label class="try"><span data-w>What is your business called?</span><input id="tryName" maxlength="80" autocomplete="organization" placeholder="Your business" data-wa="placeholder"></label></div>
  <div id="drafts" hidden><h3 data-w>Carry on with</h3><ul></ul></div>
  <p class="note bad" id="chooseNote" role="alert" hidden></p>
@@ -19,7 +19,7 @@
 </main>
 
 <main id="work" hidden>
-<h1 class="unseen" data-w>Website editor and free templates | Seek</h1>
+<h1 class="unseen" data-w>Website editor with 30 templates | Seek</h1>
 <div class="bar"><button type="button" id="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m6-6-6 6 6 6"/></svg><span data-w>All designs</span></button>
  <p id="status" role="status"></p>
  <button type="button" id="undo" class="ic" aria-label="Undo" title="Undo" data-wa="aria-label title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 4 9l4 4M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button><button type="button" id="redo" class="ic" aria-label="Redo" title="Redo" data-wa="aria-label title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 5 4 4-4 4M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
@@ -30,7 +30,7 @@
 <div id="scroll">
 <section class="step">
  <h2 data-w>Your design.</h2><p data-w>Your text stays when you change the design.</p>
- <div id="minis"></div>
+ <div id="minis"></div><button type="button" class="btn" id="moreDesigns" data-w>Show all 30 designs</button>
  <h3 data-w>Colours</h3><div id="palettes"></div>
  <div class="three"><label class="colour"><input type="color" name="paper"><span data-w>Background</span></label><label class="colour"><input type="color" name="ink"><span data-w>Writing</span></label><label class="colour" id="accentBox"><input type="color" name="accent"><span data-w>Accent</span></label></div>
  <p class="note bad" id="contrast" hidden data-w>This text is hard to read on this background.</p>
@@ -69,13 +69,13 @@
 <section class="step">
  <h2 data-w>Put it online.</h2>
  <div id="left"></div>
- <p id="price" data-w>48 hours free after approval. Then from €9 a month if you want to stay. No automatic renewal.</p>
+ <p id="price" data-w>48 hours free after approval. Then Plus for €15 a month if you want to stay. No automatic renewal.</p>
  <div class="card" id="publish"><p id="publishNote" role="status"></p>
   <div id="publishFields" hidden><label class="field"><span data-w>Your address</span><span class="address"><input id="siteName" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="32"><b>.seek.lu</b></span></label>
   <label class="ok"><input type="checkbox" id="mine"><span data-w>I may publish these texts and photos.</span></label></div>
   <a class="main-btn" id="hostLink" target="_blank" rel="noopener" hidden></a><button type="button" class="main-btn" id="send" hidden></button><button type="button" class="btn" id="retry" hidden data-w>Try again</button></div>
  <div class="also"><button type="button" class="txt" id="keep" data-w>Save to my account</button><button type="button" class="txt" id="download" data-w>Download as ZIP</button><button type="button" class="txt" id="reset" data-w>Start again with example text</button></div>
- <p class="small" data-w>The ZIP is yours and works with any host.</p>
+ <p class="note" id="zipNote" role="status" hidden></p><p class="small" data-w>The ZIP comes with Plus and works with any host.</p>
 </section>
 </div>
 <div class="next"><button type="button" class="btn" id="next"></button></div>

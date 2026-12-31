@@ -6,7 +6,7 @@ function fonts(id){
  for(const [name,file] of Object.entries(S.all[id]?.fonts||{})){
   if(loaded.has(name))continue
   loaded.add(name)
-  const one=['Dela','Caprasimo','Young','Bagel','Krona','Tenor','VT','Gloock'].includes(name)
+  const one=S.ONE.has(name)
   const f=new FontFace(name,'url(/builder/fonts/'+file+'.woff2)',{weight:one?'400':'100 900',display:'swap'});document.fonts.add(f);f.load().catch(()=>loaded.delete(name))
  }
 }
@@ -49,5 +49,13 @@ async function file(d){
  return new Blob(S.zip(html),{type:'application/zip'})
 }
 function save(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
-globalThis.seekMini={mini,fonts,file,save}
+// Buttons above a list of designs: all, or only those for one trade
+const GROUPS={food:'Food and drink',trades:'Trades',care:'Beauty, health, sport',shops:'Shops',services:'Services and advice'}
+function filter(list){
+ const bar=document.createElement('div');bar.className='filter'
+ const show=(g,b)=>{for(const x of bar.children)x.setAttribute('aria-pressed',x===b);for(const li of list.children)li.hidden=!!g&&!S.groups[g].includes(li.dataset.design)}
+ bar.append(...[['','All'],...Object.entries(GROUPS)].map(([g,t])=>{const b=document.createElement('button');b.type='button';seekWords.put(b,t);b.onclick=()=>show(g,b);return b}))
+ show('',bar.firstChild);list.before(bar)
+}
+globalThis.seekMini={mini,fonts,file,save,filter}
 })()
