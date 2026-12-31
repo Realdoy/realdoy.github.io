@@ -265,7 +265,7 @@ $('#download').onclick=async()=>{
  $('#zipNote').hidden=true
  try{
   // Only an account without Plus says plus:false. Without that field the download stays open
-  if((await account()).plus===false)return say('The ZIP comes with Plus. Put your website online here, choose Plus in your account, then you can download it.')
+  if((await account()).plus===false)return say('The ZIP comes with Plus. Put your website online here and pay for Plus in your account. Then you can download it.')
  }catch(e){return say(e.message==='signin'?'Sign in first. The ZIP comes with Plus.':why(e))}
  try{const f=await pack();seekMini.save(f,f.name)}
  catch(e){say(why(e))}
