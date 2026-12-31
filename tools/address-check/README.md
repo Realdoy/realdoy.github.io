@@ -20,7 +20,7 @@ Every ending is looked up in the DNS first. Only a clear answer from a registry 
 Not online yet. `server.py` and `install.sh` go to `~/seek/address-check/` on the server, then `sh ~/seek/address-check/install.sh` (asks for the sudo password). `Put address check live.bat` in the project files (address-check/live) does both from the owner's PC.
 
 - It adds `compose.override.yaml` beside `compose.yaml`: a small container `seek-address` and the route `/api/address` in `seek-web`. Plain `docker compose` commands in `~/seek` read both files; with `-f compose.yaml` the check would drop out.
-- It compares the homepage before and after, asks for restena.lu as a real test, and goes back by itself if anything fails.
+- It checks that the homepage is still served, asks for restena.lu as a real test, and goes back by itself if anything fails.
 - Undo: `sh ~/seek/address-check/install.sh remove`
 - The website never depends on it: if the lookup is down, only the box says it isn't working.
 - `update.sh` doesn't touch that folder. After changing `server.py`, run the installer again.

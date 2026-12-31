@@ -9,15 +9,16 @@ new=address-check
 if [ "$(id -u)" = 0 ]; then docker() { command docker "$@"; }
 else echo "Type your server password (you won't see it while typing):"; sudo -v; docker() { sudo docker "$@"; }; fi
 site=http://127.0.0.1:8080
-page() { curl -fsS --max-time 10 "$site/" | sha256sum; }
+# True if nginx serves the homepage that is on the disk right now (it may be updated meanwhile).
+page() { curl -fsS --max-time 10 -o $new/home.tmp "$site/" && cmp -s $new/home.tmp website/index.html; }
+page_soon() { for i in 1 2 3 4 5; do if page 2>/dev/null; then return 0; fi; sleep 2; done; return 1; }
 
 undo() {
   rm -f compose.override.yaml
   if [ -f $new/override.before ]; then mv $new/override.before compose.override.yaml; cat $new/server.last.py > $new/server.py; fi
   docker compose up -d --remove-orphans --wait --wait-timeout 90 || true
   if [ -f compose.override.yaml ]; then docker compose restart seek-address || true; fi
-  for i in 1 2 3 4 5; do if page >/dev/null 2>&1; then return 0; fi; sleep 2; done
-  return 1
+  page_soon
 }
 if [ "${1:-}" = remove ]; then
   if undo; then echo "DONE: the address check is gone, seek.lu runs as before."; exit 0; fi
@@ -27,7 +28,7 @@ fi
 if [ -f compose.override.yaml ] && ! grep -q '^# seek address check' compose.override.yaml; then
   echo "STOPPED: there is already another compose.override.yaml. Nothing was changed."; exit 1
 fi
-before=$(page) || { echo "STOPPED: seek.lu doesn't answer right now. Nothing was changed."; exit 1; }
+page_soon || { echo "STOPPED: seek.lu doesn't answer right now. Nothing was changed."; exit 1; }
 
 # nginx keeps its own settings plus one address, without logs because it holds the
 # name that a visitor typed. The resolver line lets nginx
@@ -88,7 +89,7 @@ Y
 works() {
   n=0
   while [ $n -lt 15 ]; do
-    if [ "$(page 2>/dev/null)" = "$before" ] &&
+    if page 2>/dev/null &&
        [ "$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 "$site/api/address?name=ab")" = 400 ] &&
        curl -fsS --max-time 14 "$site/api/address?name=restena" 2>/dev/null | grep -q '"restena.lu", "state": "taken"'; then return 0; fi
     n=$((n + 1)); sleep 2
@@ -98,7 +99,7 @@ works() {
 echo "Adding the address check..."
 if docker compose up -d --wait --wait-timeout 90 && docker compose restart seek-address >/dev/null && works; then
   rm -f $new/override.before; cp $new/server.py $new/server.last.py
-  echo; echo "DONE: the address check runs. seek.lu looks the same as before."; exit 0
+  echo; echo "DONE: the address check runs. seek.lu works as before."; exit 0
 fi
 echo "The check failed. Going back to how it was..."
 if undo; then echo "STOPPED: seek.lu runs as it did before this update."
