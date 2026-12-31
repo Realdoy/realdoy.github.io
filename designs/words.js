@@ -205,10 +205,16 @@ const T={
 "Schreift mir"
 ],
 "tpl": [
-"Or start with a free template",
-"Oder mit einer Gratis-Vorlage anfangen",
-"Ou commencez avec un modèle gratuit",
-"Oder mat enger gratis Virlag ufänken"
+"Or start with a template",
+"Oder mit einer Vorlage anfangen",
+"Ou commencez avec un modèle",
+"Oder mat enger Virlag ufänken"
+],
+"edit": [
+"Edit this design yourself",
+"Dieses Design selbst bearbeiten",
+"Modifier ce design vous-même",
+"Dësen Design selwer änneren"
 ],
 "lang": [
 "Language",
