@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schwaarz, car care | Example design by Seek</title>
+<meta name="claude:search" content="Example website for a car care workshop. Drag across the photo to wipe the dirt off a black car.">
+<meta name="description" content="Example website for a car care workshop. Drag across the photo to wipe the dirt off a black car.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="../example.css">
+<style>
+@font-face{font-family:Kro;src:url(../fonts/krona.woff2);font-display:swap}
+@font-face{font-family:Bar;src:url(../fonts/barlow.woff2);font-display:swap}
+body{background:#060606;color:#eee;font:500 19px/1.5 Bar,Arial,sans-serif}
+:focus-visible{outline:3px solid #fff;outline-offset:4px}
+h1,h2,h3{font-family:Kro,Arial,sans-serif;font-weight:400;letter-spacing:-.045em;line-height:1.04}
+.wash{--x:50%;position:relative;height:max(620px,calc(100svh - 46px));overflow:hidden;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.wash img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.wash .dirt{clip-path:inset(0 0 0 var(--x))}
+.edge{position:absolute;z-index:3;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;pointer-events:none}
+.edge:after{content:'';position:absolute;top:50%;left:50%;width:62px;height:62px;margin:-31px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center/30px no-repeat}
+.wash input{position:absolute;width:1px;height:1px;opacity:0;bottom:40px;left:50%}.wash:has(input:focus-visible) .edge:after{outline:4px solid #fff;outline-offset:5px}
+.wash:before{content:'';position:absolute;inset:0;z-index:2;background:linear-gradient(#000a,#0000 34%,#0000 60%,#000c);pointer-events:none}
+.top,.wash .t{position:absolute;z-index:4;left:clamp(18px,3vw,44px);right:clamp(18px,3vw,44px);pointer-events:none}.top{top:22px;display:flex;justify-content:space-between;align-items:center;font:400 19px/1 Kro,Arial,sans-serif;letter-spacing:-.03em}.top a{pointer-events:auto;color:#fff;font:500 18px Bar,Arial,sans-serif;letter-spacing:0;padding:12px 0;text-underline-offset:5px}
+.wash .t{bottom:34px}h1{font-size:clamp(40px,7.2vw,118px)}.t p{margin-top:14px;font-size:20px}
+.jobs{padding:clamp(60px,8vw,130px) clamp(18px,3vw,44px)}
+.jobs li{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.3fr) auto;gap:8px 34px;align-items:baseline;padding:30px 0;border-bottom:1px solid #3a3a3a}.jobs h2{font-size:clamp(26px,3.7vw,58px)}.jobs p{color:#b9b9b9;max-width:26em}.jobs b{font:400 clamp(20px,1.9vw,30px)/1 Kro,Arial,sans-serif;letter-spacing:-.04em}
+.beads{position:relative;min-height:min(90vh,860px);display:grid;align-items:end;padding:44px clamp(18px,3vw,44px);overflow:hidden}.beads img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.beads:after{content:'';position:absolute;inset:0;background:linear-gradient(#0000 40%,#000c)}
+.beads div{position:relative;z-index:2}.beads h2{font-size:clamp(32px,5vw,80px);max-width:12em}.beads p{font-size:21px;max-width:32em;margin-top:18px}
+@media(max-width:760px){.wash img{object-position:72% 50%}.jobs li{grid-template-columns:minmax(0,1fr) auto}.jobs li p{grid-row:2;grid-column:1/-1}}
+</style>
+</head>
+<body>
+<main>
+<section class="wash" id="wash"><img src="../photos/car-clean.webp" alt=""><img class="dirt" src="../photos/car-dirty.webp" alt=""><input id="r" type="range" min="0" max="100" value="50" data-l="d"><span class="edge"></span>
+<div class="top"><span>Schwaarz</span><a href="#c" data-t="c"></a></div><div class="t"><h1 data-t="h"></h1><p data-t="d"></p></div></section>
+<section class="jobs"><ul id="j"></ul></section>
+<section class="beads" id="c"><img src="../photos/car-beads.webp" alt="" loading="lazy"><div><h2 data-t="q"></h2><p data-t="qp"></p></div></section>
+</main>
+<script>
+const T={
+c:['Bring your car','Auto vorbeibringen','Amener sa voiture','Auto laanschtbréngen'],
+h:['Black again.','Wieder schwarz.','Noire, à nouveau.','Nees schwaarz.'],
+d:['Drag to wipe the dirt off.','Ziehen Sie, um den Dreck wegzuwischen.','Glissez pour enlever la saleté.','Zitt, fir den Dreck ewechzewëschen.'],
+a1:['Wash','Wäsche','Lavage','Wäschen'],a2:['Polish','Politur','Polissage','Poléieren'],a3:['Coating','Versiegelung','Céramique','Versigelung'],
+b1:['By hand, with two buckets, wheels included.','Von Hand, mit zwei Eimern, Felgen inklusive.','À la main, avec deux seaux, jantes comprises.','Mat der Hand, mat zwee Eemeren, Felgen dobäi.'],b2:['Takes the scratches from the car wash back out.','Holt die Kratzer aus der Waschanlage wieder heraus.','Enlève les rayures laissées par les rouleaux.','Hëlt d’Krazer aus der Wäschanlag nees eraus.'],b3:['Water and dirt run off for about three years.','Wasser und Schmutz perlen etwa drei Jahre lang ab.','L’eau et la saleté glissent pendant environ trois ans.','Waasser an Dreck lafen ongeféier dräi Joer of.'],
+from:['from','ab','dès','vun'],
+q:['We’re done when we can shave in it','Fertig ist es, wenn man sich darin rasieren kann','C’est fini quand on peut se raser dedans','Fäerdeg ass et, wann een sech dra raséiere kann'],
+qp:['The workshop is in Leudelange. Drop the car off at eight, pick it up at five. Tuesday to Saturday.','Die Werkstatt ist in Leudelingen. Um acht bringen, um fünf abholen. Dienstag bis Samstag.','L’atelier est à Leudelange. Déposez la voiture à huit heures, reprenez-la à dix-sept heures. Du mardi au samedi.','Den Atelier ass zu Leideleng. Um aacht bréngen, um fënnef sichen. Dënschdes bis samschdes.']}
+</script>
+<script src="../example.js"></script>
+<script>{
+const w=document.getElementById('wash'),r=document.getElementById('r');let held=false
+const set=v=>{r.value=v;w.style.setProperty('--x',v+'%')}
+const at=e=>{const b=w.getBoundingClientRect();set(Math.max(0,Math.min(100,(e.clientX-b.left)/b.width*100)))}
+w.onpointerdown=e=>{if(e.target.closest('a'))return;held=true;at(e)}
+addEventListener('pointermove',e=>{if(held)at(e)});for(const n of ['pointerup','pointercancel'])addEventListener(n,()=>held=false)
+r.oninput=()=>set(r.value)
+addEventListener('lang',()=>{document.getElementById('j').innerHTML=[1,2,3].map((i,k)=>'<li><h2>'+t('a'+i)+'</h2><p>'+t('b'+i)+'</p><b>'+t('from')+' €'+[60,280,690][k]+'</b></li>').join('')})
+showLang()
+}</script>
+</body></html>

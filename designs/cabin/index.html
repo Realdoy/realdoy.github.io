@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Am Bësch, forest cabins | Example design by Seek</title>
+<meta name="claude:search" content="Example website for a small forest hotel, built from full-screen photographs of one day there.">
+<meta name="description" content="Example website for a small forest hotel, built from full-screen photographs of one day there.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="../example.css">
+<style>
+@font-face{font-family:Ten;src:url(../fonts/tenor.woff2);font-display:swap}
+@font-face{font-family:Mul;src:url(../fonts/mulish.woff2);font-weight:400 700;font-display:swap}
+body{background:#11160f;color:#fff;font:400 18px/1.6 Mul,Arial,sans-serif}
+:focus-visible{outline:2px solid #fff;outline-offset:5px}
+h1,h2{font-family:Ten,Georgia,serif;font-weight:400;line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
+.hero{position:relative;height:max(640px,calc(100svh - 46px));overflow:hidden}
+.hero img,.full img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:'';position:absolute;inset:0;background:linear-gradient(#0a0f0c99,#0a0f0c00 42%,#0a0f0c00 66%,#0a0f0cb0)}
+.top{position:absolute;z-index:2;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(18px,3vw,44px)}.top b{font:400 25px/1 Ten,serif}.top a{color:#fff;padding:12px 22px;border:1px solid #ffffffb0;border-radius:40px;text-decoration:none}.top a:hover{background:#fff;color:#11160f}
+.hero h1{position:absolute;z-index:2;left:0;right:0;top:clamp(110px,17vh,190px);text-align:center;padding:0 18px;font-size:clamp(46px,7.4vw,116px)}
+.hero p{position:absolute;z-index:2;left:clamp(18px,3vw,44px);right:18px;bottom:34px;font-size:20px;max-width:30em}
+.day{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}
+.day>div{display:flex;flex-direction:column;justify-content:center;gap:20px;padding:clamp(50px,7vw,110px) clamp(18px,5vw,90px)}
+.day h2,.full h2,.stay h2{font-size:clamp(38px,4.8vw,76px)}.day p{font-size:20px;max-width:26em;color:#e3e7dc}
+.day img{display:block;width:100%;height:100%;min-height:min(86vh,820px);object-fit:cover}
+.day.r img{order:2}
+time{font:400 22px/1 Ten,serif;color:#e2c08a}
+.full{position:relative;height:min(92vh,900px);min-height:560px;overflow:hidden}.full:after{content:'';position:absolute;inset:0;background:linear-gradient(#0000 50%,#000000b8)}
+.full div{position:absolute;z-index:2;left:clamp(18px,3vw,44px);right:18px;bottom:40px;display:grid;gap:12px}.full p{font-size:20px;max-width:32em}
+.stay{background:#eceae2;color:#1a2117;padding:clamp(60px,8vw,130px) clamp(18px,5vw,90px)}
+.stay ul{margin-top:44px}.stay li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) auto;gap:6px 30px;align-items:baseline;padding:22px 0;border-top:1px solid #1a211755}.stay li b{font:400 30px/1.1 Ten,serif}.stay li span:last-child{font-size:22px;white-space:nowrap}
+.stay>p{margin-top:34px;max-width:34em}
+@media(max-width:820px){.hero img{object-position:82% 50%}.full img{object-position:30% 50%}.day{grid-template-columns:minmax(0,1fr)}.day.r img{order:0}.day img{min-height:0;height:auto;aspect-ratio:4/5}.day>div{gap:14px}.stay li{grid-template-columns:minmax(0,1fr) auto}.stay li span:nth-child(2){grid-row:2;grid-column:1/-1}.hero h1{top:120px}.hero p{font-size:18px}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero"><img src="../photos/cabin-hero.webp" alt="" fetchpriority="high"><div class="top"><b>Am Bësch</b><a href="#stay" data-t="go"></a></div><h1 data-t="h"></h1><p data-t="s"></p></section>
+<section class="day"><img src="../photos/cabin-breakfast.webp" alt="" loading="lazy"><div><time data-t="t1"></time><h2 data-t="a1"></h2><p data-t="b1"></p></div></section>
+<section class="full"><img src="../photos/cabin-room.webp" alt="" loading="lazy"><div><time data-t="t2"></time><h2 data-t="a2"></h2><p data-t="b2"></p></div></section>
+<section class="day r"><img src="../photos/cabin-bath.webp" alt="" loading="lazy"><div><time data-t="t3"></time><h2 data-t="a3"></h2><p data-t="b3"></p></div></section>
+<section class="stay" id="stay"><h2 data-t="c"></h2><ul id="l"></ul><p data-t="cp"></p></section>
+</main>
+<script>
+const T={
+go:['Stay with us','Übernachten','Séjourner','Iwwernuechten'],
+h:['The nearest neighbour is a deer','Der nächste Nachbar ist ein Reh','Le voisin le plus proche est un chevreuil','Den nächsten Noper ass e Réi'],
+s:['Four timber cabins in the forest above Esch-sur-Sûre. There is Wi-Fi at the reception, and only there.','Vier Holzhütten im Wald über Esch-Sauer. WLAN gibt es an der Rezeption, und nur dort.','Quatre cabanes en bois dans la forêt, au-dessus d’Esch-sur-Sûre. Le wifi est à la réception, et seulement là.','Véier Holzhütten am Bësch iwwer Esch-Sauer. Wifi gëtt et op der Receptioun, an nëmmen do.'],
+t1:['8:00','8:00','8h00','8:00'],a1:['Breakfast is at your door','Das Frühstück steht vor der Tür','Le petit déjeuner est devant la porte','De Kaffi steet virun der Dier'],b1:['A wooden box with warm bread, butter, jam and coffee. We knock once and leave.','Eine Holzkiste mit warmem Brot, Butter, Marmelade und Kaffee. Wir klopfen einmal und gehen.','Une caisse en bois avec du pain chaud, du beurre, de la confiture et du café. On frappe une fois et on s’en va.','Eng Holzkëscht mat waarmem Brout, Botter, Gebeess a Kaffi. Mir klappen eemol a ginn.'],
+t2:['11:00','11:00','11h00','11:00'],a2:['Nobody asks you to check out','Niemand schickt Sie hinaus','Personne ne vous met dehors','Keen geheit Iech eraus'],b2:['The room is yours until two. The view changes by itself.','Das Zimmer gehört Ihnen bis zwei. Die Aussicht wechselt von allein.','La chambre est à vous jusqu’à quatorze heures. La vue change toute seule.','D’Zëmmer ass Äert bis zwou Auer. D’Aussiicht ännert vum selwen.'],
+t3:['18:00','18:00','18h00','18:00'],a3:['The tub is hot','Der Zuber ist heiß','Le bain est chaud','D’Bidden ass waarm'],b3:['We light the stove at four. Bring a towel and somebody you like.','Wir heizen um vier ein. Bringen Sie ein Handtuch mit und jemanden, den Sie mögen.','On allume le poêle à seize heures. Prenez une serviette et quelqu’un que vous aimez bien.','Mir maachen den Uewen um véier un. Bréngt en Handduch mat an een, deen Dir gär hutt.'],
+c:['The cabins','Die Hütten','Les cabanes','D’Hütten'],
+r1:['Two people, on the edge of the clearing','Zwei Personen, am Rand der Lichtung','Deux personnes, au bord de la clairière','Zwou Persounen, um Rand vun der Liichtung'],r2:['Two people, with a stove and the bigger window','Zwei Personen, mit Ofen und dem größeren Fenster','Deux personnes, avec un poêle et la plus grande fenêtre','Zwou Persounen, mat Uewen an der gréisserer Fënster'],r3:['Four people, two floors, dogs welcome','Vier Personen, zwei Etagen, Hunde willkommen','Quatre personnes, deux étages, chiens bienvenus','Véier Persounen, zwee Stäck, Hënn wëllkomm'],
+n1:['Beech','Buche','Hêtre','Bich'],n2:['Spruce','Fichte','Épicéa','Fiicht'],n3:['Oak','Eiche','Chêne','Eech'],night:['a night','pro Nacht','la nuit','d’Nuecht'],
+cp:['Breakfast and the bath are included. We are closed in February, so that the forest gets a rest as well.','Frühstück und Bad sind inklusive. Im Februar haben wir zu, damit auch der Wald Pause hat.','Petit déjeuner et bain compris. Nous fermons en février, pour que la forêt se repose aussi.','Kaffi a Bad sinn dobäi. Am Februar hu mir zou, fir datt de Bësch och eng Paus huet.']}
+</script>
+<script src="../example.js"></script>
+<script>
+addEventListener('lang',()=>{document.getElementById('l').innerHTML=[['n1','r1',165],['n2','r2',190],['n3','r3',260]].map(([n,r,p])=>'<li><b>'+t(n)+'</b><span>'+t(r)+'</span><span>€'+p+' '+t('night')+'</span></li>').join('')})
+showLang()
+</script>
+</body></html>

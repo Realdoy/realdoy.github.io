@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Büro Eck, architects | Example design by Seek</title>
+<meta name="claude:search" content="Example website for an architect. The page is a floor plan and every room is a part of the website.">
+<meta name="description" content="Example website for an architect. The page is a floor plan and every room is a part of the website.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="../example.css">
+<style>
+@font-face{font-family:Alb;src:url(../fonts/albert.woff2);font-weight:300 600;font-display:swap}
+body{background:#fff;color:#000;font:400 17px/1.5 Alb,Arial,sans-serif}
+:focus-visible{outline:3px solid #E5231B;outline-offset:-8px}
+main{padding:clamp(14px,2.4vw,34px)}
+.plan{position:relative;border:14px solid #000;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:minmax(300px,1.25fr) minmax(230px,1fr) auto;min-height:calc(100svh - 46px - clamp(28px,4.8vw,68px))}
+.room{position:relative;padding:22px 24px;border:0 solid #000;cursor:pointer}
+.a{grid-column:1/8;border-right-width:8px;border-bottom-width:8px}.b{grid-column:8/13;border-bottom-width:8px}.c{grid-column:1/5;border-right-width:8px;border-bottom-width:14px}.d{grid-column:5/10;border-right-width:8px;border-bottom-width:14px}.e{grid-column:10/13;border-bottom-width:14px}
+.f{grid-column:1/13;background-image:radial-gradient(#000 1px,transparent 1.4px);background-size:19px 19px}
+.f>div{background:#fff;display:inline-block;padding:14px 18px;margin:8px 0}
+h1{font-weight:300;font-size:clamp(46px,6.6vw,104px);line-height:.95;letter-spacing:-.05em;text-wrap:balance}
+h2{font-weight:600;font-size:17px;margin-bottom:10px}
+.big{font-size:clamp(21px,1.9vw,27px);line-height:1.3;font-weight:300;letter-spacing:-.015em;max-width:26em}
+.a{padding-bottom:88px}
+.brand{font-weight:600;font-size:21px;margin-bottom:clamp(20px,4vh,54px)}
+.door{position:absolute;width:74px;height:74px;overflow:visible;pointer-events:none;z-index:2}
+.door rect{fill:#fff}.door path{fill:none;stroke:#000;stroke-width:1.5}
+.stair{position:absolute;inset:0;display:grid;grid-auto-rows:1fr}
+.stair li{border-top:1.5px solid #000;padding:0 18px;display:flex;align-items:center;font-size:17px}.stair li:first-child{border:0;font-weight:600}
+.pr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:14px}.pr svg{width:100%;height:auto;display:block}.pr span{display:block;margin-top:8px;font-size:16px;line-height:1.35}
+#you{position:absolute;left:-14px;top:-14px;width:28px;height:28px;border-radius:50%;background:#E5231B;z-index:6;pointer-events:none;transition:transform .55s cubic-bezier(.3,.1,.2,1)}
+.tip{padding:14px 2px 0;font-size:17px}
+@media(max-width:900px){.plan{display:block;border-width:10px;min-height:0}.room{border-width:0 0 10px!important;padding:20px 18px 84px}.f{border:0!important}.e{min-height:340px;padding:0}.pr{gap:12px}.room.e .stair li{padding:0 18px}.door{left:auto!important;right:26px!important;top:auto!important;bottom:-10px!important;transform:none!important}.e .door,.f .door{display:none}h1{font-size:clamp(44px,13vw,76px)}}
+</style>
+</head>
+<body>
+<main>
+<div class="plan" id="plan">
+<section class="room a" tabindex="0"><p class="brand">Büro Eck</p><h1 data-t="h"></h1></section>
+<section class="room b" tabindex="0"><h2 data-t="r1"></h2><div class="pr" id="pr"></div></section>
+<section class="room c" tabindex="0"><h2 data-t="r2"></h2><p class="big" data-t="t2"></p></section>
+<section class="room d" tabindex="0"><h2 data-t="r3"></h2><p class="big" data-t="t3"></p></section>
+<section class="room e" tabindex="0"><ol class="stair" id="st"></ol></section>
+<section class="room f" tabindex="0"><div><h2 data-t="r5"></h2><p class="big" data-t="t5"></p></div></section>
+<span id="you" aria-hidden="true"></span>
+</div>
+<p class="tip" data-t="tip"></p>
+</main>
+<script>
+const T={
+h:['We draw houses from the inside out.','Wir zeichnen Häuser von innen nach außen.','Nous dessinons les maisons de l’intérieur.','Mir zeechnen Haiser vu bannen no baussen.'],
+r1:['Living room: three houses','Wohnzimmer: drei Häuser','Séjour : trois maisons','Stuff: dräi Haiser'],
+j1:['House with one long roof, Bourscheid','Haus mit einem langen Dach, Bourscheid','Maison au long toit, Bourscheid','Haus mat engem laangen Daach, Buurschent'],
+j2:['Barn with a kitchen, Beckerich','Scheune mit Küche, Beckerich','Grange avec cuisine, Beckerich','Scheier mat Kichen, Biekerech'],
+j3:['Narrow house, Luxembourg-Bonnevoie','Schmales Haus, Luxemburg-Bonneweg','Maison étroite, Luxembourg-Bonnevoie','Schmuelt Haus, Lëtzebuerg-Bouneweg'],
+r2:['Kitchen','Küche','Cuisine','Kichen'],
+t2:['Every project starts at a table with you, coffee and a roll of tracing paper.','Jedes Projekt beginnt an einem Tisch, mit Ihnen, Kaffee und einer Rolle Skizzenpapier.','Chaque projet commence à une table, avec vous, un café et un rouleau de calque.','All Projet fänkt un engem Dësch un, mat Iech, Kaffi an enger Roll Skizzepabeier.'],
+r3:['Study','Arbeitszimmer','Bureau','Büro'],
+t3:['Four people work here. The one who draws your house is the one who picks up the phone.','Hier arbeiten vier Leute. Wer Ihr Haus zeichnet, geht auch ans Telefon.','Nous sommes quatre. La personne qui dessine votre maison est celle qui répond au téléphone.','Hei schaffe véier Leit. Deen, deen Äert Haus zeechent, hëlt och den Telefon of.'],
+r4:['Stairs: from idea to key','Treppe: von der Idee zum Schlüssel','Escalier : de l’idée à la clé','Trap: vun der Iddi bis bei de Schlëssel'],
+u1:['Visit the land','Grundstück ansehen','Visite du terrain','Den Terrain kucken'],u2:['First sketches','Erste Skizzen','Premières esquisses','Éischt Skizzen'],u3:['Permit','Baugenehmigung','Autorisation','Baugenehmegung'],u4:['Building site','Baustelle','Chantier','Chantier'],u5:['You move in','Sie ziehen ein','Vous emménagez','Dir plënnert eran'],
+r5:['Garden','Garten','Jardin','Gaart'],
+t5:['Come and see us in Redange. The gate is open on weekdays from 9:00 to 17:00.','Besuchen Sie uns in Redingen. Das Tor ist werktags von 9:00 bis 17:00 Uhr offen.','Venez nous voir à Redange. Le portail est ouvert en semaine de 9h00 à 17h00.','Kommt eis zu Réiden besichen. D’Paart ass an der Woch vun 9:00 bis 17:00 Auer op.'],
+tip:['The red dot is you. Walk through the house.','Der rote Punkt sind Sie. Gehen Sie durchs Haus.','Le point rouge, c’est vous. Promenez-vous dans la maison.','De roude Punkt, dat sidd Dir. Gitt duerch d’Haus.']}
+</script>
+<script src="../example.js"></script>
+<script>{
+const $=i=>document.getElementById(i),plan=$('plan'),you=$('you'),rooms=[...plan.querySelectorAll('.room')]
+const tree=(x,y,r)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'"/><path d="M'+x+' '+y+'V104"/>'
+const P=['<path d="M6 104V70L112 40V104M22 104V78H50V104M60 104V72H100V104M22 91H50M80 72V104"/>'+tree(126,74,13),'<path d="M12 104V62L62 24 112 62V104M34 104V72H90V104M62 72V104M2 104M12 62H112M50 46H74V62H50Z"/>'+tree(128,82,9),'<path d="M52 104V22L88 12V104M58 34H82V48H58ZM58 56H82V70H58ZM64 104V80H78V104M20 104V46H52M88 40H122V104M28 58H44V72H28ZM96 54H114V70H96Z"/>']
+// doors: which wall they sit on, and where along it
+const D=[[0,'r',.62],[0,'b',.3],[1,'b',.22],[2,'r',.42],[3,'r',.7],[2,'g',.6]]
+function doors(){
+ plan.querySelectorAll('.door').forEach(e=>e.remove())
+ if(innerWidth<=900){rooms.slice(0,5).forEach(r=>r.insertAdjacentHTML('beforeend','<svg class="door" viewBox="0 0 74 74"><rect x="8" y="64" width="58" height="10"/><path d="M8 64V6A58 58 0 0 1 66 64"/></svg>'));return}
+ for(const [i,w,p] of D){const r=rooms[i],vert=w==='r',W=w==='g'?14:8
+  r.insertAdjacentHTML('beforeend',vert?'<svg class="door" style="right:-8px;top:'+p*100+'%" viewBox="0 0 74 74"><rect x="66" y="8" width="8" height="58"/><path d="M66 8H8A58 58 0 0 0 66 66"/></svg>':'<svg class="door" style="bottom:-'+W+'px;left:'+p*100+'%" viewBox="0 0 74 74"><rect x="8" y="'+(74-W)+'" width="58" height="'+W+'"/><path d="M8 '+(74-W)+'V'+(16-W)+'A58 58 0 0 1 66 '+(74-W)+'"/></svg>')}
+}
+const G={'0-1':0,'0-2':1,'1-3':2,'2-3':3,'3-4':4,'2-5':5},next={0:[1,2],1:[0,3],2:[0,3,5],3:[1,2,4],4:[3],5:[2]}
+let here=0,timer
+const pos=(x,y)=>you.style.transform='translate('+x+'px,'+y+'px)'
+const box=e=>{const a=e.getBoundingClientRect(),b=plan.getBoundingClientRect(),w=parseFloat(getComputedStyle(plan).borderLeftWidth);return [a.left-b.left-w,a.top-b.top-w,a.width,a.height]}
+const spot=i=>{const [x,y,w,h]=box(rooms[i]);return innerWidth<=900?[x+w-34,y+34]:i===4?[x+w-34,y+h*.5]:[x+w-44,y+h-(i===5?44:40)]}
+function path(a,b){const q=[[a]],seen=new Set([a]);while(q.length){const p=q.shift(),l=p.at(-1);if(l===b)return p;for(const n of next[l])if(!seen.has(n)){seen.add(n);q.push([...p,n])}}}
+function walk(to){
+ if(to===here)return;clearTimeout(timer);const steps=[]
+ if(innerWidth>900){const p=path(here,to);for(let k=1;k<p.length;k++){const i=G[[p[k-1],p[k]].sort().join('-')],[r,w,at]=D[i],[x,y,W,H]=box(rooms[r]);steps.push(w==='r'?[x+W-4,y+H*at+37]:[x+W*at+37,y+H-4])}}
+ steps.push(spot(to));here=to;const go=()=>{const s=steps.shift();if(!s)return;pos(...s);timer=setTimeout(go,480)};go()
+}
+rooms.forEach((r,i)=>{r.onclick=()=>walk(i);r.onfocus=()=>walk(i);r.onpointerenter=e=>{if(e.pointerType==='mouse')walk(i)}})
+const settle=()=>{doors();pos(...spot(here))}
+addEventListener('resize',settle);document.fonts?.ready.then(settle)
+addEventListener('lang',()=>{
+ $('pr').innerHTML=P.map((d,i)=>'<div><svg viewBox="0 0 142 106" fill="none" stroke="#000" stroke-width="1.6" aria-hidden="true">'+d+'<path d="M0 104H142"/></svg><span>'+t('j'+(i+1))+'</span></div>').join('')
+ $('st').innerHTML=['r4','u1','u2','u3','u4','u5'].map(k=>'<li>'+t(k)+'</li>').join('');settle()})
+showLang()
+}</script>
+</body></html>

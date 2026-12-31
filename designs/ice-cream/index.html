@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schlecks, ice cream van | Example design by Seek</title>
+<meta name="claude:search" content="Example website for an ice cream van. Tap flavours to stack scoops until the cone falls over.">
+<meta name="description" content="Example website for an ice cream van. Tap flavours to stack scoops until the cone falls over.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="../example.css">
+<style>
+@font-face{font-family:Bagel;src:url(../fonts/bagel.woff2);font-display:swap}
+@font-face{font-family:Nun;src:url(../fonts/nunito.woff2);font-weight:600 800;font-display:swap}
+body{--bg:#FFB3CF;--ink:#3A0F2B;background:var(--bg);color:var(--ink);font:700 18px/1.45 Nun,Arial,sans-serif;transition:background .45s}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.van li span:nth-child(3){text-align:right;white-space:nowrap}
+:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px clamp(18px,3vw,44px);position:relative;z-index:2}.top b{font:400 32px/1 Bagel,sans-serif}.top a{color:inherit;padding:10px 0;text-underline-offset:5px}
+.bar{overflow-x:clip;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);min-height:max(620px,calc(100svh - 118px));padding:0 clamp(18px,3vw,44px)}
+.fl{align-self:center;padding-bottom:30px}
+.fl button{display:block;border:0;background:none;padding:0;text-align:left;font:400 clamp(44px,6.6vw,100px)/.98 Bagel,sans-serif;letter-spacing:-.02em;transition:transform .25s cubic-bezier(.16,1,.3,1)}
+.fl button:hover{transform:translateX(18px)}
+.fl p{font-size:20px;margin-top:20px;max-width:24em;min-height:3em}
+svg.cone{width:100%;height:100%;max-height:calc(100svh - 118px);min-height:560px;display:block;overflow:visible}
+.sc{animation:plop .5s cubic-bezier(.2,1.1,.3,1)}@keyframes plop{from{transform:translateY(-190px) scale(.96,1.06)}65%{transform:translateY(0) scale(1.05,.93)}}
+#tower{transform-origin:200px 600px;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+#tower.fall{transform:rotate(100deg) translate(40px,120px);transition:transform .9s cubic-bezier(.6,0,.9,.5)}
+.van{background:var(--ink);color:#FFF3DC;padding:clamp(54px,7vw,110px) clamp(18px,3vw,44px)}
+.van h2{font:400 clamp(44px,7.4vw,112px)/.95 Bagel,sans-serif;letter-spacing:-.02em;margin-bottom:34px}
+.van li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) 5.4em;gap:4px 24px;align-items:baseline;padding:9px 0;font-size:clamp(19px,2vw,26px)}
+.van li.now{background:#FFE04A;color:#3A0F2B;margin:0 -16px;padding:9px 16px;border-radius:14px}
+.van p{margin-top:30px;font-size:20px;max-width:32em}
+@media(max-width:760px){.bar{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);padding-right:0}.fl button{font-size:clamp(33px,10.4vw,54px);padding:5px 0}.fl p{font-size:16px}svg.cone{min-height:480px;width:122%;margin-left:-14%}.fl{align-self:start;padding-top:18px;position:relative;z-index:1}.van li{grid-template-columns:minmax(0,1fr) auto}.van li span:nth-child(2){grid-row:2}}
+</style>
+</head>
+<body>
+<header class="top"><b>Schlecks</b><a href="#van" data-t="van"></a></header>
+<main>
+<section class="bar"><div class="fl"><h1 class="sr" data-t="h"></h1><div id="fl"></div><p id="p" aria-live="polite"></p></div>
+<svg class="cone" id="svg" viewBox="0 0 400 860" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g id="tower"><g id="scoops"></g><g id="cone"></g></g></svg></section>
+<section class="van" id="van"><h2 data-t="v"></h2><ul id="days"></ul><p data-t="vp"></p></section>
+</main>
+<script>
+const T={
+van:['Where is the van?','Wo ist der Wagen?','Où est le camion ?','Wou ass de Won?'],
+h:['Schlecks ice cream','Schlecks Eis','Glaces Schlecks','Schlecks Glace'],
+f0:['Raspberry','Himbeere','Framboise','Hambier'],f1:['Pistachio','Pistazie','Pistache','Pistasch'],f2:['Plum','Zwetschge','Quetsche','Quetsch'],f3:['Lemon','Zitrone','Citron','Zitroun'],f4:['Hazelnut','Haselnuss','Noisette','Hieselnoss'],f5:['Buttermilk','Buttermilch','Babeurre','Bottermëllech'],
+s0:['Pick a flavour. Then another one.','Such dir eine Sorte aus. Dann noch eine.','Choisis un parfum. Puis un autre.','Sich dir eng Zort eraus. An dann nach eng.'],
+s1:['Good choice. It looks lonely, though.','Gute Wahl. Sieht aber einsam aus.','Bon choix. Mais elle est un peu seule.','Gutt gewielt. Mee si ass eleng.'],
+s2:['Two is a normal amount.','Zwei ist eine normale Menge.','Deux, c’est raisonnable.','Zwou ass eng normal Portioun.'],
+s3:['Three. Hold it straight.','Drei. Gerade halten.','Trois. Tiens-la bien droite.','Dräi. Hal se riicht.'],
+s4:['Four. People are looking.','Vier. Die Leute schauen schon.','Quatre. Les gens regardent.','Véier. D’Leit kucke schonn.'],
+s5:['Five. Please stop.','Fünf. Bitte aufhören.','Cinq. Arrête, s’il te plaît.','Fënnef. Hal op, wann ech gelift.'],
+s6:['We told you. Here is a new cone.','Wir haben es gesagt. Hier ist eine neue Waffel.','On t’avait prévenu. Voilà un nouveau cornet.','Mir hunn et gesot. Hei ass en neie Cornet.'],
+v:['The van this week','Der Wagen diese Woche','Le camion cette semaine','De Won dës Woch'],
+vp:['When the sign says “eidel”, everything is sold. Birthdays and weddings: ask at the window.','Wenn auf dem Schild „eidel“ steht, ist alles verkauft. Geburtstage und Hochzeiten: am Fenster fragen.','Quand le panneau dit « eidel », tout est vendu. Anniversaires et mariages : demandez au comptoir.','Wann „eidel“ um Schëld steet, ass alles verkaaft. Gebuertsdeeg an Hochzäiten: frot un der Fënster.'],
+rest:['We make ice cream','Wir machen Eis','On prépare les glaces','Mir maache Glace'],
+p1:['Mersch, by the park','Mersch, am Park','Mersch, près du parc','Miersch, beim Park'],p2:['Diekirch, by the Sauer','Diekirch, an der Sauer','Diekirch, au bord de la Sûre','Dikrech, un der Sauer'],p3:['Remich, on the Esplanade','Remich, an der Esplanade','Remich, sur l’Esplanade','Réimech, op der Esplanade'],p4:['Esch, in front of the station','Esch, vor dem Bahnhof','Esch, devant la gare','Esch, virun der Gare'],p5:['Echternach, at the lake','Echternach, am See','Echternach, au lac','Iechternach, um Séi']}
+</script>
+<script src="../example.js"></script>
+<script>{
+// [scoop, darker, light, page colour, text colour]
+const F=[['#EE3E78','#C9205A','#FF7FA8','#FFB3CF','#4A0722'],['#A9CC62','#84A83F','#CDE796','#D6F08A','#22350A'],['#7A46B4','#5B2C93','#A277D6','#CBB0FF','#2A0E4D'],['#FFDC3C','#E6B90F','#FFF08E','#FFE766','#4A3200'],['#B57A48','#8E5829','#D5A475','#F3B67C','#3E1E08'],['#FFF4E0','#EBD8B6','#FFFFFF','#8FDCEB','#0B3440']]
+const $=i=>document.getElementById(i);let stack=[],busy=false,msg=0
+const scoop=(f,k)=>{const c=F[f],y=560-k*94,x=200+(k%2?9:-7)*(k?1:0),m=k%2?-1:1
+return '<g transform="translate('+x+' '+y+') scale('+m+' 1)"><g class="sc" style="transform-origin:0 60px"><path fill="'+c[0]+'" d="M-96 22C-104-52-52-98 4-97 66-96 104-46 95 24 108 30 106 50 91 50 82 50 80 44 72 46 62 49 64 82 51 82 38 82 42 50 29 49 16 48 16 60 4 60-9 60-9 47-22 48-34 49-32 68-45 68-58 68-54 46-66 46-76 47-79 52-90 50-107 47-108 28-96 22Z"/><path fill="'+c[1]+'" opacity=".55" d="M95 24C106 30 106 50 91 50 82 50 80 44 72 46 62 49 64 82 51 82 47 82 44 78 43 72 50 60 48 36 66 28 78 22 88 0 88-28 95-10 97 8 95 24Z"/><path fill="none" stroke="'+c[2]+'" stroke-width="13" stroke-linecap="round" d="M-66-18C-60-46-42-64-20-70M4-75 6-75"/><path fill="none" stroke="'+c[1]+'" opacity=".6" stroke-width="4" stroke-linecap="round" d="M-60 14C-40 24-14 26 8 18M-30-24C-10-14 20-14 44-26M14 2C30 4 44 0 56-8"/></g></g>'}
+function cone(){
+ let l='';for(let i=-9;i<10;i++){l+='M'+(200+i*26)+' 590L'+(200+i*26+125)+' 860M'+(200+i*26)+' 590L'+(200+i*26-125)+' 860'}
+ $('cone').innerHTML='<defs><clipPath id="k"><path d="M112 600H288L212 846Q200 864 188 846Z"/></clipPath></defs><path fill="#E9A24B" d="M112 600H288L212 846Q200 864 188 846Z"/><path clip-path="url(#k)" d="'+l+'" stroke="#B86E20" stroke-width="5" fill="none"/><path clip-path="url(#k)" d="M288 600 212 846 200 860 250 600Z" fill="#8a4a10" opacity=".28"/><path fill="#F4B768" d="M100 584Q200 604 300 584L296 616Q200 640 104 616Z"/><path fill="none" stroke="#B86E20" stroke-width="4" d="M104 616Q200 640 296 616"/>'
+}
+function paint(all){
+ if(all)$('scoops').innerHTML=''
+ $('scoops').innerHTML='';stack.forEach((f,k)=>$('scoops').insertAdjacentHTML('beforeend',scoop(f,k)))
+ $('scoops').querySelectorAll('.sc').forEach((e,k)=>{if(k<stack.length-1)e.style.animation='none'})
+ const f=F[stack.at(-1)??0];document.body.style.setProperty('--bg',f[3]);document.body.style.setProperty('--ink',f[4])
+ $('tower').style.transform='rotate('+[0,0,1,-2,3.5,-6][Math.min(5,stack.length)]+'deg)'
+}
+function say(){$('p').textContent=t('s'+msg)}
+function add(f){
+ if(busy)return;stack.push(f)
+ if(stack.length<6){msg=stack.length;paint();say();return}
+ busy=true;paint();$('tower').style.transform='';$('tower').classList.add('fall');msg=6;say()
+ setTimeout(()=>{$('tower').style.transition='none';$('tower').classList.remove('fall');stack=[];$('scoops').innerHTML='';$('tower').getBoundingClientRect();$('tower').style.transition='';busy=false},1100)
+}
+$('fl').onclick=e=>{const b=e.target.closest('button');if(b)add(+b.dataset.f)}
+cone()
+addEventListener('lang',()=>{
+ $('fl').innerHTML=F.map((_,i)=>'<button type="button" data-f="'+i+'">'+t('f'+i)+'</button>').join('')
+ const d=new Date().getDay(),W=[[1,'rest',''],[2,'p1','14–19 h'],[3,'p2','14–19 h'],[4,'p4','15–20 h'],[5,'p5','14–21 h'],[6,'p3','11–21 h'],[0,'p3','11–20 h']]
+ const n=new Intl.DateTimeFormat(document.documentElement.lang,{weekday:'long'}),lb=['Sonndeg','Méindeg','Dënschdeg','Mëttwoch','Donneschdeg','Freideg','Samschdeg']
+ const day=i=>{const s=document.documentElement.lang==='lb'?lb[i]:n.format(new Date(2026,1,1+i));return s[0].toUpperCase()+s.slice(1)}
+ $('days').innerHTML=W.map(([i,p,h])=>'<li'+(i===d?' class="now"':'')+'><span>'+day(i)+'</span><span>'+t(p)+'</span><span>'+h+'</span></li>').join('')
+ say()})
+showLang();stack=[4,5,0];msg=3;paint();say()
+}</script>
+</body></html>
