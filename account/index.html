@@ -1,85 +1,234 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
-<title>Your workspace · Seek</title><link rel="icon" href="/favicon.png"><script defer src="/seek-nav.js?v=7"></script>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#eec9ad">
+<title>Your account | Seek</title><link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/seek/fonts/fonts.css">
 <style>
-*{box-sizing:border-box}body{margin:0;color:#142d26;background:#f7f6ed;font:16px/1.5 Inter,system-ui,sans-serif;letter-spacing:-.02em}
-main{width:min(1140px,91%);margin:clamp(28px,6vw,80px) auto}
-header,article,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-h1,h2,p{margin:0}h1{font-size:clamp(46px,6vw,84px);font-weight:550;letter-spacing:-.075em;line-height:1.04}
-h2{font-size:clamp(25px,3vw,36px);letter-spacing:-.055em;font-weight:550;line-height:1.14}
-a,button{color:inherit;text-underline-offset:4px;cursor:pointer;font:inherit;letter-spacing:inherit}button{border:none;background:none;text-decoration:underline;font-size:14px}
-.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:12px 19px;border-radius:32px;background:#142d26;color:white;font-weight:550}
-.btn:hover{background:#365c49}.paths{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:32px 0}
-.path{border-radius:24px;padding:clamp(22px,3vw,36px);text-decoration:none;background:#d7edbd;position:relative;overflow:hidden}
-.path+ .path{background:#e2d6f7}.path span{display:inline-grid;place-items:center;border:1px solid currentColor;width:42px;height:42px;border-radius:14px;font-size:22px;margin-bottom:32px}
-.path:after{content:'↗';position:absolute;right:26px;top:24px;font-size:28px;transition:transform .2s}.path:hover:after{transform:translate(4px,-4px)}
-p{margin-top:9px;color:#42554e}.grid{display:grid;grid-template-columns:1.75fr 1fr;gap:32px;align-items:start}
-section{padding:25px 0;border-top:1px solid #142d2635}
-aside{background:#fffefa;padding:25px;border:1px solid #142d261c;border-radius:20px;display:grid;gap:12px}aside p{margin:0}
-article{padding:18px 0;border-bottom:1px solid #142d261f;overflow-wrap:anywhere}article a{font-weight:600}article small{display:block;color:#54695c}
-aside .btn:nth-of-type(n+2){color:#142d26;background:#edeee5}aside .btn:hover{background:#345943;color:white}
-@media(max-width:720px){.grid,.paths{grid-template-columns:1fr}.grid{gap:20px}aside{grid-row:1}.paths{gap:10px;margin:22px 0}.path span{display:none}.path p{font-size:14px}.path{padding-right:46px}.path:after{right:16px;top:14px}}
+*{box-sizing:border-box}
+html{--frame:#eec9ad;--on:#2b170d;background:var(--frame);transition:background-color .45s;-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:74px}
+body{margin:0;color:#111;font:400 17px/1.5 Inter,"Segoe UI",system-ui,sans-serif;letter-spacing:-.006em;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+h1,h2,p,ol,ul,dl,dd{margin:0;padding:0}ol,ul{list-style:none}
+a{color:inherit}b,strong{font-weight:600}
+button,input,textarea{font:inherit;letter-spacing:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer;text-align:inherit}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+main{display:grid;gap:8px;padding:0 8px 8px}
+main>*{min-width:0}
+.panel{container-type:inline-size;position:relative;overflow:hidden;overflow:clip;border-radius:12px}
+.in{padding:clamp(28px,5cqw,64px);display:grid;gap:clamp(26px,4cqw,56px);min-width:0}
+.hero .in{min-height:calc(100svh - 74px);align-content:center}
+.hero .in>*{min-width:0}
+.sand{background:#f1d9c3 url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAwIDkwMCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ieE1pZFlNaWQgc2xpY2UiPjxkZWZzPjxmaWx0ZXIgaWQ9ImciIHg9IjAiIHk9IjAiIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIuODUiIG51bU9jdGF2ZXM9IjIiIHNlZWQ9IjMiIHN0aXRjaFRpbGVzPSJzdGl0Y2giLz4KPGZlQ29sb3JNYXRyaXggdmFsdWVzPSIwIDAgMCAwIC4xICAwIDAgMCAwIC4wOCAgMCAwIDAgMCAuMDYgIDAgMCAwIDAuNDUgLTAuMTUiLz48L2ZpbHRlcj48L2RlZnM+CjxyZWN0IHdpZHRoPSIxMjAwIiBoZWlnaHQ9IjkwMCIgZmlsbD0iI2YxZDljMyIvPjxjaXJjbGUgY3g9IjYwMCIgY3k9IjMwMCIgcj0iMTMwIiBmaWxsPSIjZjRkY2M0Ii8+PHBhdGggZD0iTS0yMCA5MjAgTC0yMCA1MTcgQzE4MCA1MTcgMTIwIDUzNCAzMDAgNTM0IEM0MDcgNTM0IDQ5MyA1NDEgNjAwIDU0MSBDNzQzIDU0MSA3NTcgNTYyIDkwMCA1NjIgQzEwODEgNTYyIDEwMTkgNTM0IDEyMDAgNTM0IEwxMjIwIDUzNCBMMTIyMCA5MjAgWiIgZmlsbD0iI2UzYTA3YyIvPjxwYXRoIGQ9Ik0tMjAgOTIwIEwtMjAgNjE4IEMxNDkgNjE4IDE1MSA2NDggMzAwIDY0OCBDNDUxIDY0OCA0NDkgNTU0IDYwMCA1NTQgQzcwNiA1NTQgNzk0IDU5NiA5MDAgNTk2IEMxMDIzIDU5NiAxMDc3IDU3MCAxMjAwIDU3MCBMMTIyMCA1NzAgTDEyMjAgOTIwIFoiIGZpbGw9IiNkNDg1NWUiLz48cGF0aCBkPSJNLTIwIDkyMCBMLTIwIDY3OCBDMTE2IDY3OCAxODQgNzQyIDMwMCA3NDIgQzQ1NSA3NDIgNDQ1IDcyNyA2MDAgNzI3IEM3MTUgNzI3IDc4NSA2NjYgOTAwIDY2NiBDMTAwNSA2NjYgMTA5NSA3MzAgMTIwMCA3MzAgTDEyMjAgNzMwIEwxMjIwIDkyMCBaIiBmaWxsPSIjYmY2YzQ3Ii8+PHBhdGggZD0iTS0yMCA5MjAgTC0yMCA4NDIgQzEyOCA4NDIgMTcyIDgwMyAzMDAgODAzIEM0ODMgODAzIDQxNyA4MDMgNjAwIDgwMyBDNzQ5IDgwMyA3NTEgODQ5IDkwMCA4NDkgQzEwNjAgODQ5IDEwNDAgODQyIDEyMDAgODQyIEwxMjIwIDg0MiBMMTIyMCA5MjAgWiIgZmlsbD0iIzljNTIzNSIvPjxwYXRoIGQ9Ik0xMjMgNjQwIHEyMDAgLTI5IDQwMCAwIiBzdHJva2U9IiM4YTQ1MjkiIHN0cm9rZS13aWR0aD0iMS42IiBmaWxsPSJub25lIiBvcGFjaXR5PSIuNSIvPjxwYXRoIGQ9Ik00MTQgNjU4IHEyMDAgLTI5IDQwMCAwIiBzdHJva2U9IiM4YTQ1MjkiIHN0cm9rZS13aWR0aD0iMS42IiBmaWxsPSJub25lIiBvcGFjaXR5PSIuNSIvPjxwYXRoIGQ9Ik01MzYgNjc2IHEyMDAgLTE2IDQwMCAwIiBzdHJva2U9IiM4YTQ1MjkiIHN0cm9rZS13aWR0aD0iMS42IiBmaWxsPSJub25lIiBvcGFjaXR5PSIuNSIvPjxwYXRoIGQ9Ik0yMTcgNjk0IHEyMDAgLTEzIDQwMCAwIiBzdHJva2U9IiM4YTQ1MjkiIHN0cm9rZS13aWR0aD0iMS42IiBmaWxsPSJub25lIiBvcGFjaXR5PSIuNSIvPjxwYXRoIGQ9Ik04NyA3MTIgcTIwMCAtMTEgNDAwIDAiIHN0cm9rZT0iIzhhNDUyOSIgc3Ryb2tlLXdpZHRoPSIxLjYiIGZpbGw9Im5vbmUiIG9wYWNpdHk9Ii41Ii8+PHBhdGggZD0iTTE4MSA3MzAgcTIwMCAtMjIgNDAwIDAiIHN0cm9rZT0iIzhhNDUyOSIgc3Ryb2tlLXdpZHRoPSIxLjYiIGZpbGw9Im5vbmUiIG9wYWNpdHk9Ii41Ii8+PHBhdGggZD0iTTIgNzQ4IHEyMDAgLTI0IDQwMCAwIiBzdHJva2U9IiM4YTQ1MjkiIHN0cm9rZS13aWR0aD0iMS42IiBmaWxsPSJub25lIiBvcGFjaXR5PSIuNSIvPjxwYXRoIGQ9Ik0yMDMgNzY2IHEyMDAgLTE2IDQwMCAwIiBzdHJva2U9IiM4YTQ1MjkiIHN0cm9rZS13aWR0aD0iMS42IiBmaWxsPSJub25lIiBvcGFjaXR5PSIuNSIvPjxwYXRoIGQ9Ik00OTEgNzg0IHEyMDAgLTIwIDQwMCAwIiBzdHJva2U9IiM4YTQ1MjkiIHN0cm9rZS13aWR0aD0iMS42IiBmaWxsPSJub25lIiBvcGFjaXR5PSIuNSIvPjxwYXRoIGQ9Ik0xODkgODAyIHEyMDAgLTIwIDQwMCAwIiBzdHJva2U9IiM4YTQ1MjkiIHN0cm9rZS13aWR0aD0iMS42IiBmaWxsPSJub25lIiBvcGFjaXR5PSIuNSIvPjxwYXRoIGQ9Ik00MjMgODIwIHEyMDAgLTExIDQwMCAwIiBzdHJva2U9IiM4YTQ1MjkiIHN0cm9rZS13aWR0aD0iMS42IiBmaWxsPSJub25lIiBvcGFjaXR5PSIuNSIvPjxwYXRoIGQ9Ik01ODUgODM4IHEyMDAgLTEwIDQwMCAwIiBzdHJva2U9IiM4YTQ1MjkiIHN0cm9rZS13aWR0aD0iMS42IiBmaWxsPSJub25lIiBvcGFjaXR5PSIuNSIvPjxwYXRoIGQ9Ik00NTAgODU2IHEyMDAgLTI3IDQwMCAwIiBzdHJva2U9IiM4YTQ1MjkiIHN0cm9rZS13aWR0aD0iMS42IiBmaWxsPSJub25lIiBvcGFjaXR5PSIuNSIvPjxwYXRoIGQ9Ik0xMSA4NzQgcTIwMCAtMjYgNDAwIDAiIHN0cm9rZT0iIzhhNDUyOSIgc3Ryb2tlLXdpZHRoPSIxLjYiIGZpbGw9Im5vbmUiIG9wYWNpdHk9Ii41Ii8+PHJlY3Qgd2lkdGg9IjEyMDAiIGhlaWdodD0iOTAwIiBmaWx0ZXI9InVybCgjZykiLz48L3N2Zz4=") 50% 100%/cover no-repeat;color:#22120a}
+.sand.asleep{background:#ecd2ca;color:#2a1214}
+.sand.soon{background:#f7bd48;color:#2b1705}
+.yellow{background:#f7bd48;color:#2b1705}.lilac{background:#dcc8f2;color:#29103d}.white{background:#fff}
+h1,h2{font-weight:600;letter-spacing:-.05em;line-height:.98;text-wrap:balance;overflow-wrap:anywhere}
+h1{font-size:clamp(46px,7.4cqw,116px)}
+h2{font-size:clamp(42px,7.6cqw,104px)}
+h1.tool,h2.tool{font-size:clamp(38px,5.4cqw,80px)}
+.lead{font-size:clamp(19px,1.7cqw,27px);line-height:1.4;letter-spacing:-.015em;max-width:28em;text-wrap:pretty}
+.small{font-size:14.5px;line-height:1.5}
+.say{display:grid;gap:clamp(18px,2cqw,30px);align-content:center;justify-items:start}
+.acts{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.card{background:#fff3e6;color:#22120a;border-radius:20px;padding:clamp(22px,2.4cqw,36px);min-width:0}
+.cardTitle{font-size:clamp(27px,2.5cqw,38px);letter-spacing:-.04em;line-height:1.1;margin-bottom:18px}
+.main{display:inline-flex;align-items:center;justify-content:center;gap:14px;border-radius:100px;background:#43190c;color:#fff3e6;font-weight:600;font-size:18px;line-height:1.25;letter-spacing:-.02em;padding:15px 26px;min-height:54px;text-decoration:none;text-align:center}
+.main:hover{background:#5d2816}
+.main:after{content:"→";color:#f2b58f;font-size:1.2em;line-height:1}
+.work .main{width:100%;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 22px;border-radius:12px;background:#111;color:#fff;font-weight:600;line-height:1.25;text-decoration:none;text-align:center;cursor:pointer}
+.btn:hover{background:#333}
+.btn.line{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}.btn.line:hover{background:#1111110f}
+.txt{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;padding:8px 0}
+.txt:hover{text-decoration-thickness:2px}
+.back,.back a{font-size:16px;font-weight:550;text-decoration:none}.back:hover,.back a:hover{text-decoration:underline;text-underline-offset:4px}
+.back:not(p):before,.back a:before{content:"← "}
+.work .back{margin-bottom:16px}
+.note{background:#ffd9d2;color:#5a1206;border-radius:12px;padding:12px 15px;margin-top:14px}
+.note.ok{background:#f7bd48;color:#2b1705}
+.sand.soon .note.ok{background:#fff3e6}
+.trap{position:absolute;left:-9999px}
+@container(min-width:900px){.two{grid-template-columns:minmax(0,1.12fr) minmax(400px,.88fr);gap:clamp(32px,5cqw,80px)!important}.two>.work{align-self:center}}
+
+
+.field{display:grid;gap:7px;margin-top:16px}.field>span:first-child{font-weight:600}
+input,textarea{width:100%;min-width:0;border:0;border-radius:10px;background:#fff;color:#111;padding:13px 15px;min-height:52px}
+textarea{resize:vertical}
+input::placeholder,textarea::placeholder{color:#6b6460}
+#providers{display:grid;gap:8px}
+#providers .btn{width:100%;background:#fff;color:#111;box-shadow:inset 0 0 0 1.5px #43190c30}#providers .btn:hover{box-shadow:inset 0 0 0 2px #43190c}
+#providers svg{width:20px;height:20px}
+.or{text-align:center;margin:14px 0 -4px}
+#mail .btn,#pin .btn{width:100%;margin-top:12px}#pin .txt{margin-top:10px}
+#code{font-size:28px;font-weight:600;letter-spacing:.22em}
+
+.rows{display:grid;gap:clamp(24px,3cqw,40px)}
+.row{display:grid;gap:14px 32px;align-items:center}
+.row b{display:block;font-weight:600;font-size:clamp(25px,3cqw,40px);letter-spacing:-.045em;line-height:1.1;overflow-wrap:anywhere}
+.row div>span{display:block;color:#5c5c61;margin-top:5px;max-width:42em}
+.row>.btn{justify-self:start}
+.row form{display:flex;gap:8px;width:100%}.row input:not([type=file]){background:#f0f0ee}
+@container(min-width:820px){.row:not(.wide){grid-template-columns:minmax(0,1fr) auto}.row>.btn{justify-self:end}.row form{width:min(440px,40cqw)}}
+.danger .btn{color:#9b1c08}
+.btn.sure{background:#9b1c08!important;color:#fff!important;box-shadow:none}
+
+
+.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px 30px}
+.start .in{min-height:calc(100svh - 74px);align-content:center}.home .in{min-height:min(760px,calc(100svh - 74px));align-content:space-between}
+.site{display:grid;gap:14px 28px;align-items:center;background:#fff3e6;border-radius:16px;padding:clamp(20px,2.2cqw,32px)}
+.site b{display:block;font-size:clamp(25px,2.9cqw,40px);letter-spacing:-.045em;line-height:1.1;overflow-wrap:anywhere}.site b a{text-decoration:none}.site b a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.site p{margin-top:6px}.site p:before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:9px;background:#b7a292}.site.on p:before{background:#1d8a46}.site.wait p:before{background:#f7bd48;box-shadow:0 0 0 1px #8a5a00}.site.pay p:before{background:#c0301a}
+@container(min-width:700px){.site{grid-template-columns:minmax(0,1fr) auto}}
+.stack{display:grid;gap:8px}.empty{background:#fff3e6;border-radius:16px;padding:clamp(22px,2.6cqw,38px);font-size:clamp(19px,1.7cqw,25px);line-height:1.4}
+.line-btn{display:inline-flex;align-items:center;min-height:54px;padding:13px 24px;border-radius:100px;background:#fff3e6;color:#43190c;font-weight:600;font-size:18px;letter-spacing:-.02em;text-decoration:none}.line-btn:hover{background:#fff}
+.yellow .btn.line:hover{background:#fff3e6}
+#settings .in{min-height:calc(100svh - 74px);align-content:start}
+.langs2{display:flex;flex-wrap:wrap;gap:6px}.langs2 .btn{background:#f0f0ee;color:#111}.langs2 [aria-pressed=true]{background:#111;color:#fff}
+
+
+@media(max-width:560px){main{gap:6px;padding:0 6px 6px}.start .in{min-height:0}.work{border-radius:16px;margin:0 -10px}.row form{flex-wrap:wrap}.row form .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.btn svg{width:20px;height:20px;flex:none}.yellow .row span{color:#5a3a0b}.acts .btn{white-space:nowrap}
+.lux{display:inline-flex;align-items:center;gap:10px;font-weight:500}.lux:before{content:"";flex:none;width:15px;height:21px;background:currentColor;-webkit-mask:var(--land) 50%/contain no-repeat;mask:var(--land) 50%/contain no-repeat;--land:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16.8 24'%3E%3Cpath d='M8.5 1.8L8.4 2.3L8.3 2.7L8.1 3.6L8.1 4.1L8.3 4.3L8.5 5.2L8.5 5.6L8.6 5.9L9 6.4L9.3 7.3L9.4 7.6L9.7 7.2L10 7.7L10.7 9.4L11 9.8L11.8 10.1L12.1 10.3L12.4 11L12.9 10.9L13.5 11.2L14.1 11.8L14.4 12L14.8 12.1L15.8 12.1L16.4 12.3L16.6 12.7L16.4 13.5L16.3 14.2L16.4 14.7L16.6 15.2L16.4 15.5L14.8 16.5L14.5 17L14.6 17.9L14.5 18.4L13.8 19.1L13.5 19.6L13.5 19.9L13.5 21L13.4 21.3L13.2 22.3L13.3 23.3L13.3 23.6L12.9 23.5L12.3 23.2L11.3 22.5L10.7 22.2L10.1 22.1L8.9 22.3L9.1 22.6L8.4 22.6L8.1 22.9L7.7 23.7L7.4 23.8L5.6 23.9L5.2 24L4.9 23.1L4.5 22.7L3.2 22.3L2.7 22.1L2.3 21.7L1.6 20.8L2.1 20.6L2.6 20.1L2.8 19.6L2.4 19.4L2.7 19.2L2.8 18.9L3.1 18.1L3.3 17.9L3.5 17.7L3.6 17.4L3.5 16.9L2.9 16.8L2.7 16.6L2.1 14.9L1.9 14.3L1.4 13.2L1.2 12.9L0.9 12.8L0.3 12.3L0.2 11.8L0.1 11.4L0.5 11L0.2 10.8L0.9 10.4L0.7 10.1L0.2 9.7L0.1 9.3L0.8 8L1.2 7.2L1.7 7.1L2.1 6.5L1.8 6.1L1.8 5.6L2.4 5.3L2.6 5.1L2.6 4.5L2.6 4.2L3 3.7L3.3 2.8L3.3 2.5L3.7 2.2L4.5 1.9L4.8 1.5L4.9 1.1L5 0.6L5.2 0.3L5.6 0.3L6 0L6.3 0.7L7.3 0.8L8.1 0.8L8.1 1.1L8.1 1.4L8.2 1.7L8.5 1.8z'/%3E%3C/svg%3E")}
+.lux{margin-top:clamp(20px,3cqw,44px)}
 </style></head>
-<body><main><header><h1>Your websites</h1><a href="#account" id="jump">Sign in ↓</a></header>
-<div class="paths"><a class="path" href="https://host.seek.lu/?view=upload"><span>↑</span><h2>Host an existing site</h2><p>Upload a ZIP or connect a public GitHub repository.</p></a>
-<a class="path" href="/builder/"><span>✦</span><h2>Build a new site</h2><p>Start with a free template and publish from the editor.</p></a></div>
-<div class="grid"><div>
-<section id="live" hidden><h2>Hosting</h2><div id="sites"></div></section>
-<section id="online" hidden><h2>Saved projects</h2><div id="projects"></div></section>
-<section><h2>On this device</h2><div id="drafts"></div></section>
-</div><aside id="account"><h2>Account</h2><p>Checking your account…</p></aside></div>
-</main><script src="/builder/cloud.js"></script><script>
-const el=id=>document.getElementById(id)
-let lang='en'
-try{if(['en','fr','de','lb'].includes(localStorage.lang))lang=localStorage.lang}catch{}
-const host='https://host.seek.lu/',url=(view='account')=>host+'?lang='+lang+'&view='+view+'#account'
-function node(tag,parent,label,href){
- const n=document.createElement(tag);if(label)n.textContent=label;if(href)n.href=href;parent.append(n);return n
+<body>
+<div hidden><button data-lang="en"></button><button data-lang="de"></button><button data-lang="fr"></button><button data-lang="lb"></button></div>
+<main>
+<section class="panel sand start" id="out" data-frame="#eec9ad #2b170d" hidden><div class="in two">
+<div class="say"><h1 data-t="h_out"></h1><p class="lead" data-t="l_out"></p></div>
+<div class="work card">
+<h2 class="cardTitle" data-t="signin"></h2>
+<div id="providers"></div><p class="or" id="or" data-t="or"></p>
+<form id="mail" novalidate><label class="field"><span data-t="email"></span><input id="email" type="email" autocomplete="email"></label><button class="btn" id="send" data-t="code"></button></form>
+<form id="pin" hidden novalidate><p id="pinText"></p><label class="field"><span data-t="pin"></span><input id="code" inputmode="numeric" maxlength="8" autocomplete="one-time-code"></label><button class="btn" data-t="signin"></button> <button type="button" class="txt" id="other" data-t="other"></button></form>
+<p class="note" id="signNote" role="alert" hidden></p>
+</div></div></section>
+
+<section class="panel sand home" id="in" data-frame="#eec9ad #2b170d" hidden><div class="in">
+<div class="top"><h1 data-t="h_in"></h1><a class="txt" href="#settings" data-t="tosettings"></a></div>
+<div class="stack"><div id="sites" class="stack"></div><p class="note" id="note" role="alert" hidden></p></div>
+<div class="acts"><a class="main" id="add" data-t="add"></a><a class="line-btn" href="/builder/" data-t="build"></a></div>
+</div></section>
+
+<section class="panel yellow" id="work" data-frame="#e9a52c #2b1705" hidden><div class="in">
+<h2 class="tool" data-t="h_drafts"></h2><div class="rows" id="drafts"></div>
+</div></section>
+
+<section class="panel white" id="settings" data-frame="#e4e4e1 #111" hidden><div class="in">
+<h2 class="tool" data-t="h_set"></h2>
+<div class="rows">
+<div class="row"><div><b data-t="email"></b><span id="who"></span></div></div>
+<div class="row"><div><b data-t="card"></b><span id="cardText"></span></div><a class="btn" id="cardGo"></a></div>
+<div class="row"><div><b data-t="ways"></b><span id="waysText"></span></div><div class="acts" id="ways"></div></div>
+<div class="row"><div><b data-t="language"></b></div><div class="langs2" id="langs"></div></div>
+<div class="row"><div><b data-t="old"></b><span data-t="oldText"></span></div><form id="claim" novalidate><input name="link" aria-label="host.seek.lu/my#…" placeholder="host.seek.lu/my#…" autocomplete="off" spellcheck="false"><button class="btn" data-t="addit"></button></form></div>
+<div class="row"><div><b data-t="out"></b><span data-t="outText"></span></div><button type="button" class="btn line" id="logout" data-t="out"></button></div>
+<div class="row danger"><div><b data-t="del"></b><span data-t="delText"></span></div><a class="btn line" id="del" data-t="delgo"></a></div>
+</div><p class="note" id="setNote" role="alert" hidden></p>
+<p class="lux" lang="lb">Gemaach zu Lëtzebuerg</p>
+</div></section>
+<section class="panel sand start" id="wait" data-frame="#eec9ad #2b170d"><div class="in"><h1 data-t="loading"></h1></div></section>
+</main>
+<script src="/builder/cloud.js"></script><script>
+// The account: websites, drafts and settings. Paying and managing one website happen on host.seek.lu.
+const HOST='https://host.seek.lu',LANGS=['en','de','fr','lb'],NAMES=['English','Deutsch','Français','Lëtzebuergesch'],$=q=>document.querySelector(q)
+const W={
+loading:['One moment.','Einen Moment.','Un instant.','Ee Moment.'],
+h_out:['Your account.','Ihr Konto.','Votre compte.','Äre Kont.'],l_out:['See your websites, pay, and go on with your drafts on any device.','Websites ansehen, bezahlen und Entwürfe auf jedem Gerät weiterbearbeiten.','Vos sites, vos paiements et vos brouillons, sur tous vos appareils.','Websäite kucken, bezuelen an Entwërf op all Apparat weidermaachen.'],
+signin:['Sign in','Anmelden','Se connecter','Umellen'],or:['or by email','oder per E-Mail','ou par e-mail','oder per E-Mail'],withp:['Continue with {p}','Weiter mit {p}','Continuer avec {p}','Weider mat {p}'],email:['Email','E-Mail','E-mail','E-Mail'],code:['Email me a code','Code per E-Mail schicken','Recevoir un code','Code per E-Mail schécken'],pin:['The 8 digits from the email','Die 8 Ziffern aus der E-Mail','Les 8 chiffres reçus par e-mail','Déi 8 Zifferen aus der E-Mail'],other:['Use another email','Andere E-Mail benutzen','Utiliser un autre e-mail','Aner E-Mail benotzen'],
+pintext:['I sent a code to {email}. It works for 10 minutes.','Ich habe einen Code an {email} geschickt. Er gilt 10 Minuten.','J’ai envoyé un code à {email}. Il est valable 10 minutes.','Ech hunn e Code un {email} geschéckt. E gëllt 10 Minutten.'],
+mailbad:['Please type your full email address.','Bitte geben Sie Ihre ganze E-Mail-Adresse ein.','Merci d’écrire votre adresse e-mail complète.','Gitt w.e.g. Är ganz E-Mail-Adress an.'],pinbad:['That code doesn’t match or is too old. Check it, or ask for a new one.','Dieser Code stimmt nicht oder ist zu alt. Prüfen Sie ihn oder fordern Sie einen neuen an.','Ce code est incorrect ou trop ancien. Vérifiez-le ou demandez-en un nouveau.','Dëse Code stëmmt net oder ass ze al. Kuckt en no oder frot en neien un.'],slow:['Too many tries. Please wait an hour, or use Google or GitHub.','Zu viele Versuche. Bitte warten Sie eine Stunde oder nutzen Sie Google oder GitHub.','Trop d’essais. Attendez une heure ou utilisez Google ou GitHub.','Ze vill Versich. Waart w.e.g. eng Stonn oder huelt Google oder GitHub.'],
+failed:['That sign-in didn’t work. If you signed in by email before, use the code first. Then you can link Google or GitHub in the settings.','Diese Anmeldung hat nicht geklappt. Wenn Sie sich früher per E-Mail angemeldet haben, nehmen Sie zuerst den Code. Danach können Sie Google oder GitHub in den Einstellungen verbinden.','Cette connexion n’a pas marché. Si vous utilisiez l’e-mail avant, prenez d’abord le code. Ensuite, associez Google ou GitHub dans les réglages.','Dës Umeldung huet net geklappt. Wann Dir Iech virdru per E-Mail ugemellt hutt, huelt fir d’éischt de Code. Duerno kënnt Dir Google oder GitHub an den Astellunge verbannen.'],
+error:['That didn’t work. Please try again.','Das hat nicht geklappt. Bitte versuchen Sie es nochmals.','Ça n’a pas marché. Merci de réessayer.','Dat huet net geklappt. Probéiert w.e.g. nach eng Kéier.'],offline:['Your account can’t be reached right now. Please try again in a moment.','Ihr Konto ist gerade nicht erreichbar. Bitte versuchen Sie es gleich nochmals.','Votre compte est injoignable pour le moment. Réessayez dans un instant.','Äre Kont ass grad net z’erreechen. Probéiert w.e.g. gläich nach eng Kéier.'],
+h_in:['Your websites.','Ihre Websites.','Vos sites.','Är Websäiten.'],tosettings:['Account settings ↓','Kontoeinstellungen ↓','Réglages du compte ↓','Kont-Astellungen ↓'],add:['Put a website online','Website online stellen','Mettre un site en ligne','Websäit online setzen'],build:['Build a new one','Neue bauen','En créer un','Eng nei bauen'],
+none:['No website yet. The first 48 hours are free.','Noch keine Website. Die ersten 48 Stunden sind gratis.','Pas encore de site. Les 48 premières heures sont gratuites.','Nach keng Websäit. Déi éischt 48 Stonne si gratis.'],
+s_waiting:['I’m checking it','Wird geprüft','En vérification','Gëtt gekuckt'],s_new:['The file is still missing','Die Datei fehlt noch','Il manque le fichier','De Fichier feelt nach'],s_trial:['Free until {d}','Gratis bis {d}','Gratuit jusqu’au {d}','Gratis bis {d}'],s_paid:['Paid until {d}','Bezahlt bis {d}','Payé jusqu’au {d}','Bezuelt bis {d}'],s_late:['Time ended on {d}. Please pay soon','Laufzeit endete am {d}. Bitte bald bezahlen','Période terminée le {d}. Merci de payer bientôt','Lafzäit war den {d} eriwwer. Bezuelt w.e.g. geschwënn'],s_stopped:['Offline since {d}','Offline seit {d}','Hors ligne depuis le {d}','Offline zanter dem {d}'],s_refused:['Not accepted','Nicht angenommen','Refusé','Net ugeholl'],
+b_file:['Add file','Datei hinzufügen','Ajouter le fichier','Fichier derbäisetzen'],b_manage:['Manage','Verwalten','Gérer','Geréieren'],b_keep:['Keep it online','Online behalten','Garder en ligne','Online behalen'],b_more:['Add months','Verlängern','Prolonger','Verlängeren'],b_backup:['Bring it back','Zurückholen','Remettre en ligne','Zréckhuelen'],
+h_drafts:['Your drafts.','Ihre Entwürfe.','Vos brouillons.','Är Entwërf.'],untitled:['Without a name','Ohne Namen','Sans nom','Ouni Numm'],d_cloud:['Saved on {d}','Gespeichert am {d}','Enregistré le {d}','Gespäichert den {d}'],d_local:['Only on this device','Nur auf diesem Gerät','Seulement sur cet appareil','Nëmmen op dësem Apparat'],open:['Go on','Weiterbearbeiten','Continuer','Weidermaachen'],remove:['Remove','Entfernen','Retirer','Ewechhuelen'],sure:['Really remove?','Wirklich entfernen?','Vraiment retirer ?','Wierklech ewech?'],conflict:['It changed on another device. Please reload the page.','Er wurde auf einem anderen Gerät geändert. Bitte laden Sie die Seite neu.','Il a été modifié sur un autre appareil. Rechargez la page.','E gouf op engem aneren Apparat geännert. Luet d’Säit w.e.g. nei.'],
+h_set:['Settings.','Einstellungen.','Réglages.','Astellungen.'],card:['Payment card','Zahlungskarte','Carte de paiement','Bezuelkaart'],c_has:['•••• {n}. Nothing is charged unless you order it.','•••• {n}. Abgebucht wird nur, was Sie bestellen.','•••• {n}. Seul ce que vous commandez est débité.','•••• {n}. Et gëtt nëmmen ofgeholl, wat Dir bestellt.'],c_no:['Not confirmed yet. It costs €0 and is only needed once.','Noch nicht bestätigt. Das kostet 0 € und ist nur einmal nötig.','Pas encore vérifiée. Cela coûte 0 € et se fait une seule fois.','Nach net bestätegt. Dat kascht 0 € an ass nëmmen eemol néideg.'],c_change:['Change','Ändern','Changer','Änneren'],c_add:['Confirm card','Karte bestätigen','Vérifier la carte','Kaart bestätegen'],c_ok:['Your card is confirmed.','Ihre Karte ist bestätigt.','Votre carte est vérifiée.','Är Kaart ass bestätegt.'],
+ways:['Signing in','Anmeldung','Connexion','Umeldung'],w_mail:['Code by email','Code per E-Mail','Code par e-mail','Code per E-Mail'],w_link:['Link {p}','{p} verbinden','Associer {p}','{p} verbannen'],w_note:['The {p} account must use the same email.','Das Konto bei {p} muss dieselbe E-Mail haben.','Le compte {p} doit utiliser le même e-mail.','De Kont bei {p} muss déiselwecht E-Mail hunn.'],
+language:['Language','Sprache','Langue','Sprooch'],old:['Older website','Ältere Website','Ancien site','Eeler Websäit'],oldText:['You have a private link from before accounts existed? Add it here.','Sie haben noch einen privaten Link aus der Zeit vor den Konten? Hier hinzufügen.','Vous avez encore un lien privé d’avant les comptes ? Ajoutez-le ici.','Dir hutt nach e private Link vu virun de Konten? Hei derbäisetzen.'],addit:['Add','Hinzufügen','Ajouter','Derbäisetzen'],claimed:['Added. It’s in your list now.','Hinzugefügt. Sie steht jetzt in Ihrer Liste.','Ajouté. Il est maintenant dans votre liste.','Derbäigesat. Se steet elo an Ärer Lëscht.'],claimbad:['I can’t find a website for that link and your email.','Zu diesem Link und Ihrer E-Mail finde ich keine Website.','Je ne trouve aucun site pour ce lien et votre e-mail.','Ech fannen keng Websäit fir dëse Link an Är E-Mail.'],
+out:['Sign out','Abmelden','Se déconnecter','Ofmellen'],outText:['Signs you out on all devices.','Meldet Sie auf allen Geräten ab.','Vous déconnecte de tous vos appareils.','Mellt Iech op allen Apparater of.'],del:['Delete account','Konto löschen','Supprimer le compte','Kont läschen'],delText:['Write to me and I delete the account, the websites and the drafts.','Schreiben Sie mir, dann lösche ich Konto, Websites und Entwürfe.','Écrivez-moi et je supprime le compte, les sites et les brouillons.','Schreift mir, da läschen ech Kont, Websäiten an Entwërf.'],delgo:['Write an email','E-Mail schreiben','Écrire un e-mail','E-Mail schreiwen'],
 }
-const box=el('account')
-function action(title,href){node('a',box,title,href).className='btn'}
-function project(list,title,href,desc,remove){
- const row=node('article',el(list)),info=node('div',row)
- node('a',info,title||'Untitled website',href);node('small',info,desc)
- if(remove)node('button',row,'Remove draft').onclick=async()=>{
-  if(!confirm('Remove this editable draft? A hosted site will stay online.'))return
-  try{await remove();row.remove()}catch{alert('Could not remove. Refresh and retry.')}
- }
+const params=new URLSearchParams(location.search)
+let lang='en';try{lang=[params.get('lang'),localStorage.lang].find(l=>LANGS.includes(l))||'en';localStorage.lang=lang}catch{}
+const t=(k,d={})=>W[k][LANGS.indexOf(lang)].replace(/\{(\w+)\}/g,(_,x)=>d[x]??'')
+const day=s=>new Date(s*1000).toLocaleDateString({en:'en-GB',de:'de-DE',fr:'fr-FR',lb:'de-LU'}[lang],{day:'numeric',month:'long',year:'numeric'})
+function make(tag,text,name,href){const n=document.createElement(tag);if(text)n.textContent=text;if(name)n.className=name;if(href)n.href=href;return n}
+function note(id,text='',ok=false){const n=$(id);n.textContent=text;n.hidden=!text;n.classList.toggle('ok',ok);if(text)n.scrollIntoView({block:'nearest'})}
+async function call(path='',body){
+ const r=await fetch(HOST+'/api/account'+path,{credentials:'include',cache:'no-store',method:body?'POST':'GET',body:body&&JSON.stringify(body)}),d=await r.json().catch(()=>({}))
+ if(!r.ok)throw Error(d.error||'error');return d
 }
-for(const key of ['restaurants','barbers','garages','fitness','construction','florists']){
- try{const draft=JSON.parse(localStorage.getItem('seek-project:'+key));if(draft)project('drafts',draft.name,'/builder/?template='+key+'&saved=1','Local copy · '+key,()=>{localStorage.removeItem('seek-project:'+key);sessionStorage.removeItem('seek-draft-v1:'+key)})}catch{}
+let me=null,projects=[],down=false
+const ICONS={
+  google: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285f4" d="M23 12.3c0-.8-.1-1.500-.2-2.300H12v4.500h6.200a5.300 5.300 0 0 1-2.300 3.500v2.900h3.700c2.200-2 3.400-5 3.400-8.600z"/><path fill="#34a853" d="M12 23.500c3.100 0 5.700-1 7.600-2.800l-3.700-2.900c-1 .7-2.300 1.100-3.900 1.100-3 0-5.500-2-6.400-4.700H1.800v3A11.500 11.500 0 0 0 12 23.500z"/><path fill="#fbbc05" d="M5.600 14.200a6.900 6.900 0 0 1 0-4.400v-3H1.800a11.500 11.500 0 0 0 0 10.400z"/><path fill="#ea4335" d="M12 5.100c1.700 0 3.200.6 4.400 1.700L19.700 3.500A11.500 11.500 0 0 0 1.800 6.800l3.800 3C6.500 7.100 9 5.100 12 5.100z"/></svg>',
+  github: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .8a11.500 11.500 0 0 0-3.600 22.400c.6.100.8-.2.8-.6v-2c-3.200.7-3.900-1.500-3.900-1.500-.5-1.300-1.300-1.700-1.300-1.700-1-.7.1-.7.1-.7 1.200.100 1.800 1.200 1.800 1.200 1 1.800 2.700 1.300 3.400 1 .100-.8.4-1.300.7-1.600-2.500-.3-5.200-1.300-5.200-5.700 0-1.300.4-2.300 1.200-3.100-.1-.3-.5-1.500.1-3.100 0 0 1-.3 3.200 1.200a11 11 0 0 1 5.800 0c2.200-1.500 3.200-1.200 3.200-1.200.6 1.600.2 2.800.1 3.100.7.8 1.200 1.900 1.200 3.100 0 4.400-2.700 5.400-5.300 5.700.4.400.8 1.100.8 2.200v3.200c0 .4.2.7.8.6A11.500 11.500 0 0 0 12 .8z"/></svg>'
 }
-if(!el('drafts').children.length)node('p',el('drafts'),'Local drafts you save in this browser will appear here.')
-async function init(){
- try{
-  const d=await seekProjects()
-  box.replaceChildren();el('jump').textContent='Account settings ↓'
-  node('h2',box,'Payment card')
-  node('p',box,d.card?'Verified'+(d.last4?' · •••• '+d.last4:''):'Verify a card to start hosting. No charge for verification.')
-  action(d.card?'Change card':'Verify card',url('card'))
-  action('Sign-in & settings',url())
-  el('online').hidden=false
-  for(const p of d.projects)project('projects',p.title,'/builder/?project='+p.id,(p.name?p.name+'.seek.lu':'Draft')+' · '+new Date(p.updated*1000).toLocaleDateString(lang),()=>seekProjects('/'+p.id+'/remove?rev='+p.rev,{}))
-  if(!d.projects.length)node('p',el('projects'),'Choose Save in the editor to keep a project here.')
-  el('live').hidden=false
-  if(!d.sites)node('a',el('sites'),'See hosting & payments →',url())
-  else if(!d.sites.length)node('p',el('sites'),'Get 48 hours free after approval. Then choose your months from €9/month. No automatic renewal.')
-  for(const s of d.sites||[]){
-   const link=host+'my?lang='+lang+'#site-'+s.id
-   const row=node('article',el('sites')),info=node('div',row)
-   node('a',info,s.name+'.seek.lu',link)
-   node('small',info,({waiting:'In review',new:'Awaiting upload',live:s.plan==='paid'?'Paid':'Free trial',stopped:'Offline',late:'Expired',refused:'Declined'})[s.state]+(s.ends?' · '+new Date(s.ends*1000).toLocaleDateString(lang):''))
-   node('a',row,s.pay?(s.plan==='paid'?'Extend hosting':'Buy hosting'):'Manage',s.pay?link.replace('my?','my?pay=1&'):link).className='btn'
-  }
- }catch(err){
-  box.replaceChildren();node('h2',box,'Sign in')
-  try{
-   const status=await (await fetch(host+'api/account/status',{cache:'no-store'})).json()
-   if(!status.enabled)throw Error()
-   node('p',box,'Open your projects on any device and manage hosting.')
-   for(const [key,name] of [['google','Google'],['github','GitHub']])if(status.providers.includes(key))action('Continue with '+name,host+'api/account/oauth/'+key+'?lang='+lang)
-   action('Continue with email',url())
-  }catch{node('p',box,'Account connection unavailable.');action('Open hosting',url())}
- }
+const TEMPLATES=['restaurants','barbers','garages','fitness','construction','florists']
+function drafts(){
+ const list=projects.map(p=>({name:p.title,text:t('d_cloud',{d:day(p.updated)})+(p.name?' · '+p.name+'.seek.lu':''),href:'/builder/?project='+p.id,remove:()=>seekProjects('/'+p.id+'/remove?rev='+p.rev,{}).then(()=>{projects=projects.filter(x=>x!==p)})}))
+ for(const k of TEMPLATES)try{const d=JSON.parse(localStorage.getItem('seek-project:'+k));if(d)list.push({name:d.name,text:t('d_local'),href:'/builder/?template='+k+'',remove:async()=>{localStorage.removeItem('seek-project:'+k);sessionStorage.removeItem('seek-draft-v1:'+k)}})}catch{}
+ return list
 }
-init();window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
-</script></body></html>
+function draw(){
+ document.documentElement.lang=lang
+ document.querySelectorAll('[data-t]').forEach(n=>n.textContent=t(n.dataset.t))
+ const inside=!!me?.email
+ $('#wait').hidden=!!me||down;$('#out').hidden=!(me||down)||inside;$('#in').hidden=$('#settings').hidden=!inside
+ const make2=(p,text,f)=>{const b=make('button','','btn');b.type='button';b.innerHTML=ICONS[p];b.append(text);b.onclick=f;return b},title=p=>p==='google'?'Google':'GitHub'
+ $('#providers').replaceChildren(...(me?.providers||[]).filter(p=>ICONS[p]).map(p=>make2(p,t('withp',{p:title(p)}),()=>location.assign(HOST+'/api/account/oauth/'+p+'?back=account&lang='+lang))))
+ $('#or').hidden=!(me?.providers||[]).length||!$('#pin').hidden;$('#pinText').textContent=t('pintext',{email:$('#email').value})
+ const list=drafts();$('#work').hidden=!list.length
+ $('#drafts').replaceChildren(...list.map(d=>{
+  const row=make('div','','row'),info=make('div'),acts=make('div','','acts'),x=make('button',t('remove'),'txt');x.type='button'
+  info.append(make('b',d.name||t('untitled')),make('span',d.text));acts.append(make('a',t('open'),'btn',d.href),x);row.append(info,acts)
+  x.onclick=async()=>{if(!x.dataset.sure){x.dataset.sure=1;x.textContent=t('sure');return}x.disabled=true;try{await d.remove();draw()}catch(e){x.disabled=false;x.textContent=t(e.message==='conflict'?'conflict':'error')}};return row}))
+ if(!inside)return
+ $('#add').href=HOST+'/?lang='+lang
+ $('#sites').replaceChildren(...(me.sites.length?me.sites.map(s=>{
+  const card=make('article','','site '+({live:'on',waiting:'wait',new:'wait',late:'pay'}[s.state]||'')),info=make('div'),b=make('b'),link=HOST+'/my?lang='+lang+(s.pay?'&pay=1':'')+'#site-'+s.id
+  b.append(make('a',s.name+'.seek.lu','',link.replace('&pay=1','')))
+  info.append(b,make('p',(s.level==='plus'?'Plus · ':'')+(s.state==='live'?t(s.plan==='paid'?'s_paid':'s_trial',{d:day(s.ends)}):t('s_'+s.state,{d:day(s.ends)}))))
+  card.append(info,make('a',t(s.state==='new'?'b_file':!s.pay?'b_manage':s.state==='stopped'?'b_backup':s.plan==='paid'?'b_more':'b_keep'),'btn',link));return card}):[make('p',t('none'),'empty')]))
+ $('#who').textContent=me.email
+ $('#cardText').textContent=me.card?t('c_has',{n:me.card}):t('c_no');$('#cardGo').textContent=t(me.card?'c_change':'c_add');$('#cardGo').href=HOST+'/?view=card&lang='+lang
+ const linked=(me.linked||[]).map(title),open=me.providers.filter(p=>ICONS[p])
+ $('#waysText').textContent=[t('w_mail'),...linked].join(', ')+'. '+(open.length?t('w_note',{p:open.map(title).join(' / ')}):'')
+ $('#ways').replaceChildren(...open.map(p=>make2(p,t('w_link',{p:title(p)}),async()=>{try{location.assign((await call('/oauth/'+p+'?back=account&lang='+lang,{})).url)}catch{note('#setNote',t('error'))}})))
+ $('#langs').replaceChildren(...LANGS.map((l,i)=>{const b=make('button',NAMES[i],'btn');b.type='button';b.lang=l;b.setAttribute('aria-pressed',l===lang);b.onclick=()=>speak(l);return b}))
+ $('#del').href='mailto:support@seek.lu?subject='+encodeURIComponent(t('del'))
+}
+function speak(l){lang=l;try{localStorage.lang=l}catch{}draw()}
+document.querySelectorAll('body>div [data-lang]').forEach(b=>b.onclick=()=>speak(b.dataset.lang))
+$('#mail').onsubmit=async e=>{
+ e.preventDefault();note('#signNote');const b=$('#send'),email=$('#email').value.trim()
+ if(b.disabled)return
+ if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email))return note('#signNote',t('mailbad'))
+ b.disabled=true
+ try{await call('/code',{email,lang});step(true)}catch(x){note('#signNote',t({slow:'slow',fields:'mailbad'}[x.message]||'error'))}finally{b.disabled=false}
+}
+function step(pin){$('#mail').hidden=$('#providers').hidden=pin;$('#pin').hidden=!pin;$('#code').value='';note('#signNote');draw();$(pin?'#code':'#email').focus()}
+$('#other').onclick=()=>step(false)
+$('#code').oninput=e=>{const c=e.target.value.replace(/\D/g,'');if(c!==e.target.value)e.target.value=c;if(c.length===8)$('#pin').requestSubmit()}
+let busy=false
+$('#pin').onsubmit=async e=>{
+ e.preventDefault();if(busy)return;busy=true;note('#signNote')
+ try{await call('/verify',{email:$('#email').value.trim(),code:$('#code').value,lang});step(false);await load();scrollTo(0,0)}catch(x){note('#signNote',t(x.message==='signin'?'pinbad':'error'))}finally{busy=false}
+}
+$('#logout').onclick=async()=>{try{await call('/logout',{});me=null;projects=[];await load();scrollTo(0,0)}catch{note('#setNote',t('error'))}}
+$('#claim').onsubmit=async e=>{e.preventDefault();const i=e.target.elements.link;if(!i.value.trim())return i.focus();try{await call('/claim',{link:i.value.trim()});i.value='';await load();note('#setNote',t('claimed'),true)}catch{note('#setNote',t('claimbad'))}}
+async function load(){
+ try{me=await call();down=false}catch{me=null;down=true}
+ if(me?.email)try{projects=(await seekProjects()).projects}catch{}
+ draw()
+ if(down){$('#mail').hidden=true;note('#signNote',t('offline'))}
+}
+load().then(()=>{
+ if(params.get('signin')==='failed')note(me?.email?'#note':'#signNote',t('failed'))
+ if(location.hash==='#settings'&&me?.email){$('#settings').scrollIntoView();if(params.get('card')==='ok')note('#setNote',t('c_ok'),true)}
+ if(params.has('signin')||params.has('card')||params.has('lang'))history.replaceState(null,'',location.pathname+location.hash)
+})
+addEventListener('pageshow',e=>{if(e.persisted)load()})
+</script><script defer src="/seek-nav.js?v=8"></script>
+</body></html>
