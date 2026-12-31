@@ -17,22 +17,18 @@ Every ending is looked up in the DNS first. Only a clear answer from a registry 
 
 ## Putting it online
 
-Not online yet. It needs a container beside `seek-web` in `~/seek/compose.yaml`:
+Not online yet. `server.py` and `install.sh` go to `~/seek/address-check/` on the server, then `sh ~/seek/address-check/install.sh` (asks for the sudo password). `Put address check live.bat` in the project files (address-check/live) does both from the owner's PC.
 
-```yaml
-  seek-address:
-    image: python:3.13-alpine
-    command: python /app/server.py
-    volumes: ["./website/tools/address-check:/app:ro"]
-    environment: { PYTHONDONTWRITEBYTECODE: "1" }
-    user: "65534"
-    read_only: true
-    cap_drop: [ALL]
-    restart: unless-stopped
-```
+- It adds `compose.override.yaml` beside `compose.yaml`: a small container `seek-address` and the route `/api/address` in `seek-web`. Plain `docker compose` commands in `~/seek` read both files; with `-f compose.yaml` the check would drop out.
+- It compares the homepage before and after, asks for restena.lu as a real test, and goes back by itself if anything fails.
+- Undo: `sh ~/seek/address-check/install.sh remove`
+- The website never depends on it: if the lookup is down, only the box says it isn't working.
+- `update.sh` doesn't touch that folder. After changing `server.py`, run the installer again.
 
-and in the nginx server block of `seek-web` (no access log, because the address holds the name a visitor typed):
+## Using the box in a page
 
-```nginx
-location = /api/address { access_log off; proxy_pass http://seek-address:8097; }
+```html
+<link rel="stylesheet" href="/wish-address.css?v=1">
+<script defer src="/wish-address.js?v=1"></script>
+<wish-address></wish-address>
 ```
