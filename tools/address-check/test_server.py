@@ -24,6 +24,11 @@ class Registries(Reset):
                            ("RESERVED", "blocked"), ("RESERVED,PENDING_DELETE", "blocked")):
             self.assertEqual(self.says(f"% hi\r\ndomainname:   abc.lu\r\ndomaintype:   {kind}\r\n", "abc.lu")[0], want)
 
+    def test_lu_no_such_domain(self):
+        real = "% legal notice\n%\n% WHOIS abc.lu\n% No such domain\n"
+        self.assertEqual(self.says(real, "abc.lu")[0], "free")
+        self.assertEqual(self.says(real, "abd.lu")[0], "unknown")
+
     def test_lu_limit_is_not_free_and_pauses(self):
         self.assertEqual(self.says("% Too many queries, wait 60 seconds", "abc.lu")[0], "unknown")
         found, talk = self.says("domainname: abd.lu\ndomaintype: FREE", "abd.lu")
@@ -36,7 +41,7 @@ class Registries(Reset):
 
     def test_be(self):
         for status, want in (("AVAILABLE", "free"), ("NOT AVAILABLE", "taken"), ("NOT ALLOWED", "blocked")):
-            self.assertEqual(self.says(f"% .be\n%% RC=0\nDomain: abc.be\nStatus: {status}\n", "abc.be")[0], want)
+            self.assertEqual(self.says(f"% .be\n%% RC=0\nDomain:\tabc.be\r\nStatus:\t{status}\r\n", "abc.be")[0], want)
         self.assertEqual(self.says("%% RC=-2\n", "abc.be")[0], "unknown")
 
     def test_network_down(self):
