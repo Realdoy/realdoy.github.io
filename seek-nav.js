@@ -45,7 +45,7 @@ footer{display:grid;grid-template-columns:repeat(3,auto) 1fr;gap:26px clamp(32px
 footer h2{margin:0 0 6px;font:inherit;font-weight:600}
 footer a{display:inline-flex;align-items:center;min-height:30px}
 footer a:hover{text-decoration:underline;text-underline-offset:4px}
-footer .lux{justify-self:end;align-self:end;margin:0}
+footer .lux{justify-self:end;align-self:end;margin:0;gap:18px;font-size:19px;font-weight:600;letter-spacing:-.03em}footer .lux:before{width:98px;height:140px}
 .lux{display:inline-flex;align-items:center;gap:10px;font-weight:500}.lux:before{content:"";flex:none;width:15px;height:21px;background:currentColor;-webkit-mask:var(--land) 50%/contain no-repeat;mask:var(--land) 50%/contain no-repeat;--land:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16.8 24'%3E%3Cpath d='M8.5 1.8L8.4 2.3L8.3 2.7L8.1 3.6L8.1 4.1L8.3 4.3L8.5 5.2L8.5 5.6L8.6 5.9L9 6.4L9.3 7.3L9.4 7.6L9.7 7.2L10 7.7L10.7 9.4L11 9.8L11.8 10.1L12.1 10.3L12.4 11L12.9 10.9L13.5 11.2L14.1 11.8L14.4 12L14.8 12.1L15.8 12.1L16.4 12.3L16.6 12.7L16.4 13.5L16.3 14.2L16.4 14.7L16.6 15.2L16.4 15.5L14.8 16.5L14.5 17L14.6 17.9L14.5 18.4L13.8 19.1L13.5 19.6L13.5 19.9L13.5 21L13.4 21.3L13.2 22.3L13.3 23.3L13.3 23.6L12.9 23.5L12.3 23.2L11.3 22.5L10.7 22.2L10.1 22.1L8.9 22.3L9.1 22.6L8.4 22.6L8.1 22.9L7.7 23.7L7.4 23.8L5.6 23.9L5.2 24L4.9 23.1L4.5 22.7L3.2 22.3L2.7 22.1L2.3 21.7L1.6 20.8L2.1 20.6L2.6 20.1L2.8 19.6L2.4 19.4L2.7 19.2L2.8 18.9L3.1 18.1L3.3 17.9L3.5 17.7L3.6 17.4L3.5 16.9L2.9 16.8L2.7 16.6L2.1 14.9L1.9 14.3L1.4 13.2L1.2 12.9L0.9 12.8L0.3 12.3L0.2 11.8L0.1 11.4L0.5 11L0.2 10.8L0.9 10.4L0.7 10.1L0.2 9.7L0.1 9.3L0.8 8L1.2 7.2L1.7 7.1L2.1 6.5L1.8 6.1L1.8 5.6L2.4 5.3L2.6 5.1L2.6 4.5L2.6 4.2L3 3.7L3.3 2.8L3.3 2.5L3.7 2.2L4.5 1.9L4.8 1.5L4.9 1.1L5 0.6L5.2 0.3L5.6 0.3L6 0L6.3 0.7L7.3 0.8L8.1 0.8L8.1 1.1L8.1 1.4L8.2 1.7L8.5 1.8z'/%3E%3C/svg%3E")}
 @media(prefers-reduced-motion:no-preference){.langs:not([hidden]){animation:in .18s ease-out}@keyframes in{from{opacity:0;transform:translateY(-6px)}}}
 @media(prefers-reduced-motion:reduce){*,:host{transition:none!important}}
@@ -53,7 +53,7 @@ footer .lux{justify-self:end;align-self:end;margin:0}
 @media(min-width:1081px){.all,.sheet{display:none!important}}
 @media(max-width:760px){
 nav{min-height:58px;padding:6px 10px 6px 16px}.logo svg{height:20px}nav a,nav button{padding:0 10px}.account.account{padding:0 14px}.account svg,.lang>button svg{display:none}
-footer{grid-template-columns:1fr 1fr;padding:26px 22px 32px}footer a{min-height:44px}footer .lux{justify-self:start}
+footer{grid-template-columns:1fr 1fr;padding:26px 22px 32px}footer a{min-height:44px}footer .lux{justify-self:start;grid-column:1/-1;margin-top:8px}
 }
 @media(max-width:540px){.appAction.appAction{display:none}}
 @media(max-width:374px){nav a,nav button{padding:0 7px}.logo svg{height:17px}.account.account{padding:0 11px}nav{padding-left:10px}}
@@ -61,7 +61,7 @@ footer{grid-template-columns:1fr 1fr;padding:26px 22px 32px}footer a{min-height:
 sh.adoptedStyleSheets=[css]
 // The other links sit at the end of the page, on the frame. Not on the editor, the account, the designs or the hosting pages.
 let foot=null
-const trades=!!document.querySelector('footer a[href*="/websites/"]'),hasLux=!!document.querySelector('.lux')
+const trades=!!document.querySelector('footer a[href*="/websites/"]')
 if(mainHeader||productHeader||document.querySelector('footer.foot')){
  foot=document.createElement('seek-foot')
  foot.attachShadow({mode:'open'}).adoptedStyleSheets=[css]
@@ -87,7 +87,7 @@ if(foot)foot.shadowRoot.innerHTML='<footer>'+[
  [tr('Services','Angebot','Services','Offer'),[[tr('Try hosting for free','Hosting gratis testen','Tester l’hébergement','Hosting gratis testen'),'/free-website-hosting/'],[tr('Minecraft server','Minecraft-Server','Serveur Minecraft','Minecraft-Server'),hostURL+'minecraft/'],[tr('Check my website','Meine Website prüfen','Vérifier mon site','Meng Websäit kucken'),'https://check.seek.lu/'],[tr('Privacy','Datenschutz','Confidentialité','Dateschutz'),'/seek/privacy.html']]],
  [tr('Free apps','Kostenlose Apps','Applis gratuites','Gratis Appen'),[['Seek Browser','/seek/'],['Seek Phone','/seek-phone/'],['WinDotra','/windotra/'],['Flimmer','https://flimmer-app.duckdns.org/'],['One Dollar','/one-dollar/'],['Skins','/seek/skins.html']]],
  trades?null:[tr('Websites for','Websites für','Des sites pour','Websäite fir'),kinds]
-].filter(Boolean).map(([t,items])=>'<div><h2>'+t+'</h2>'+list(items)+'</div>').join('')+(hasLux?'':'<p class="lux" lang="lb">Gemaach zu Lëtzebuerg</p>')+'</footer>'
+].filter(Boolean).map(([t,items])=>'<div><h2>'+t+'</h2>'+list(items)+'</div>').join('')+'<p class="lux" lang="lb">Gemaach zu Lëtzebuerg</p>'+'</footer>'
 for(const box of [sh,foot?.shadowRoot])box?.querySelectorAll('a[href^="https://host.seek.lu/"]').forEach(a=>{const u=new URL(a.href);u.searchParams.set('lang',l);a.href=u})
 if(productHeader&&location.hostname==='seek.lu'){
  const local=[...productHeader.querySelectorAll('a[href]:not(.brand):not(.seek)')]
