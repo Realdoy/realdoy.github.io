@@ -1,12 +1,43 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free Fitness studio Website Template | Orbit Club by Seek</title><meta name="description" content="Preview Orbit Club, a free fitness studio HTML website template. Customize the colors, photos and text online, or download a standalone ZIP for any host.">
-<link rel="canonical" href="https://seek.lu/examples/fitness/"><link rel="icon" href="/favicon.png">
-<link rel="stylesheet" href="/studio.css?v=8"><script defer src="/studio.js?v=7"></script>
-<meta property="og:title" content="Free Fitness studio Website Template | Orbit Club by Seek"><meta property="og:description" content="Preview Orbit Club, a free fitness studio HTML website template. Customize the colors, photos and text online, or download a standalone ZIP for any host."><script defer src="/seek-nav.js?v=7"></script></head><body data-view="demo" class="mock bold reverse theme-fitness">
-<div class="bar"><a href="/examples/">← Free website templates</a><span>Free fitness studio template · Fictional example</span><div class="template-actions"><a class="get-template" href="/examples/fitness/website.zip" download="seek-fitness.zip">Free ZIP ↓</a><a class="publish-template" href="/builder/?template=fitness">Edit in builder →</a></div></div>
-<main><div class="row"><h3>Orbit Club</h3><span>Luxembourg · Fitness studio</span></div>
-<div class="pair"><div><h1>Move at your pace.</h1><p class="intro">Small classes, patient coaching and a place to start at every level.</p><a class="btn" href="#sample">Find a class ↓</a></div><img src="/art/demo-fitness.svg" width="500" height="390" alt=""></div>
-<section class="sample" id="sample"><h2>Find a class</h2><label for="sample-choice">Choose your goal</label><select id="sample-choice"><option data-answer="Foundations · Monday 18:00 · 40 min. Bring water and comfortable shoes.">Start gently</option><option data-answer="Strength circuit · Wednesday 19:00 · 50 min. Equipment provided.">Build strength</option><option data-answer="Sunday stretch · Sunday 10:00 · 45 min. Bring a mat.">Improve mobility</option></select><output id="reply" for="sample-choice">Foundations · Monday 18:00 · 40 min. Bring water and comfortable shoes.</output></section>
-</main><div class="bar"><span>Edit first, then host free for 48 hours after approval. Continue from €9/month or let it stop.</span><div class="template-actions"><a class="get-template" href="/examples/fitness/website.zip" download="seek-fitness.zip">Free ZIP ↓</a><a class="publish-template" href="/builder/?template=fitness">Edit in builder →</a></div></div><footer><a href="/builder/">Free website builder</a><a href="/websites/fitness/">Fitness studio website options →</a><a href="/?project=fitness#ask">Request this style from Seek →</a></footer>
-</body></html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fitness Studio Website Template | Ronn by Seek</title><meta name="description" content="Preview Ronn, a gym and fitness studio website template. Try it for free: change the words, colours and photos in your browser.">
+<link rel="canonical" href="https://seek.lu/examples/fitness/"><link rel="icon" href="/favicon.png"><meta property="og:title" content="Fitness Studio Website Template | Ronn by Seek"><meta property="og:description" content="Preview Ronn, a gym and fitness studio website template. Try it for free: change the words, colours and photos in your browser.">
+<style>html{scroll-behavior:smooth}body{margin:0;background:#d23b22}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@font-face{font-family:Dela;src:url(/builder/fonts/dela.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Barlow;src:url(/builder/fonts/barlow.woff2) format("woff2");font-weight:100 900;font-display:swap}
+.site{container-type:inline-size;position:relative;overflow:clip;overflow-wrap:break-word;-webkit-text-size-adjust:100%;font-size:18px;line-height:1.5;letter-spacing:0;text-align:left;hyphens:manual;-webkit-font-smoothing:antialiased}
+:where(.site) *,:where(.site) *:before,:where(.site) *:after{box-sizing:border-box;min-width:0}
+:where(.site) h1,:where(.site) h2,:where(.site) h3,:where(.site) p,:where(.site) ul,:where(.site) figure,:where(.site) blockquote{margin:0;padding:0;list-style:none;font-weight:inherit;font-size:inherit}
+:where(.site a){color:inherit;text-underline-offset:.2em}
+:where(.site) img,:where(.site) svg{display:block}
+:where(.site) h1{font-size:max(30px,var(--f));text-wrap:balance}:where(.site) .size{font-size:max(24px,var(--f))}
+:where(.site) p,:where(.site) .detail,:where(.site) .hours{white-space:pre-line}
+:where(.site .go){display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:8px 24px;text-decoration:none;font-weight:600}
+:where(.site .go:hover){text-decoration:underline}
+:where(.site) :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+:where(.site .pic img){width:100%;height:100%;object-fit:cover}
+.gal{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:var(--gap,0)}.gal img{width:100%;height:100%;aspect-ratio:4/5;object-fit:cover}
+.lines{display:grid;gap:6px;justify-items:start}.lines>*{padding:4px 0}
+.ghost{opacity:.6;border-bottom:1px dashed currentColor;cursor:pointer}
+@container (max-width:700px){:where(.site) h1{font-size:max(28px,var(--m))}:where(.site) .size{font-size:max(22px,var(--m))}.gal{grid-template-columns:repeat(min(2,var(--n)),1fr)}}
+
+.site{background:#d23b22;color:#ffffff;font-family:Barlow,Arial,sans-serif;font-weight:500;font-size:20px}
+h1,h2,h3,.brand,.price,blockquote{font-family:Dela,Impact,sans-serif;font-weight:400;letter-spacing:-.035em;line-height:1}
+.start{position:relative;overflow:hidden;padding:24px 4cqw clamp(40px,5cqw,80px);min-height:clamp(520px,50cqw,860px);display:flex;flex-direction:column}
+.curve{position:absolute;right:0;top:0;height:100%;width:40%;pointer-events:none}.curve path{fill:none;stroke:#ffffff;stroke-width:4;opacity:.55}
+.start>*:not(.curve){position:relative;z-index:1}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:20px}.brand{font-size:34px}.go{background:#1c2a5e;color:#ffffff}
+.start h1{margin-top:auto;padding-top:70px}.start .low{margin-top:22px;max-width:30em;font-size:22px}.low span{display:block;margin-top:8px}
+.lanes>h2{font-size:26px;padding:0 4cqw 18px}
+.lanes ul{border-top:4px solid}
+.lanes li{border-bottom:4px solid;padding-left:calc(4cqw + var(--i)*3.4cqw);display:grid;grid-template-columns:clamp(70px,11cqw,190px) minmax(0,1fr) auto;align-items:center}
+.no{align-self:stretch;border-right:4px solid;display:grid;place-items:center;font:400 clamp(54px,8cqw,140px)/1 Dela,Impact,sans-serif;padding:10px 0}
+.what{padding:20px 0 20px 3cqw}.lanes h3{font-size:min(clamp(28px,4.2cqw,72px),105cqw/var(--w))}.lanes .detail{display:block;margin-top:6px}.lanes .price{font-size:clamp(24px,2.6cqw,44px);padding:0 4cqw 0 2cqw}
+.pic{height:clamp(300px,50cqw,800px);border-bottom:4px solid}
+.in{padding:clamp(56px,8cqw,130px) 4cqw}
+.club{background:#1c2a5e;color:#ffffff;display:grid;grid-template-columns:1.2fr 1fr;gap:24px 5cqw}.club h2{font-size:clamp(36px,5.8cqw,100px);text-wrap:balance}.club p{font-size:clamp(20px,1.9cqw,27px);align-self:end}
+.quote blockquote{font-size:clamp(30px,4.6cqw,78px);line-height:1.08}.quote p{margin-top:22px}
+.contact{display:grid;grid-template-columns:1.2fr 1fr;gap:24px 5cqw}.contact h2{font-size:clamp(36px,5.8cqw,100px)}.contact .lines{font-size:23px}.contact .go{margin-top:14px}
+@container (max-width:700px){.start{min-height:135cqw}.curve{width:100%;opacity:.4}.lanes li{padding-left:calc(var(--i)*3cqw);grid-template-columns:19cqw 1fr}.what{padding:16px 4cqw 4px}.lanes .price{grid-column:2;padding:0 4cqw 16px}.no{grid-row:1/3}.lanes li:not(:has(.price)) .what{padding-bottom:16px}.club,.contact{grid-template-columns:1fr}}.seekbar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;min-height:52px;padding:4px clamp(14px,4vw,60px);background:#eec9ad;color:#2b170d;font:500 15px/1.3 Inter,"Segoe UI",system-ui,sans-serif}.seekbar a{color:inherit;padding:10px 0}.seekbar span{margin-right:auto}.seekbar .edit{background:#43190c;color:#fff3e6;border-radius:40px;padding:10px 20px;font-weight:600;text-decoration:none}</style></head><body><nav class="seekbar"><a href="/examples/">All templates</a><span>Example by Seek. This business is invented.</span><a class="edit" href="/builder/?design=track">Edit this design</a></nav><div class="site d-track" id="top" style="--w:10"><header class="start"><svg class="curve" viewBox="0 0 1000 800" preserveAspectRatio="xMaxYMin slice" aria-hidden="true"><path d="M1000 -60H900A130 130 0 0 0 770 70V900"/><path d="M1000 -60H900A222 222 0 0 0 678 162V900"/><path d="M1000 -60H900A314 314 0 0 0 586 254V900"/><path d="M1000 -60H900A406 406 0 0 0 494 346V900"/><path d="M1000 -60H900A498 498 0 0 0 402 438V900"/><path d="M1000 -60H900A590 590 0 0 0 310 530V900"/><path d="M1000 -60H900A682 682 0 0 0 218 622V900"/></svg><div class="bar"><b class="brand">Ronn</b><a class="go top" href="#contact">Contact</a></div><h1 style="--f:min(12.00cqw,240px);--m:17.00cqw"><span>One more lap.</span></h1><div class="low"><p>Small groups and one coach who knows your name. The first class is free.</p><span>Gym and running club, Belval</span></div></header>
+<main><section class="lanes" ><h2>Pick a lane</h2><ul><li style="--i:0"><span class="no">1</span><div class="what"><h3><span class="name">Start</span></h3><p class="detail">Monday 18:00. You have never done this. Good.</p></div><b class="price">€12</b></li><li style="--i:1"><span class="no">2</span><div class="what"><h3><span class="name">Strength</span></h3><p class="detail">Wednesday 19:00. Barbells, eight people at most.</p></div><b class="price">€15</b></li><li style="--i:2"><span class="no">3</span><div class="what"><h3><span class="name">Five kilometres</span></h3><p class="detail">Friday 7:00. Coffee afterwards.</p></div><b class="price">€0</b></li><li style="--i:3"><span class="no">4</span><div class="what"><h3><span class="name">Stretch</span></h3><p class="detail">Sunday 10:00. Slow on purpose.</p></div><b class="price">€10</b></li></ul></section><section class="club in"><h2>No mirrors, no contract</h2><p>Pay per class or by the month. If you stop coming, we call you once to ask if everything is all right.</p></section></main><footer class="contact in" id="contact"><h2>Contact</h2><div><div class="lines"><p class="hours">Every day, 6:30 to 21:30</p></div></div></footer></div></body></html>
